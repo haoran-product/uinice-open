@@ -1,0 +1,106 @@
+# Helios HUD
+
+> UINice Open Design System (MIT): cybernetic brutalist tactical HUD & telemetry console, 81 files (85 React components, Tailwind v4, Base UI, shadcn/ui-compatible), 4 templates. Read `README.md` first; the method is `../../SKILL.md`.
+
+## Start here
+
+- [README.md](README.md): the look, the five rules you never break, the component folder name (`helios`).
+- [STYLE.md](STYLE.md): install steps, restyle workflow, measured Relic geometry & colour token tables, rules, component inventory.
+- [choose.md](choose.md): situation → component, grouped across 8 categories.
+- [../../references/patterns.md](../../references/patterns.md): sign-in, empty state, filtered table, settings form, confirm delete — with code.
+
+## Templates
+
+- [templates/dashboard/page.tsx](templates/dashboard/page.tsx): tactical telemetry cockpit — 24px top status marquee, F1–F5 channel tab strip, 3-column desktop deck (left KPI stack, center bracketed waveform viewport with crosshair header, right live event log), full-width LED harmonics rack and 34px-row telemetry ledger.
+- [templates/assistant/page.tsx](templates/assistant/page.tsx): comms dispatch terminal — narrow left channel index, hairline-divided log rows (`TS // OPR / AI-7`), right intel rail (sources, tool calls, inference trace), bottom `>` command line with mode chips and primary transmit key.
+- [templates/settings/page.tsx](templates/settings/page.tsx): MFD parameter calibration matrix — sticky left `[01]`–`[05]` section index, hairline-separated parameter rows with live mono readouts, `N PARAMS MODIFIED` commit bar, and hazard-striped danger zone with confirm dialog.
+- [templates/landing/page.tsx](templates/landing/page.tsx): HUD command cover — top status strip, 82px display hero with coordinate micro-text and orbital radar/reticle SVG, four 38px spec chips, 52px CTA pair, 270×140 metric tiles, `[01]`/`[02]` numbered sections with 22px headings, hairline capability matrix, and bottom telemetry strip.
+
+## Styles
+
+- [styles/helios/tokens.css](styles/helios/tokens.css): Relic-measured `--hh-*` geometry & spacing tokens, `text-hh-*` type ramp, dark crimson-grid & light drafting-slate palettes, bundled Chakra Petch / Archivo / Azeret Mono fonts.
+- [styles/helios/signature.css](styles/helios/signature.css): `.hh-primary` `.hh-raised` `.hh-cut` `.hh-cut-2` `.hh-cut-tl` `.hh-brackets` `.hh-rail-top` `.hh-tick` `.hh-led` `.hh-dot` `.hh-glow` `.hh-bracket-label` `.hh-scan` `.hh-cell` `.hh-hud-grid` `.hh-viewport-frame` `.hh-badge-hex` `.hh-field` `.hh-selected` `.hh-radar-sweep`.
+
+## Components
+
+- [ActionBar](docs/action-bar.md): Floating bulk command strip: 1.5px popover frame, four-corner brackets and a 3px primary top rail, hard offset shadow.
+- [Agenda](docs/agenda.md): Mission schedule ledger: each day sits in a 1.5px bracketed container (.hh-brackets) with a `// DATE` header band, a tabular Azeret Mono timestamp column separa
+- [Alert](docs/alert.md): A telemetry notice on a 1.5px channel-coloured frame with corner brackets (.hh-brackets) and a subtle status wash.
+- [AppLayout](docs/app-layout.md): Tactical HUD console shell: 248px (--hh-rail-w) left导轨 Sidebar + 1.5px bracketed main telemetry viewport on a 24px wireframe grid (.hh-hud-grid).
+- [Area Chart](docs/area-chart.md): Single-series telemetry signal framed in a 1.5px bracketed HUD housing with a live mono header readout.
+- [Avatar](docs/avatar.md): Operator ID plate, never round: a TR+BL chamfered square (.hh-cut, 4px cut) on surface-2 with a 1.5px inset frame.
+- [Badge](docs/badge.md): A 20px telemetry tag in Azeret Mono 9.5px caps.
+- [Bar Chart](docs/bar-chart.md): Telemetry column meter inside a 1.5px bracketed frame (.hh-brackets + .hh-rail-top) with a mono header strip, 1px dashed gridlines, sharp 0px-radius columns wit
+- [Breadcrumb](docs/breadcrumb.md): A channel path read like a node address: `// SEC-NODE // 04 // [ TELEMETRY ]`, all Azeret Mono 9.5px caps.
+- [Button](docs/button.md): Tactical command key: 11px bold uppercase label, 20px side padding, square corners, measured Relic heights.
+- [Card](docs/card.md): Telemetry panel: 1.5px instrument frame, gold/cyan corner brackets (.hh-brackets), square corners, no shadow.
+- [Carousel](docs/carousel.md): Native CSS scroll-snap telemetry viewport framed with corner brackets (.hh-brackets), a 3px gold top rail (.hh-rail-top), and a 24px `// VIEWPORT` header bar sh
+- [Cell](docs/cell.md): MFD calibration parameter rows inside a 1.5px bracketed matrix (.hh-brackets) divided by 1px hairlines.
+- [ChainOfThought](docs/chain-of-thought.md): Inference trace log: a 34px bracketed mono trigger row (1.5px frame, .hh-brackets, `[ OPEN ]` / `[ SHUT ]` state tag) over a numbered step list.
+- [Chart Tooltip](docs/chart-tooltip.md): Scrubber readout card: popover fill, 1.5px frame, four corner ticks (.hh-brackets) and the hard overlay offset shadow; no clip-path.
+- [ChatAttachment](docs/chat-attachment.md): Tactical payload chip or square image bay attached to a comms log or command line.
+- [ChatConversation](docs/chat-conversation.md): Tactical comms terminal viewport inside a 1.5px bracketed bezel (.hh-brackets, .hh-rail-top) with a 24px `// COMMS FEED` status bar, hairline-ruled transmission
+- [ChatList](docs/chat-list.md): Narrow comms channel index: 34px (--hh-ctl) console filter field, `// BUCKET` mono group headers, 34px hairline-separated channel rows locking to .hh-selected (
+- [ChatLoader](docs/chat-loader.md): Telemetry signal status indicator while AI-7 computes a response.
+- [ChatMessage](docs/chat-message.md): One transmission in a comms log, not a bubble: a 44px gutter with the speaker code, then the body, full width.
+- [ChatSource](docs/chat-source.md): Intel citation chips and inline bracketed references.
+- [CheckboxButtonGroup](docs/checkbox-button-group.md): Multi-select tactical channel chips or bracketed instrument tiles.
+- [Checkbox](docs/checkbox.md): Sharp 0px tactical interlock actuator: 20px (--hh-ctl-xs) 1.5px instrument frame on card surface with subtle corner-tick bezel, filling solid tactical gold with
+- [CodeBlock](docs/code-block.md): Obsidian telemetry terminal buffer (--hh-code-bg) inside a 1.5px bracketed frame (.hh-brackets + .hh-rail-top).
+- [Command](docs/command.md): Tactical ⌘K command console on --popover with a 1.5px frame, corner brackets (.hh-brackets), 3px gold top rail, 24px `// CMD CONSOLE` telemetry strip, and keybi
+- [Composed Chart](docs/composed-chart.md): Dual-axis bar + signal line telemetry monitor framed in a 1.5px bracketed bezel (.hh-brackets + .hh-rail-top) with a `// DUAL-BUS` telemetry header showing L/R 
+- [ContextMenu](docs/context-menu.md): Right-click tactical command menu on --popover with a 1.5px frame, corner brackets (.hh-brackets), hard offset shadow (shadow-hh-overlay), 34px mono uppercase r
+- [DataGrid](docs/data-grid.md): Telemetry ledger grid built on Table: 1.5px bracketed frame (.hh-brackets), sortable Azeret Mono headers, square Checkbox row selection (.hh-selected full gold 
+- [Table](docs/data-table.md): A telemetry ledger inside a 1.5px frame with corner brackets (.hh-brackets).
+- [Dialog](docs/dialog.md): Unclipped tactical modal bezel on --popover with a 1.5px frame, four-corner brackets (.hh-brackets), 3px gold top rail (.hh-rail-top), and hard offset shadow (s
+- [Donut Chart](docs/donut-chart.md): Telemetry ring instrument framed in a 1.5px bracketed bezel (.hh-brackets + .hh-rail-top) with a mono channel header, cardinal reticle ticks, butt-capped chart-
+- [DropZone](docs/drop-zone.md): Tactical payload intake bay: 4-corner dashed viewport frame (.hh-viewport-frame) over 24px coordinate grid (.hh-hud-grid), 36px framed square icon chip, Chakra 
+- [DropdownMenu](docs/dropdown-menu.md): Unclipped tactical command popup on --popover with a 1.5px frame, corner brackets (.hh-brackets), hard offset shadow (shadow-hh-overlay), 34px Azeret Mono upper
+- [Emoji Picker](docs/emoji-picker.md): Signal-matrix glyph selector on a bracketed --popover bezel (.hh-brackets, .hh-rail-top, shadow-hh-overlay).
+- [Emoji Reaction](docs/emoji-reaction.md): Sharp 0px 26px (--hh-ctl-sm, sm 20px) 1.5px framed reaction chips with a 1px-ruled tabular Azeret Mono counter.
+- [Empty State](docs/empty-state.md): Tactical standby bay inside a dashed 4-corner viewport frame (.hh-viewport-frame + .hh-scan), optional 24px coordinate grid (`dots`), 44px framed square emblem 
+- [File Tree](docs/file-tree.md): Telemetry directory index inside a 1.5px bracketed frame (.hh-brackets, .hh-rail-top) with a 24px `// DIRECTORY` path readout header, 1px hairline guide rails, 
+- [FloatingToc](docs/floating-toc.md): Sticky HUD index rail inside a 1.5px bracketed frame (.hh-brackets) with `// INDEX` header, Azeret Mono uppercase links, and full gold frame + amber wash (.hh-s
+- [HoloCard](docs/holo-card.md): Targeting card: a 1.5px-framed panel with four corner brackets and TR+BL 9px chamfers that tilts toward the pointer.
+- [HoverCard](docs/hover-card.md): Telemetry preview probe on Base UI PreviewCard: opens when the pointer rests on the trigger link or the link gets keyboard focus.
+- [InlineSelect](docs/inline-select.md): Inline bracketed telemetry selector that embeds inside a readout sentence: Azeret Mono bracketed `[ VALUE ]` with a 1.5px primary bottom rule, rotating chevron,
+- [Input](docs/input.md): Console entry slot: 34px tall (--hh-ctl), 1.5px instrument frame, 14px side pad, square corners, card fill.
+- [ItemCard](docs/item-card.md): Telemetry asset tile: 1.5px bracketed frame (.hh-brackets) with 20px Relic tile padding (--hh-pad-tile) in grid mode, or hairline-divided 34px+ rows inside a sh
+- [Kanban](docs/kanban.md): Tactical mission-stage board: 1.5px framed channel bays topped by a 3px rail (.hh-rail-top) with `// STAGE` mono headers and bracketed item counts; cards are sh
+- [Kbd](docs/kbd.md): Console keycap tag: 20px tall, square 1px frame, mono 9.5px uppercase legend in brand gold, with a 4px TR + BL chamfer (.hh-cut) and a 1.5px bottom keybed edge.
+- [KPI](docs/kpi.md): Relic 270×140 telemetry readout tile: 1.5px frame with corner brackets (.hh-brackets, or .hh-gold when tone="gold"), 20px Relic tile padding (--hh-pad-tile), 10
+- [Line Chart](docs/line-chart.md): Telemetry signal oscilloscope inside a 1.5px bracketed HUD frame (.hh-brackets + .hh-rail-top) with a live channel header, 1px dashed horizontal gridlines, mite
+- [List View](docs/list-view.md): Telemetry row index inside a 1.5px bracketed frame (.hh-brackets) divided by 1px hairlines.
+- [Map](docs/map.md): Tactical sector matrix world map inside a dashed viewport frame (.hh-viewport-frame + .hh-scan) with a top mono coordinate bar.
+- [Markdown](docs/markdown.md): Zero-dependency tactical readout renderer for AI-7 transmissions.
+- [NativeSelect](docs/native-select.md): Native <select> inside a square console housing: 1.5px input frame, 0 radius, Azeret Mono 11px uppercase value.
+- [Navbar](docs/navbar.md): Tactical HUD status bar and channel tab strip: 1.5px bottom instrument frame, double-chamfered brand emblem, 34px (--hh-ctl) Azeret Mono uppercase channel links
+- [NumberStepper](docs/number-stepper.md): Console precision dial: 34px (--hh-ctl, sm 26px) 1.5px framed housing with 1px-ruled square − / + actuator keys, centered tabular Azeret Mono readout, and full 
+- [Number Value](docs/number-value.md): Telemetry figure readout in tabular Azeret Mono: splits Intl.NumberFormat parts so fractional decimals render dimmed via .hh-cents, currency/unit/percent symbol
+- [Pagination](docs/pagination.md): Bracketed channel index strip (.hh-brackets) with a `PG //` mono header cell and 34px (--hh-ctl) framed keys.
+- [Pressable Feedback](docs/pressable-feedback.md): Mechanical HUD actuator wrapper: sharp 0px tactical press detent (75ms --hh-quick), full 1.5px gold perimeter frame lock while held, dashed tactical focus frame
+- [Progress](docs/progress.md): LED-segmented telemetry meter: an 8px-high row of 36px cells with 6px gaps (.hh-led).
+- [PromptInput](docs/prompt-input.md): Tactical dispatch command console: 1.5px .hh-field housing with corner brackets (.hh-brackets), full primary gold perimeter lock on textarea focus, Azeret Mono 
+- [PromptSuggestions](docs/prompt-suggestion.md): Tactical quick-directive triggers above a dispatch console.
+- [Radar Chart](docs/radar-chart.md): Tactical spider reticle inside a 1.5px bracketed scanline bezel (.hh-brackets + .hh-rail-top + .hh-scan) with a live axis header, corner azimuth coordinates, da
+- [Radial Chart](docs/radial-chart.md): Telemetry arc meter inside a 1.5px bracketed frame (.hh-brackets + .hh-rail-top) with a mono status header bar, calibrated tick marks, butt-capped concentric ri
+- [Radio](docs/radio-cards.md): RadioGroup / RadioGroupItem: 12px diamond selector (square turned 45 degrees, 1.5px frame); checked fills it gold around a 2px card-coloured gap, like a lit tar
+- [Rating](docs/rating.md): Precision signal-bar meter (zero rounded stars): sharp 0px framed telemetry cells that illuminate in tactical gold up to the chosen level, paired with a bracket
+- [Resizable](docs/resizable.md): Split-pane telemetry viewport inside a 1.5px bracketed frame (.hh-brackets, .hh-rail-top) with a 24px `// SPLIT VIEW` live ratio readout bar and a 1.5px splitte
+- [RichTextEditor](docs/rich-text-editor.md): Tactical document console inside a 1.5px bracketed .hh-field frame (.hh-brackets) with full-perimeter gold focus lock, surface-2 toolbar strip of 26px (--hh-ctl
+- [Segment](docs/segment.md): Telemetry channel selector (1M / 5M / 15M): cells butt together inside one 1.5px frame, split by 1px hair rules, no gaps.
+- [Select](docs/select.md): Tactical channel dropdown: 34px (--hh-ctl, sm 26px) 1.5px .hh-field trigger locking a full gold perimeter frame when open, paired with an unclipped --popover br
+- [Sheet](docs/sheet.md): Edge-docked tactical inspection drawer on --popover with a 3px primary top rail (.hh-rail-top), 1.5px full frame, four-corner brackets (.hh-brackets), and hard 
+- [Sidebar](docs/sidebar.md): Tactical HUD navigation rail: fixed --hh-rail-w (248px) width, 1.5px right frame, 34px (--hh-ctl) Azeret Mono uppercase items, active row locks with warm amber 
+- [Slider](docs/slider.md): Linear telemetry gain fader: 8px-high (--hh-led-h) unlit LED track with segmented gold active indicator (.hh-led), notched rectangular 1.5px-framed thumb (shado
+- [Sparkline](docs/sparkline.md): Micro oscilloscope strip (34px --hh-ctl) framed with corner hairline border, dashed mid-level reticle, start/end boundary ticks, miter-joined signal line, optio
+- [Stepper](docs/stepper.md): Phase rail: each step is a square 26px index cell (mono, zero-padded `01`) plus a mono uppercase label.
+- [Switch](docs/switch.md): Hardware rocker: square 1.5px-framed housing, 20px tall (Relic xs control), with a square actuator block.
+- [Tabs](docs/tabs.md): Channel switcher with mono uppercase 11px tabs, square corners and a 16px gap between strip and panel.
+- [TextShimmer / Skeleton](docs/text-shimmer.md): TextShimmer: a live telemetry readout — a blinking 7px square status dot, then the text swept muted → cyan → amber in Azeret Mono.
+- [Timeline](docs/timeline.md): An event bus read top to bottom: a 1px dashed hair rail on the left, one 7px square node per event.
+- [Toast](docs/toast.md): Unclipped telemetry notification on --popover with a 1.5px status-coloured frame, corner brackets (.hh-brackets), framed square icon chip (.hh-icon-chip), hard 
+- [ToolCall](docs/tool-call.md): Telemetry subroutine execution trace: 1.5px status-framed bracketed container (.hh-brackets), 34px (--hh-ctl) mono trigger bar (`// TOOL_NAME` + hex status badg
+- [Tooltip](docs/tooltip.md): Square readout tag: --popover ground, 1.5px primary-rimmed frame, four-corner brackets and a hard offset overlay shadow (no clip-path, so the shadow survives).
+- [TrendChip](docs/trend-chip.md): Delta readout tag: a 20px (--hh-ctl-xs) square-cornered strip with a status-coloured full hairline frame and subtle wash.
+- [Widget](docs/widget.md): Telemetry module: square 1.5px frame, four-corner brackets, 3px primary top rail, no radius and no soft shadow.

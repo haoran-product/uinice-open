@@ -1,0 +1,526 @@
+/*
+ * Terracotta Linen · signature classes (v3, flat editorial paper & matte clay craft)
+ *
+ * Calibrated warm-linen editorial geometry:
+ *   0.5px translucent warm-charcoal hairlines, flat zero-shadow paper containers with 52px/64px headers,
+ *   double-ring focus offset, 6px squircle text-only semantic tags (zero status dots), 16px lifted composers,
+ *   and matte terracotta primary actions with AA charcoal ink. Zero gradients, zero glass blur, zero left bars.
+ *
+ *   .tl-clay         primary action: flat matte terracotta clay (#c6613f / #d97757) with warm charcoal ink (#141413), zero shadow/gradient.
+ *   .tl-hair-btn     secondary action: transparent paper button with 0.5px 30%-ink hairline, warm stone hover (#e3e0d5).
+ *   .tl-ink-btn      strong charcoal action (#141413 light / #faf9f5 dark), zero shadow, for secondary high-contrast CTAs.
+ *   .tl-frame        inline editorial container: 10px corners, 0.5px 15%-ink hairline, linen card surface (#faf9f5 / #262624), zero shadow.
+ *   .tl-page-sheet   fullscreen editorial sheet: 16px corners, 0.5px 15%-ink hairline, linen card surface inside a 12px bed.
+ *   .tl-bar          52px/64px editorial header strip separated by a 0.5px bottom hairline.
+ *   .tl-rule         0.5px horizontal translucent-ink hairline rule.
+ *   .tl-tag          6px squircle text-only semantic tag with 0.5px paired border and soft tinted paper surface.
+ *   .tl-composer     16px floating prompt composer with 0.5px hairline and measured 0 2px 8px shadow.
+ *   .tl-nav-active   warm terracotta wash active row framed by a full 0.5px hairline, deep terracotta ink, and terracotta icon.
+ *   .tl-folio-well   recessed warm-linen editorial well (8px radius, 0.5px hairline, zero shadow) for controls and indices.
+ *   .tl-folio-chip   compact 6px paper chip (0.5px hairline) for attachments, breadcrumbs, and citations.
+ *   .tl-folio-row    hairline-ruled editorial list/tree row with warm parchment hover.
+ *   .tl-folio-meter  3px warm-stone linear track used by gauges, progress, and rating bars.
+ *   .tl-focus        measured double-ring focus state: 2px paper offset + 2px terracotta focus ring.
+ *   .tl-meta         quiet 12px / 1.4 sentence-case caption in AA tertiary charcoal ink.
+ *   .tl-display      editorial heading: Source Sans 3 weight 600, -0.02em tracking, tight 1.06 leading.
+ *   .tl-cents        dims fractional digits on numeric figures.
+ *   .tl-press        tactile press settle (scale 0.985) respecting prefers-reduced-motion.
+ *   .tl-pulse-ink    flat stepped opacity pulse for streaming indicators (zero gradients).
+ *
+ * Everything sits in @layer components so Tailwind utilities on the same element always win.
+ */
+
+@layer components {
+  .tl-clay {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+    border: 0.5px solid transparent;
+    box-shadow: none;
+  }
+  .tl-clay:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--tl-clay-hover);
+  }
+
+  .tl-hair-btn {
+    color: var(--foreground);
+    background-color: transparent;
+    border: 0.5px solid var(--tl-hair-mid);
+    box-shadow: none;
+  }
+  .tl-hair-btn:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--tl-stone);
+    border-color: var(--tl-hair-strong);
+  }
+  .tl-hair-btn.is-on,
+  .tl-hair-btn[aria-pressed="true"],
+  .tl-hair-btn[data-pressed]:not([data-popup-open]) {
+    color: var(--tl-wash-ink);
+    background-color: var(--tl-wash);
+    border-color: var(--primary);
+  }
+
+  .tl-ink-btn {
+    color: var(--background);
+    background-color: var(--foreground);
+    border: 0.5px solid transparent;
+    box-shadow: none;
+  }
+  .tl-ink-btn:hover:not(:disabled):not([data-disabled]) {
+    opacity: 0.88;
+  }
+
+  .tl-frame {
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: 0.5px solid var(--tl-hair);
+    border-radius: 10px;
+    box-shadow: none;
+  }
+
+  .tl-page-sheet {
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: 0.5px solid var(--tl-hair);
+    border-radius: 16px;
+    box-shadow: none;
+  }
+
+  .tl-bar {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 16px;
+    gap: 10px;
+    border-bottom: 0.5px solid var(--tl-hair);
+  }
+
+  .tl-rule {
+    border-top: 0.5px solid var(--tl-hair);
+  }
+
+  .tl-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 24px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 0.5px solid var(--tl-hair-mid);
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .tl-composer {
+    background-color: var(--card);
+    color: var(--foreground);
+    border: 0.5px solid var(--tl-hair-mid);
+    border-radius: 16px;
+    box-shadow: var(--tl-shadow-composer);
+  }
+
+  .tl-nav-active {
+    position: relative;
+    background-color: var(--tl-wash);
+    color: var(--tl-wash-ink);
+    font-weight: 500;
+    box-shadow: inset 0 0 0 0.5px var(--tl-wash-line);
+  }
+  .tl-nav-active svg {
+    color: var(--tl-brand-text);
+  }
+
+  .tl-folio-well {
+    background-color: var(--tl-linen);
+    border: 0.5px solid var(--tl-hair);
+    border-radius: 8px;
+    box-shadow: none;
+  }
+
+  .tl-folio-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 6px;
+    border: 0.5px solid var(--tl-hair-mid);
+    background-color: var(--card);
+    color: var(--foreground);
+    box-shadow: none;
+  }
+
+  .tl-folio-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    transition:
+      background-color var(--tl-quick) var(--tl-ease),
+      color var(--tl-quick) var(--tl-ease);
+  }
+  .tl-folio-row:hover {
+    background-color: var(--tl-parchment);
+  }
+
+  .tl-folio-meter {
+    background-color: var(--tl-stone);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .tl-editorial-caption {
+    font-family: var(--tl-mono);
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--tl-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tl-focus:focus-visible {
+    outline: 2px solid var(--tl-focus);
+    outline-offset: 2px;
+  }
+
+  .tl-meta {
+    font-family: var(--tl-sans);
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--tl-ink-3);
+  }
+
+  .tl-display {
+    font-family: var(--tl-sans);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+  }
+
+  .tl-cents {
+    color: var(--tl-ink-3);
+    font-weight: 500;
+  }
+
+  .tl-press {
+    transition:
+      scale 110ms var(--tl-ease),
+      background-color var(--tl-quick) var(--tl-ease),
+      border-color var(--tl-quick) var(--tl-ease),
+      color var(--tl-quick) var(--tl-ease);
+  }
+  .tl-press:active:not(:disabled):not([data-disabled]) {
+    scale: 0.985;
+  }
+
+  .tl-pulse-ink {
+    animation: tl-pulse-ink 1.5s var(--tl-ease) infinite;
+  }
+
+  .tl-shimmer {
+    background-color: var(--tl-parchment);
+    animation: tl-pulse-ink 1.4s var(--tl-ease) infinite;
+  }
+
+  .tl-shimmer-text {
+    color: var(--tl-ink-2);
+    animation: tl-pulse-ink 1.6s var(--tl-ease) infinite;
+  }
+
+  /* ── Editorial data, navigation & control primitives ── */
+  .tl-press-stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    user-select: none;
+    transition: scale 140ms var(--tl-ease);
+  }
+  .tl-press-stage[data-pressing] {
+    scale: var(--press-scale, 0.985);
+  }
+  .tl-press-wave {
+    pointer-events: none;
+    position: absolute;
+    border-radius: 10px;
+    background-color: var(--tl-stone);
+  }
+
+  .tl-chart-frame {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    gap: 10px;
+  }
+  .tl-chart-plot {
+    position: relative;
+    border-radius: 6px;
+    border-bottom: 0.5px solid var(--tl-hair-mid);
+    outline: none;
+  }
+  .tl-chart-gridline {
+    pointer-events: none;
+    position: absolute;
+    inset-inline: 0;
+    display: block;
+    border-top: 0.5px dashed var(--tl-hair);
+  }
+  .tl-chart-axis {
+    position: relative;
+    font-family: var(--tl-mono);
+    font-size: 12px;
+    line-height: 1;
+    color: var(--tl-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-chart-xlab {
+    position: relative;
+    margin-top: 8px;
+    height: 16px;
+    font-family: var(--tl-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+    color: var(--tl-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-chart-bar {
+    position: absolute;
+    inset-inline: 0;
+    min-height: 2px;
+    border-radius: 4px 4px 0 0;
+    border: 0.5px solid var(--tl-hair);
+    border-bottom: 0;
+    transition: background-color var(--tl-quick) var(--tl-ease);
+  }
+  .tl-chart-tip {
+    pointer-events: none;
+    position: absolute;
+    z-index: 10;
+    display: grid;
+    min-width: 124px;
+    gap: 4px;
+    border-radius: 10px;
+    border: 0.5px solid var(--tl-hair-mid);
+    background-color: var(--popover);
+    padding: 8px 12px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--popover-foreground);
+    box-shadow: var(--tl-shadow-float);
+  }
+  .tl-donut-readout {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+    font-family: var(--tl-mono);
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--tl-ink-3);
+  }
+  .tl-legend-list {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--tl-ink-2);
+  }
+  .tl-legend-list[data-orientation="vertical"] {
+    display: grid;
+    gap: 7px;
+  }
+  .tl-legend-list[data-orientation="horizontal"] {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 16px;
+    row-gap: 6px;
+  }
+
+  .tl-split-rail {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    touch-action: none;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--tl-hair);
+    outline: none;
+    user-select: none;
+    transition: background-color var(--tl-quick) var(--tl-ease);
+  }
+  .tl-split-rail:hover {
+    background-color: var(--tl-hair-strong);
+  }
+  .tl-split-rail:focus-visible,
+  .tl-split-rail[data-dragging] {
+    background-color: var(--primary);
+  }
+  .tl-split-rail[data-direction="horizontal"] {
+    width: 0.5px;
+    cursor: col-resize;
+  }
+  .tl-split-rail[data-direction="vertical"] {
+    height: 0.5px;
+    cursor: row-resize;
+  }
+  .tl-split-grip {
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    border: 0.5px solid var(--tl-hair-mid);
+    background-color: var(--card);
+    color: var(--tl-ink-3);
+  }
+  .tl-split-grip[data-direction="horizontal"] {
+    height: 24px;
+    width: 14px;
+  }
+  .tl-split-grip[data-direction="vertical"] {
+    height: 14px;
+    width: 24px;
+  }
+
+  .tl-slide-viewport {
+    overflow: hidden;
+    border-radius: 10px;
+    contain: inline-size;
+  }
+  .tl-slide-track {
+    position: relative;
+    display: flex;
+    scroll-snap-type: x mandatory;
+    overflow: auto;
+    overscroll-behavior: contain;
+    outline: none;
+    scrollbar-width: none;
+  }
+  .tl-slide-track::-webkit-scrollbar {
+    display: none;
+  }
+  .tl-slide-tick {
+    height: 3px;
+    width: 10px;
+    cursor: pointer;
+    border-radius: 999px;
+    background-color: var(--tl-stone);
+    outline: none;
+    transition:
+      width 200ms var(--tl-ease),
+      background-color 200ms var(--tl-ease);
+  }
+  .tl-slide-tick:hover {
+    background-color: var(--tl-hair-strong);
+  }
+  .tl-slide-tick[aria-current="true"] {
+    width: 22px;
+    background-color: var(--primary);
+  }
+
+  .tl-cmd-shell {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 0.5px solid var(--tl-hair-mid);
+    background-color: var(--popover);
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--popover-foreground);
+    box-shadow: var(--tl-shadow-modal);
+  }
+  .tl-cmd-head {
+    display: flex;
+    height: 48px;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 0.5px solid var(--tl-hair);
+    padding-inline: 16px;
+    color: var(--tl-ink-3);
+  }
+  .tl-cmd-list {
+    max-height: 320px;
+    scroll-padding-block: 6px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 8px;
+    outline: none;
+  }
+  .tl-cmd-row {
+    position: relative;
+    display: flex;
+    min-height: 36px;
+    cursor: pointer;
+    align-items: center;
+    gap: 10px;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--foreground);
+    outline: none;
+    user-select: none;
+  }
+  .tl-cmd-row[data-active],
+  .tl-cmd-row:hover {
+    background-color: var(--tl-parchment);
+  }
+
+  .tl-empty-stage {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 10px;
+    border: 0.5px solid var(--tl-hair);
+    background-color: var(--card);
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .tl-action-rail {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 12px;
+    border: 0.5px solid var(--tl-hair-mid);
+    background-color: var(--popover);
+    padding: 6px 8px;
+    font-size: 13px;
+    color: var(--popover-foreground);
+    box-shadow: var(--tl-shadow-float);
+  }
+  .tl-pager-list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--tl-mono);
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes tl-pulse-ink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-shimmer,
+  .tl-shimmer-text,
+  .tl-pulse-ink {
+    animation: none;
+  }
+  .tl-press:active {
+    scale: none;
+  }
+}

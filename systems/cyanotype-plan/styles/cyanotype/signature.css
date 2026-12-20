@@ -1,0 +1,442 @@
+/*
+ * Cyanotype Plan · signature classes (v3 · Flat Precision Architectural Blueprint Workbench)
+ *
+ * Prussian blueprint navy (#08172b dark / #eef5fc light) with restrained 1px drafting hairlines,
+ * flat tonal surface stepping (zero card/button drop shadows), and five-tier flat button controls.
+ *
+ * Drafting surfaces & grids
+ * - .hb-grid          28px architectural blueprint coordinate grid
+ * - .hb-grid-major    dual-tier 28px minor + 140px (5×28px) major drafting grid
+ * - .hb-board         6px-radius flat blueprint artboard with 1px rule and subtle 4-corner 6px ticks
+ * - .hb-chrome        26px flat blueprint title-block strip (sheet code left, scale/revision right; zero dots)
+ * - .hb-node          4px-radius flat schematic card with 1px hairline border
+ * - .hb-zone          4px-radius 1px dashed schematic zone frame
+ * - .hb-rule          1px architectural hairline divider
+ * - .hb-plate         recessed Prussian blueprint datum plate with 28px cyan grid & crisp 1px rule
+ * - .hb-overlay       6px-radius floating popover/dialog surface with crisp 1px border
+ *
+ * Five-tier flat button controls & markers
+ * - .hb-action        Tier 1 Primary CTA: flat high-contrast drafting-white (dark) / Prussian blue (light)
+ * - .hb-tool          Tier 2 Secondary control: restrained mid-Prussian solid fill + 1px soft hairline
+ * - .hb-outline       Tier 3 Outline control: transparent fill + crisp 1px engineering rule border
+ * - .hb-ghost         Tier 4 Ghost control: borderless quiet hover surface for toolbars & inline actions
+ * - .hb-destructive   Tier 5 Destructive control: restrained flat architectural vermilion-brick fill
+ * - .hb-field         38px flat blueprint input/select field (3px radius, crisp 1.5px focus ring)
+ * - .hb-tray          recessed blueprint segment/tab tray (3px radius, 3px pad, 1px hairline)
+ * - .hb-selected      active selection: full-perimeter 1px cyan border + soft wash (zero left bar)
+ * - .hb-indicator     34px geometric emblem/step badge
+ * - .hb-pill          24px flat technical status tag (3px radius, text-only, zero colored dots)
+ * - .hb-key-chip      24px compact shortcut chip (3px radius)
+ * - .hb-connector     dashed blueprint connector rail
+ *
+ * Typography & motion
+ * - .hb-display       upright bold Space Grotesk heading
+ * - .hb-coord         11px sentence-case IBM Plex Mono coordinate, elevation & scale readout (tabular-nums)
+ * - .hb-num           tabular blueprint figure readout
+ * - .hb-cents         muted fractional readout
+ * - .hb-press         restrained flat transition with zero drop shadow
+ * - .hb-shimmer · .hb-shimmer-text
+ */
+
+@layer components {
+  /* ── drafting grids ───────────────────────────────────────── */
+  .hb-grid {
+    background-image:
+      linear-gradient(var(--hb-grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--hb-grid-line) 1px, transparent 1px);
+    background-size: var(--hb-grid) var(--hb-grid);
+  }
+
+  .hb-grid-major {
+    background-image:
+      linear-gradient(var(--hb-grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--hb-grid-major) 1px, transparent 1px),
+      linear-gradient(var(--hb-grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--hb-grid-line) 1px, transparent 1px);
+    background-size:
+      var(--hb-grid-span) var(--hb-grid-span),
+      var(--hb-grid-span) var(--hb-grid-span),
+      var(--hb-grid) var(--hb-grid),
+      var(--hb-grid) var(--hb-grid);
+  }
+
+  /* ── surfaces & artboards (flat tonal hierarchy, zero card shadow) ── */
+  .hb-board {
+    position: relative;
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--hb-hair);
+    border-radius: var(--hb-r-board);
+    box-shadow: none;
+    background-image:
+      linear-gradient(var(--hb-tick), var(--hb-tick)),
+      linear-gradient(var(--hb-tick), var(--hb-tick)),
+      linear-gradient(var(--hb-tick), var(--hb-tick)),
+      linear-gradient(var(--hb-tick), var(--hb-tick)),
+      linear-gradient(var(--hb-tick), var(--hb-tick)),
+      linear-gradient(var(--hb-tick), var(--hb-tick)),
+      linear-gradient(var(--hb-tick), var(--hb-tick)),
+      linear-gradient(var(--hb-tick), var(--hb-tick));
+    background-size:
+      6px 1px, 1px 6px,
+      6px 1px, 1px 6px,
+      6px 1px, 1px 6px,
+      6px 1px, 1px 6px;
+    background-position:
+      top 4px left 4px, top 4px left 4px,
+      top 4px right 4px, top 4px right 4px,
+      bottom 4px left 4px, bottom 4px left 4px,
+      bottom 4px right 4px, bottom 4px right 4px;
+    background-repeat: no-repeat;
+  }
+
+  .hb-chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 28px;
+    padding: 0 16px;
+    background-color: var(--hb-well);
+    border-bottom: 1px solid var(--hb-hair);
+    color: var(--hb-ink-dim);
+    font-family: var(--hb-mono);
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hb-node {
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--hb-hair);
+    border-radius: var(--hb-r-node);
+    box-shadow: none;
+    transition:
+      border-color var(--hb-quick) var(--hb-ease),
+      background-color var(--hb-quick) var(--hb-ease);
+  }
+
+  .hb-node:hover {
+    border-color: var(--hb-rule);
+  }
+
+  .hb-zone {
+    border: 1px dashed var(--hb-dash);
+    border-radius: var(--hb-r-zone);
+    background-color: color-mix(in srgb, var(--hb-well) 45%, transparent);
+  }
+
+  .hb-rule {
+    border-bottom: 1px solid var(--hb-hair);
+  }
+
+  .hb-plate {
+    position: relative;
+    color: var(--hb-hero-ink);
+    background-color: var(--hb-hero-bg);
+    background-image:
+      linear-gradient(var(--hb-hero-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--hb-hero-grid) 1px, transparent 1px);
+    background-size: var(--hb-grid) var(--hb-grid);
+    border: 1px solid var(--hb-hero-border);
+    border-radius: var(--hb-r-board);
+    box-shadow: none;
+    --card-foreground: var(--hb-hero-ink);
+    --foreground: var(--hb-hero-ink);
+    --muted-foreground: var(--hb-hero-muted);
+    --hb-ink-dim: var(--hb-hero-muted);
+    --hb-success-ink: #7ae0bf;
+    --hb-danger-ink: #fca5a5;
+  }
+
+  .hb-overlay {
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    border: 1px solid var(--hb-rule);
+    border-radius: var(--hb-r-board);
+    box-shadow: var(--hb-float);
+  }
+
+  /* ── five-tier flat button controls ───────────────────────── */
+  /* Tier 1 · Primary */
+  .hb-action {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: var(--hb-r-ctl);
+    box-shadow: none;
+    transition:
+      background-color var(--hb-quick) var(--hb-ease),
+      border-color var(--hb-quick) var(--hb-ease),
+      color var(--hb-quick) var(--hb-ease);
+  }
+
+  .hb-action:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--hb-pri-hover);
+    border-color: var(--hb-pri-hover);
+  }
+
+  .hb-action:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--hb-pri-active);
+    border-color: var(--hb-pri-active);
+  }
+
+  /* Tier 2 · Secondary */
+  .hb-tool {
+    color: var(--secondary-foreground);
+    background-color: var(--secondary);
+    border: 1px solid var(--hb-sec-border);
+    border-radius: var(--hb-r-ctl);
+    box-shadow: none;
+    transition:
+      background-color var(--hb-quick) var(--hb-ease),
+      border-color var(--hb-quick) var(--hb-ease),
+      color var(--hb-quick) var(--hb-ease);
+  }
+
+  .hb-tool:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--hb-sec-hover);
+    border-color: var(--hb-rule);
+  }
+
+  .hb-tool:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--hb-sec-active);
+  }
+
+  .hb-tool.is-on,
+  .hb-tool[aria-pressed="true"],
+  .hb-tool[data-pressed]:not([data-popup-open]) {
+    color: var(--hb-select-ink);
+    background-color: var(--hb-select);
+    border-color: var(--hb-brand);
+  }
+
+  /* Tier 3 · Outline */
+  .hb-outline {
+    color: var(--foreground);
+    background-color: transparent;
+    border: 1px solid var(--hb-rule);
+    border-radius: var(--hb-r-ctl);
+    box-shadow: none;
+    transition:
+      background-color var(--hb-quick) var(--hb-ease),
+      border-color var(--hb-quick) var(--hb-ease),
+      color var(--hb-quick) var(--hb-ease);
+  }
+
+  .hb-outline:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--hb-select);
+    border-color: var(--hb-brand);
+    color: var(--hb-select-ink);
+  }
+
+  .hb-outline:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--hb-select-hover);
+  }
+
+  /* Tier 4 · Ghost */
+  .hb-ghost {
+    color: var(--muted-foreground);
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--hb-r-ctl);
+    box-shadow: none;
+    transition:
+      background-color var(--hb-quick) var(--hb-ease),
+      color var(--hb-quick) var(--hb-ease);
+  }
+
+  .hb-ghost:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--hb-select);
+    color: var(--foreground);
+  }
+
+  .hb-ghost:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--hb-select-hover);
+  }
+
+  /* Tier 5 · Destructive */
+  .hb-destructive {
+    color: #ffffff;
+    background-color: var(--hb-danger);
+    border: 1px solid var(--hb-danger);
+    border-radius: var(--hb-r-ctl);
+    box-shadow: none;
+    transition:
+      background-color var(--hb-quick) var(--hb-ease),
+      border-color var(--hb-quick) var(--hb-ease);
+  }
+
+  .hb-destructive:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--hb-danger-hover);
+    border-color: var(--hb-danger-hover);
+  }
+
+  /* ── fields, trays & selection ────────────────────────────── */
+  .hb-field {
+    background-color: var(--hb-well);
+    color: var(--foreground);
+    border: 1px solid var(--hb-rule);
+    border-radius: var(--hb-r-ctl);
+    box-shadow: none;
+    transition:
+      border-color var(--hb-quick) var(--hb-ease),
+      outline-color var(--hb-quick) var(--hb-ease),
+      background-color var(--hb-quick) var(--hb-ease);
+  }
+
+  .hb-field:hover:not(:disabled):not([data-disabled]) {
+    border-color: var(--hb-dash);
+  }
+
+  .hb-field:focus-visible,
+  .hb-field:focus-within {
+    border-color: var(--ring);
+    outline: 1.5px solid var(--ring);
+    outline-offset: 0;
+    background-color: var(--card);
+  }
+
+  .hb-field[aria-invalid="true"],
+  .hb-field:has([aria-invalid="true"]) {
+    border-color: var(--destructive);
+    outline-color: var(--destructive);
+  }
+
+  .hb-tray {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--hb-r-ctl);
+    border: 1px solid var(--hb-hair);
+    background-color: var(--hb-well);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .hb-selected {
+    color: var(--hb-select-ink);
+    background-color: var(--hb-select);
+    border-color: var(--hb-brand);
+  }
+
+  .hb-selected svg {
+    color: var(--hb-brand);
+  }
+
+  /* ── indicators, tags & connectors ────────────────────────── */
+  .hb-indicator {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    border-radius: var(--hb-r-ctl);
+    font-family: var(--hb-mono);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hb-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--hb-h-pill);
+    padding: 2px 9px;
+    border-radius: var(--hb-r-pill);
+    font-family: var(--hb-mono);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .hb-key-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--hb-h-xs);
+    padding: 2px 8px;
+    border-radius: var(--hb-r-ctl);
+    font-family: var(--hb-mono);
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .hb-connector {
+    border-color: var(--hb-dash);
+    border-style: dashed;
+  }
+
+  /* ── typography & readouts ────────────────────────────────── */
+  .hb-display {
+    font-family: var(--hb-display);
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+
+  .hb-coord {
+    font-family: var(--hb-mono);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hb-num {
+    font-family: var(--hb-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.025em;
+  }
+
+  .hb-cents {
+    color: var(--hb-ink-dim);
+    font-weight: inherit;
+  }
+
+  /* ── motion ───────────────────────────────────────────────── */
+  .hb-press {
+    transition:
+      background-color var(--hb-quick) var(--hb-ease),
+      color var(--hb-quick) var(--hb-ease),
+      border-color var(--hb-quick) var(--hb-ease);
+  }
+
+  .hb-shimmer {
+    background: linear-gradient(90deg, var(--hb-well), var(--hb-well-deep), var(--hb-well));
+    background-size: 200% 100%;
+    animation: hb-shimmer 1.4s linear infinite;
+  }
+
+  .hb-shimmer-text {
+    color: transparent;
+    background: linear-gradient(90deg, var(--muted-foreground) 0%, var(--hb-brand) 50%, var(--muted-foreground) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: hb-shimmer 1.6s linear infinite;
+  }
+}
+
+@keyframes hb-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-shimmer,
+  .hb-shimmer-text {
+    animation: none;
+  }
+}

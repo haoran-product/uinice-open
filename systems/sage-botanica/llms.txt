@@ -1,0 +1,106 @@
+# Sage Botanica
+
+> UINice Open Design System (MIT): botanical leaf-cut & tonal sage architecture (自然植物), 81 component source files (Tailwind v4, Base UI, shadcn/ui-compatible), 4 responsive templates. Start with `README.md`; workflow rules live in `../../SKILL.md`.
+
+## Start here
+
+- [README.md](README.md): visual language, the five foundational rules, signature classes, and component folder (`sage`).
+- [STYLE.md](STYLE.md): setup guide, Sage Botanica measured-vs-shadcn specification table, design rules, and complete 81-file component directory.
+- [choose.md](choose.md): when to choose Sage Botanica, when to choose another pack, and scenario → component lookup.
+- [../../references/patterns.md](../../references/patterns.md): common interface compositions (sign-in, empty state, filtered table, settings form, delete confirmation).
+
+## Templates
+
+- [templates/dashboard/page.tsx](templates/dashboard/page.tsx): botanical orders back-office — open `.sb-botanical-canvas`, flat `244px` sidebar, `46px` search bar, `.sb-canopy-tile` leaf-cut KPIs, revenue `AreaChart`, sage-wash `DonutChart`, filterable orders table, mobile `.sb-dock`.
+- [templates/assistant/page.tsx](templates/assistant/page.tsx): botanical AI assistant — conversation history sidebar, leaf-vein header with `21px` badge, tool-call and chain-of-thought cards, leaf-cut `PromptInput` composer.
+- [templates/settings/page.tsx](templates/settings/page.tsx): workspace configuration — flat `14px` cards, `46px` stem-outlined inputs, `RadioCards` with `.sb-scoop` price bays, squircle-thumb switches, warm-clay destructive alert, leaf-cut confirm dialog.
+- [templates/landing/page.tsx](templates/landing/page.tsx): product showcase — stem-tab `Navbar`, `41px` `.sb-leaf-cut` asymmetric hero with botanical spec triad and `54px` CTA bar, warm `.sb-clay-banner` strip, 6-column live component bento, clean footer.
+
+## Styles
+
+- [styles/sage/tokens.css](styles/sage/tokens.css): misty sage & deep-forest dark palette (`#4e7e54` / `#6da675`), measured `--sb-*` dimensions (`--sb-r-leaf`, `--sb-r-dock`, `--sb-r-squircle`, `--sb-ctl-h`, `--sb-tile`), Outfit / Plus Jakarta Sans / JetBrains Mono font stacks.
+- [styles/sage/signature.css](styles/sage/signature.css): `.sb-botanical-canvas` `.sb-leaf-cut` `.sb-leaf-panel` `.sb-card-leaf` `.sb-scoop` `.sb-clay-banner` `.sb-canopy-tile` `.sb-cta` `.sb-leaf-btn` `.sb-squircle` `.sb-squircle-mini` `.sb-field` `.sb-pill` `.sb-stem-tabs` `.sb-active-leaf` `.sb-dock` `.sb-canopy` `.sb-display` `.sb-banner-title` `.sb-price` `.sb-kicker` `.sb-spec-label` `.sb-dot-bar` `.sb-press`.
+
+## Components
+
+- [ActionBar](docs/action-bar.md): Floating selection toolbar echoing Sage Botanica's 54px checkout bar: asymmetric `rounded-[14px] rounded-bl-[28px]` `.sb-canopy` surface (`shadow-sb-canopy`), 21px
+- [Agenda](docs/agenda.md): Botanical day/week schedule: Outfit 16px day headers with a 21px solid sage "Today" pill, separate 14px flat event cards spaced 8px apart (zero divider rules), 
+- [Alert](docs/alert.md): Flat botanical notice block: 14px corners with a 28px bottom-left leaf swoop, zero drop shadow, and a 1px full-perimeter semantic border.
+- [AppLayout](docs/app-layout.md): Open botanical workspace shell on .sb-botanical-canvas (misty sage paper with subtle ring watermarks): a flat 244px left Sidebar next to an unboxed main column 
+- [Area Chart](docs/area-chart.md): Single-series botanical area plot in `--chart-1` sage green over a soft vertical dew fade and `--sb-vein` top rule, inheriting LineChart's dashed leaf-vein grid
+- [Avatar](docs/avatar.md): Botanical squircle tile measured from Sage Botanica's 30px/45px icon blocks: 12px corners at default (36px), 10px at sm (30px), 15px at lg (45px).
+- [Badge](docs/badge.md): Measured from Sage Botanica's 56×21 rating pill (r=12, 12px semibold): 21px tall, 12px rounded capsule with 8px side pad.
+- [Bar Chart](docs/bar-chart.md): Botanical bar columns (`rounded-t-[10px]`) seated inside a soft `--sb-dew` tray (`rounded-[14px] rounded-bl-[24px]`) over dashed `--sb-vein` leaf-vein gridlines
+- [Breadcrumb](docs/breadcrumb.md): 13px quiet mist trail joined by 1.5px-stroke chevrons; the current page sits inside a compact 10px-radius sage-wash chip with deep herbal semibold ink.
+- [Button](docs/button.md): Measured from Sage Botanica: 46px default botanical bar with 10px corners and 18px horizontal padding (54px wide CTA bar at 8px radius for lg, 38px for sm, 30px fo
+- [Card](docs/card.md): Flat botanical container measured from Sage Botanica: 14px corners, 19px padding, 14px inner rhythm, zero drop shadow.
+- [Carousel](docs/carousel.md): Native CSS scroll-snap carousel calibrated to Sage Botanica: asymmetric `rounded-[14px] rounded-bl-[28px]` slide viewport, 45×45px (`rounded-[15px]`) `.sb-squircle
+- [Cell](docs/cell.md): Individual 14px botanical setting rows stacked 10px apart (no boxed iOS divide-y cards, zero shadow), headed by a 12px uppercase .sb-kicker label, with 38px 12p
+- [ChainOfThought](docs/chain-of-thought.md): Botanical reasoning fold: 30px 10px-radius sage-wash trigger pill opening a 2px vertical stem trail with 11px 4px-radius squircle nodes (filled primary sage whe
+- [Chart Tooltip](docs/chart-tooltip.md): Floating leaf-cut canopy popover (`rounded-[14px] rounded-bl-[24px]`, 1px `--sb-vein` border, `shadow-sb-canopy`) pairing a 9px uppercase spec title, rounded-sq
+- [ChatAttachment](docs/chat-attachment.md): Botanical leaf-cut file chip (`h-[50px] rounded-[14px] rounded-bl-[20px]`) pairing a 34×34px squircle icon tile in `--sb-leaf` with a right-edge parabolic `.sb-
+- [ChatConversation](docs/chat-conversation.md): Auto-sticking botanical transcript viewport (`gap-[16px]`, `px-[19px] py-[22px]`) with a subtle top dew fade, sage-scoop scrollbar tint, and a 38×38 (`rounded-[
+- [ChatList](docs/chat-list.md): Botanical thread index: 38px 14px-radius stem-outlined search field, 9px uppercase date kickers (.sb-spec-label), and 40px 12px-radius thread rows where the act
+- [ChatLoader](docs/chat-loader.md): Botanical thinking indicators echoing Sage Botanica's 15×5px / 5×5px indicator cadence: dots = elongated sage pill + two 5px dots pulsing in turn; shimmer = sparkl
+- [ChatMessage](docs/chat-message.md): Botanical chat bubbles: user messages sit right-aligned in tonal sage wash (14px corners, 4px tucked bottom-right); assistant messages sit left-aligned in misty
+- [ChatSource](docs/chat-source.md): Botanical citation chips (28px 12px-radius sage-wash chips or 18px inline squircle badges) that reveal a floating leaf-cut .sb-canopy preview card with source d
+- [CheckboxButtonGroup](docs/checkbox-button-group.md): Multi-select drawn as 42px botanical chips or 14px leaf-cut cards (zero shadow).
+- [Checkbox](docs/checkbox.md): 22×22px botanical squircle (`rounded-[8px]`) on soft `--sb-dew` wash with a `1.5px` `--sb-stem` edge; checked or indeterminate fills solid herbal sage primary w
+- [CodeBlock](docs/code-block.md): Leaf-cut code vessel (`rounded-[14px] rounded-bl-[24px]`) on `--sb-code-bg` with a 1px `--sb-vein` border and zero shadow.
+- [Command](docs/command.md): Keyboard-driven botanical command palette: leaf-cut `.sb-canopy` vessel (`rounded-[14px] rounded-bl-[41px]`), sage-wash header band holding Sage Botanica's 46px `-
+- [Composed Chart](docs/composed-chart.md): Dual-axis botanical plot seated on a soft `--sb-dew` leaf-cut stage (`rounded-[14px] rounded-bl-[24px]`): borderless `10px`-top `--sb-scoop` bars (`--chart-1` o
+- [ContextMenu](docs/context-menu.md): Right-click botanical menu matching DropdownMenu: leaf-cut .sb-canopy popup, 38px 10px-radius rows, sage-wash highlight, 9px uppercase section labels, and herba
+- [DataGrid](docs/data-grid.md): Flat 14px leaf-cut botanical table frame (28px bottom-left swoop, 1px vein edge, zero drop shadow) with 9px uppercase sortable headers, 20px squircle checkboxes
+- [Table](docs/data-table.md): Open botanical table: 9px uppercase spec headers (.sb-spec-label) with zero header background, 48px rows separated by 1px --sb-vein lines, sage-wash selected ro
+- [Dialog](docs/dialog.md): Floating botanical canopy overlay: 14px corners with Sage Botanica's signature 41px bottom-left leaf swoop, 1px vein frame, canopy shadow (shadow-sb-canopy), 22px 
+- [Donut Chart](docs/donut-chart.md): Botanical ring chart on a `--sb-leaf` sage-wash track with a soft `--sb-dew` center medallion, Outfit 17px center figure, and 9px uppercase spec caption.
+- [DropZone](docs/drop-zone.md): Leaf-cut dashed upload field (`rounded-[14px] rounded-bl-[28px]`, `1.5px` dashed `--sb-stem`) with a 45×45 (`rounded-[15px]`) botanical squircle icon tile, 14px
+- [DropdownMenu](docs/dropdown-menu.md): Floating leaf-cut .sb-canopy menu (14px/28px corners, 1px vein border, canopy shadow) with 38px 10px-radius botanical rows, sage wash highlights, 9px uppercase 
+- [Emoji Picker](docs/emoji-picker.md): Leaf-cut `.sb-canopy` emoji popover featuring a sage-wash header band with Sage Botanica's 46px stem search field, flush-left `18×2px` active stem category tabs, 9
+- [Emoji Reaction](docs/emoji-reaction.md): Botanical reaction chips (`h-[30px] rounded-[12px]`, sm `h-[24px] rounded-[10px]`): flat misty card with 1px `--sb-vein` border when off, shifting to `--sb-leaf
+- [Empty State](docs/empty-state.md): Asymmetric 41px bottom-left leaf-cut sage wash panel (.sb-leaf-cut) with a 45×45px 15px-radius misty-white squircle icon tile (.sb-squircle), 18px Outfit title,
+- [File Tree](docs/file-tree.md): Botanical ARIA file navigator seated in a flat `14px` card (`border-(--sb-vein)`) with vertical `--sb-vein` branch stems, `36px` `10px`-radius rows, and `.sb-ac
+- [FloatingToc](docs/floating-toc.md): Sticky botanical outline: 9px uppercase .sb-spec-label title, quiet mist rows where the active section shifts to tonal sage wash with a 1px --sb-scoop perimeter border.
+- [HoloCard](docs/holo-card.md): Asymmetric 41px bottom-left leaf-cut botanical card (`.sb-leaf-cut`) paired with Sage Botanica's decorative right-edge parabolic scoop bay (`rounded-l-[82px] bg-(-
+- [HoverCard](docs/hover-card.md): Floating read-only botanical preview card (.sb-canopy: 14px/28px leaf-cut corners, canopy shadow, 18px pad) triggered from a stem-underlined inline phrase.
+- [InlineSelect](docs/inline-select.md): Sentence-level botanical select: inherits surrounding type size, marks the editable phrase with a 2px herbal sage stem underline and a 1.5px-stroke chevron, ope
+- [Input](docs/input.md): Measured from Sage Botanica's search bar (337×46, r=14, 1px stem stroke, 16px side pad): 46px tall, 14px corners, crisp 1px --sb-stem outline on misty card with ze
+- [ItemCard](docs/item-card.md): Direct Sage Botanica product card anatomy: 14px tonal sage-wash container (--sb-leaf) with zero border and zero shadow, 45px 15px-radius misty-white squircle icon 
+- [Kanban](docs/kanban.md): Botanical status lanes in dew wash (14px corners with 28px bottom-left leaf swoop, zero shadow), 12px uppercase .sb-kicker column headings paired with 21px soli
+- [Kbd](docs/kbd.md): Botanical mini-squircle keyboard cap (`h-[24px] min-w-[24px] rounded-[10px]`) in `--sb-leaf` wash with a 1px `--sb-vein` hairline and `JetBrains Mono` 11px semi
+- [KPI](docs/kpi.md): Botanical metric tile measured from Sage Botanica: 12px uppercase kicker label (.sb-kicker), Outfit tabular figure (26px / 31px), and semantic delta.
+- [Line Chart](docs/line-chart.md): Hand-written botanical SVG line plot over dashed `--sb-vein` gridlines with 10px uppercase Outfit ticks, `--sb-stem` crosshair, and a leaf-cut canopy tooltip (`
+- [List View](docs/list-view.md): Sage Botanica-inspired separate 14px botanical rows separated by 10px gaps (no divider rules).
+- [Map](docs/map.md): Botanical world map framed inside Sage Botanica's asymmetric 41px leaf-cut wash (`.sb-leaf-cut`), plotted with rounded botanical land tiles in `--sb-scoop`, double
+- [Markdown](docs/markdown.md): Zero-dependency React element renderer styled in Sage Botanica botanical prose (`14px / 22px`, Outfit headings, sage-wash inline code pills, 24px leaf-cut blockq
+- [NativeSelect](docs/native-select.md): Native <select> styled to Sage Botanica's 46px stem-outlined search field (sm 38px), 14px corners, 16px side pad, zero shadow.
+- [Navbar](docs/navbar.md): Botanical top navigation measured from Sage Botanica: 38px 12px-squircle brand tile + uppercase 18px Outfit wordmark, stem-underlined navigation links (active carr
+- [NumberStepper](docs/number-stepper.md): 46px (sm 38px) 14px-radius stem-outlined botanical stepper with 30px 10px-radius squircle − / + pads and 17px Outfit medium tabular quantity readout (matching P
+- [Number Value](docs/number-value.md): Sage Botanica botanical numeral formatted via `Intl.NumberFormat` in Outfit display (`font-sb-display tabular-nums`).
+- [Pagination](docs/pagination.md): Botanical page tray (`rounded-[14px] bg-(--sb-dew)/70 p-[4px]`): 38px `10px`-radius squircle page buttons in Outfit tabular numerals where the active page fills
+- [Pressable Feedback](docs/pressable-feedback.md): Botanical tactile wrapper: scales smoothly (`0.98` on `--sb-ease`) while an expanding translucent sage-scoop dew ring (`--sb-scoop` wash + `--sb-brand` rim, ech
+- [Progress](docs/progress.md): Nested 10px botanical meter groove (`rounded-full bg-(--sb-leaf) p-[2px]`) filled with solid herbal sage primary, paired with a 12px uppercase `.sb-kicker` on t
+- [PromptInput](docs/prompt-input.md): Botanical AI composer: 14px corners with a 28px bottom-left leaf swoop, 1px stem border on misty card (zero shadow), auto-growing 14px textarea, 30px sage-wash 
+- [PromptSuggestions](docs/prompt-suggestion.md): Starter prompt chips (38px 12px-radius stem-outlined botanical buttons) or 2-column Sage Botanica tonal sage-wash cards (14px corners, 24px bottom-left leaf swoop,
+- [Radar Chart](docs/radar-chart.md): Botanical multi-axis rosette chart seated on a soft `--sb-leaf` outer wash with dashed `--sb-vein` inner rings, 10px uppercase Outfit axis labels (`--sb-brand-t
+- [Radial Chart](docs/radial-chart.md): Concentric botanical progress rings (`rings`) or a half-circle canopy gauge (`gauge`) on `--sb-leaf` tracks, framing Outfit tabular center figures (`26px` gauge
+- [Radio](docs/radio-cards.md): RadioGroupItem: 20px stem-outlined botanical circle; checked pulls a 6px herbal sage ring around a crisp card center.
+- [Rating](docs/rating.md): Botanical star rating echoing Sage Botanica's Screen 2 star badges: solid primary sage stars over `--sb-scoop` resting stars, seated in a 21px (`rounded-[12px]`) s
+- [Resizable](docs/resizable.md): Botanical split-pane vessel (`rounded-[14px]`) separated by a 1px `--sb-vein` leaf-vein divider carrying a soft herbal stem pill and an optional `.sb-squircle-m
+- [RichTextEditor](docs/rich-text-editor.md): Leaf-cut rich editor (`rounded-[14px] rounded-bl-[24px]`, 1px `--sb-stem` border, zero shadow) with a sage-dew toolbar of 30×30 (`rounded-[10px]`) mini-squircle
+- [Segment](docs/segment.md): Tonal sage wash rail (14px corners, 4px inset) with 10px botanical pill options; the active option fills solid herbal sage with crisp light ink and zero drop sh
+- [Select](docs/select.md): Trigger matches Sage Botanica's 46px search field (14px corners, 1px stem outline, 16px side pad; sm 38px).
+- [Sheet](docs/sheet.md): Edge-sliding botanical panel echoing Sage Botanica's 28px-radius dock: inner corners curve at 28px with canopy elevation (shadow-sb-canopy), 1px vein edge, 20px Ou
+- [Sidebar](docs/sidebar.md): Flat 244px botanical rail on misty sidebar paper (1px right vein border, zero drop shadow; 28px right-rounded canopy drawer below md).
+- [Slider](docs/slider.md): Nested 10px tonal sage wash groove (`bg-(--sb-leaf) p-[2px]`), solid herbal sage range fill, and a 22×22px (`rounded-[9px]`) botanical squircle thumb with a 2px
+- [Sparkline](docs/sparkline.md): Compact 40px botanical trend curve seated in a soft `--sb-dew` rounded track (`rounded-[10px]`) with a dashed `--sb-vein` midline guide, optional fading dew was
+- [Stepper](docs/stepper.md): Botanical horizontal step ribbon (`rounded-[14px] bg-(--sb-dew)/60`): 30×30px `.sb-squircle-mini` step tiles joined by 2px rounded sage veins; the active step f
+- [Switch](docs/switch.md): Botanical toggle: 44×24px capsule track (32×18px for sm) with an 18px rounded-squircle thumb (8px radius, zero shadow).
+- [Tabs](docs/tabs.md): default / line = Sage Botanica category tabs (Indoor / Flower / Green): 14px medium mist labels, active turns 14px semibold deep sage with a flush-left 32×2px bota
+- [TextShimmer / Skeleton](docs/text-shimmer.md): `TextShimmer` sweeps sage mist across Outfit status copy (`13px font-semibold`); `Skeleton` renders a flat leaf-cut placeholder block (`rounded-[14px] rounded-b
+- [Timeline](docs/timeline.md): Botanical stem timeline: 2px --sb-vein vertical stem joining 12×12px 4px-radius squircle nodes (filled herbal sage when active, stem-outlined mist card when pen
+- [Toast](docs/toast.md): Floating leaf-cut .sb-canopy notification (14px/28px corners, canopy shadow) with a 30×30px 10px-radius botanical squircle status icon tile and crisp action lin
+- [ToolCall](docs/tool-call.md): Collapsible 14px botanical trace block (1px vein border, zero shadow) with a 30px 10px-radius sage squircle icon, JetBrains Mono tool name, 21px solid status pi
+- [Tooltip](docs/tooltip.md): Compact 12px-radius botanical canopy pill (matching Sage Botanica's rating capsule radius) in deep leaf ink with light text, canopy shadow, and 12px medium copy.
+- [TrendChip](docs/trend-chip.md): Measured 21px botanical pill (`h-[21px] rounded-[12px] px-[8px]`, from Sage Botanica's botanical spec rating capsules): solid success sage fill for positive deltas, solid 
+- [Widget](docs/widget.md): Flat leaf-cut dashboard vessel (`rounded-[14px] rounded-bl-[28px]`, `border-(--sb-vein)`, zero shadow) with a 52px Outfit header row, optional `--sb-vein` divid

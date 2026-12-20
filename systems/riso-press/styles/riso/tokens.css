@@ -1,0 +1,335 @@
+/*
+ * Riso Press · tokens
+ * UINice Open Design System (MIT) · 3-drum Risograph print craft, uncoated archival cream stock,
+ * dual-ink registration offset & towering condensed poster typography.
+ *
+ * Uncoated cream cotton stock (#f2ebdc), press proof sheet (#f9f5eb), soy press black ink (#161411),
+ * Drum 1 Fluorescent Carmine primary (#cc1b62, hue 336deg), Drum 2 Federal Blue overprint (#15489c),
+ * Drum 3 Sunflower Yellow highlight (#e5a600), Drum 4 Pine Spruce (#1b694f).
+ * Upright condensed Antonio display headings (never italic), Work Sans body,
+ * Spline Sans Mono for registration kickers, edition stamps and tabular figures.
+ * v2 (11-27): every size below is measured from Riso Press's 3-drum Risograph print specification, not shadcn defaults.
+ * Square cut corners everywhere (radius 0); only tags (999px), dots, avatars and step discs are round.
+ * No blurred shadows anywhere: depth is a 2px / 3px misregistration plate in drum-2 blue.
+ *
+ * How it plugs in:
+ * - Defines every semantic surface/ink token (--background, --primary, --sidebar...).
+ * - Selectors are `html:root` and `html.dark` for clean theme switching.
+ * - Extra variables are prefixed --dr-.
+ */
+
+@font-face {
+  font-family: "Antonio Variable";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("./fonts/Antonio-Variable-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Work Sans Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/WorkSans-Variable-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Spline Sans Mono Variable";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("./fonts/SplineSansMono-Variable-latin.woff2") format("woff2");
+}
+
+html:root {
+  color-scheme: light;
+
+  /* ── core semantic variables ── */
+  --background: #f2ebdc;
+  --foreground: #161411;
+  --card: #f9f5eb;
+  --card-foreground: #161411;
+  --popover: #fcf9f2;
+  --popover-foreground: #161411;
+  --primary: #cc1b62;
+  --primary-foreground: #fcf9f2;
+  --secondary: #e8dec8;
+  --secondary-foreground: #161411;
+  --muted: #e6dcc6;
+  --muted-foreground: #524a3f;
+  --accent: #e4d8bf;
+  --accent-foreground: #161411;
+  --destructive: #b91c1c;
+  --border: #2c2721;
+  --input: #161411;
+  --ring: #15489c;
+  --chart-1: #cc1b62;
+  --chart-2: #15489c;
+  --chart-3: #e5a600;
+  --chart-4: #1b694f;
+  --chart-5: #161411;
+  --radius: 0rem;
+  --sidebar: #ece3cf;
+  --sidebar-foreground: #161411;
+  --sidebar-primary: #cc1b62;
+  --sidebar-primary-foreground: #fcf9f2;
+  --sidebar-accent: #e1d4b8;
+  --sidebar-accent-foreground: #161411;
+  --sidebar-border: #2c2721;
+  --sidebar-ring: #15489c;
+  --font-sans: var(--dr-sans);
+
+
+  /* ── measures (from the .fig; see STYLE.md §2 "Measured, not shadcn") ── */
+  --dr-margin: 32px;            /* sheet margin: 32px inside a 600px moment card */
+  --dr-page-margin: clamp(16px, 5vw, 96px); /* 64px on 1080 posters, 96px on the 1920 hero */
+  --dr-gutter: 18px;            /* widest stack gap in the file (cover tag row) */
+  --dr-measure: 1000px;         /* hero text column on the 1920 hero */
+  --dr-misreg: 2px;             /* headline ghost offset */
+  --dr-misreg-wide: 3px;        /* cover / poster ghost offset */
+  --dr-frame: 2px;              /* avatar + sticker stroke */
+  --dr-tag-line: 1.5px;         /* cover tag pill stroke */
+  --dr-rule-heavy: 3px;         /* broken-rule ink run */
+  --dr-ctl-h: 38px;             /* stat band height; button / field default */
+  --dr-ctl-h-sm: 30px;
+  --dr-ctl-h-xs: 23px;          /* corner sticker body without the turn */
+  --dr-ctl-h-lg: 46px;
+  --dr-row-h: 34px;             /* ledger row */
+  --dr-index-w: 248px;          /* folio index column (sidebar) */
+
+  /* ── Riso Press typography & drum inks ── */
+  --dr-display: "Antonio Variable", "Antonio", "Arial Narrow", "PingFang SC", "Noto Sans SC", sans-serif;
+  --dr-sans: "Work Sans Variable", "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --dr-mono: "Spline Sans Mono Variable", "Spline Sans Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --dr-brand: #cc1b62;
+  --dr-brand-text: #a5144e;
+  --dr-ink-blue: #15489c;
+  --dr-ink-blue-soft: #dce6f7;
+  --dr-ink-yellow: #e5a600;
+  --dr-ink-yellow-soft: #f9ecc4;
+  --dr-spark: #1b694f;
+  --dr-spark-text: #14503c;
+  --dr-pink: #cc1b62;
+  --dr-pink-soft: #fadbe7;
+  --dr-soft: #e6dac2;
+  --dr-soft-hover: #dacbb0;
+  --dr-soft-foreground: #161411;
+  --dr-faint: #6f6659;
+  --dr-canvas: #f9f5eb;
+  --dr-surface-2: #e8dec8;
+  --dr-surface-3: #d8ccb2;
+  --dr-hairline: #c9bca2;
+  --dr-rule: #161411;
+  --dr-success: #1b694f;
+  --dr-success-soft: #d9ece4;
+  --dr-warning: #8f6300;
+  --dr-warning-soft: #f6e7bb;
+  --dr-danger-soft: #f9dcdc;
+  --dr-danger-fill: #b91c1c;
+
+  /* primary button: Drum 1 Fluorescent Carmine + soy-black frame + Drum 2 Blue overprint offset */
+  --dr-em-from: #cc1b62;
+  --dr-em-to: #cc1b62;
+  --dr-em-hover-from: #b41555;
+  --dr-em-border: #161411;
+  --dr-em-drop: 2px 2px 0 0 #15489c;
+  --dr-em-drop-hover: 3px 3px 0 0 #15489c;
+
+  /* raised surfaces: archival cream card with 2px soy-ink press frame + hard registration drop */
+  --dr-raise-from: #f9f5eb;
+  --dr-raise-to: #f9f5eb;
+  --dr-raise-line: #161411;
+  --dr-raise-hover: #efe6d3;
+  --dr-raise-foreground: #161411;
+  --dr-raise-drop: none;
+
+  /* dual-ink overprint hero plate: Drum 2 Federal Blue halftone + Drum 1 Carmine registration offset */
+  --dr-gold-from: #15489c;
+  --dr-gold-mid: #13408c;
+  --dr-gold-to: #10377a;
+  --dr-dot-ink: rgb(252 249 242 / 0.17);
+  --dr-overprint-edge: #cc1b62;
+  --dr-on-gold: #fcf9f2;
+  --dr-on-gold-muted: #c8daf8;
+
+  /* switch & track */
+  --dr-switch-on: #cc1b62;
+  --dr-switch-thumb: #fcf9f2;
+  --dr-track: #e4d8bf;
+
+  /* hard registration shadows (zero soft blur, pure print offset) */
+  --dr-shadow-sm: 2px 2px 0 0 rgb(21 72 156 / 0.22);
+  --dr-shadow-md: 2px 2px 0 0 #15489c;
+  --dr-shadow-pop: 3px 3px 0 0 #15489c;
+  --dr-overlay-shadow: 3px 3px 0 0 #15489c;
+  --dr-backdrop: rgb(22 20 17 / 0.56);
+
+  /* code block */
+  --dr-code-bg: #ebe1cb;
+  --dr-code-fg: #161411;
+  --dr-code-dim: #524a3f;
+  --dr-code-add: #1b694f;
+  --dr-code-del: #cc1b62;
+  --dr-code-key: #15489c;
+
+  /* sheet */
+  --dr-sheet-radius: 0px;
+  --dr-sheet-line: #161411;
+  --dr-grain-opacity: 0.048;
+
+  /* motion */
+  --dr-ease: cubic-bezier(0.2, 0, 0, 1);
+  --dr-ease-move: cubic-bezier(0.2, 1, 0.3, 1);
+  --dr-quick: 110ms;
+  --dr-medium: 200ms;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --background: #161311;
+  --foreground: #f4edd9;
+  --card: #201b18;
+  --card-foreground: #f4edd9;
+  --popover: #26201c;
+  --popover-foreground: #f4edd9;
+  --primary: #ff4f93;
+  --primary-foreground: #161113;
+  --secondary: #2d2621;
+  --secondary-foreground: #f4edd9;
+  --muted: #2a241f;
+  --muted-foreground: #b8ae9c;
+  --accent: #342c26;
+  --accent-foreground: #f4edd9;
+  --destructive: #ff6b6b;
+  --border: #4e443a;
+  --input: #857766;
+  --ring: #6ba5ff;
+  --chart-1: #ff4f93;
+  --chart-2: #6ba5ff;
+  --chart-3: #f6c438;
+  --chart-4: #4cd4a3;
+  --chart-5: #f4edd9;
+  --sidebar: #1b1714;
+  --sidebar-foreground: #f4edd9;
+  --sidebar-primary: #ff4f93;
+  --sidebar-primary-foreground: #161113;
+  --sidebar-accent: #312a24;
+  --sidebar-accent-foreground: #f4edd9;
+  --sidebar-border: #4e443a;
+  --sidebar-ring: #6ba5ff;
+
+  --dr-brand: #ff4f93;
+  --dr-brand-text: #ff7db0;
+  --dr-ink-blue: #6ba5ff;
+  --dr-ink-blue-soft: #172742;
+  --dr-ink-yellow: #f6c438;
+  --dr-ink-yellow-soft: #362a0d;
+  --dr-spark: #4cd4a3;
+  --dr-spark-text: #7be3bc;
+  --dr-pink: #ff4f93;
+  --dr-pink-soft: #3d1527;
+  --dr-soft: #302822;
+  --dr-soft-hover: #3c332b;
+  --dr-soft-foreground: #f4edd9;
+  --dr-faint: #8e8373;
+  --dr-canvas: #201b18;
+  --dr-surface-2: #2a241f;
+  --dr-surface-3: #3b322b;
+  --dr-hairline: #3e362e;
+  --dr-rule: #786a5a;
+  --dr-success: #4cd4a3;
+  --dr-success-soft: #132d24;
+  --dr-warning: #f6c438;
+  --dr-warning-soft: #33270d;
+  --dr-danger-soft: #3b1717;
+  --dr-danger-fill: #e03c3c;
+
+  --dr-em-from: #ff4f93;
+  --dr-em-to: #ff4f93;
+  --dr-em-hover-from: #ff6ba4;
+  --dr-em-border: #f4edd9;
+  --dr-em-drop: 2px 2px 0 0 #6ba5ff;
+  --dr-em-drop-hover: 3px 3px 0 0 #6ba5ff;
+
+  --dr-raise-from: #201b18;
+  --dr-raise-to: #201b18;
+  --dr-raise-line: #8a7c6b;
+  --dr-raise-hover: #2e2722;
+  --dr-raise-foreground: #f4edd9;
+  --dr-raise-drop: none;
+
+  --dr-gold-from: #183d7a;
+  --dr-gold-mid: #15356b;
+  --dr-gold-to: #122d5c;
+  --dr-dot-ink: rgb(244 237 217 / 0.16);
+  --dr-overprint-edge: #ff4f93;
+  --dr-on-gold: #f4edd9;
+  --dr-on-gold-muted: #bdd4f8;
+
+  --dr-switch-on: #ff4f93;
+  --dr-switch-thumb: #161113;
+  --dr-track: #2a241f;
+
+  --dr-code-bg: #1a1613;
+  --dr-code-fg: #f4edd9;
+  --dr-code-dim: #b8ae9c;
+  --dr-code-add: #4cd4a3;
+  --dr-code-del: #ff7db0;
+  --dr-code-key: #6ba5ff;
+
+  --dr-shadow-sm: 2px 2px 0 0 rgb(107 165 255 / 0.22);
+  --dr-shadow-md: 2px 2px 0 0 #6ba5ff;
+  --dr-shadow-pop: 3px 3px 0 0 #6ba5ff;
+  --dr-overlay-shadow: 3px 3px 0 0 #6ba5ff;
+  --dr-backdrop: rgb(8 6 5 / 0.76);
+
+  --dr-sheet-line: #6b5f51;
+  --dr-grain-opacity: 0.05;
+}
+
+@theme inline {
+  --color-faint: var(--dr-faint);
+  --color-canvas: var(--dr-canvas);
+  --color-surface-2: var(--dr-surface-2);
+  --color-surface-3: var(--dr-surface-3);
+  --color-brand: var(--dr-brand);
+  --color-spark: var(--dr-spark);
+  --color-pink: var(--dr-pink);
+  --color-soft: var(--dr-soft);
+  --color-soft-foreground: var(--dr-soft-foreground);
+  --color-success: var(--dr-success);
+  --color-warning: var(--dr-warning);
+  --font-dr-display: var(--dr-display);
+  --font-dr-sans: var(--dr-sans);
+  --font-dr-mono: var(--dr-mono);
+  --shadow-dr-sm: var(--dr-shadow-sm);
+  --shadow-dr-md: var(--dr-shadow-md);
+  --shadow-dr-pop: var(--dr-shadow-pop);
+  --shadow-dr-overlay: var(--dr-overlay-shadow);
+  --ease-dr: var(--dr-ease);
+  --ease-dr-move: var(--dr-ease-move);
+}
+
+@layer base {
+  body {
+    font-family: var(--dr-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--dr-display);
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+}

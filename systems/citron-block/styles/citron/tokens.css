@@ -1,0 +1,252 @@
+/*
+ * Citron Block · tokens
+ * UINice Open Design System (MIT) · neo-brutalist citron, calibrated to Citron Block's neo-brutalist geometry.
+ *
+ * Cream paper (#fbf4dc), white blocks (#ffffff), pure black ink & 2px solid borders (#000000),
+ * hard unblurred 4px 4px black drop shadows (and -4px -4px reverse pop shadows), and one citron yellow (#facc00)
+ * that always carries black ink. Headings in DM Sans Bold (700), body in DM Sans Medium (500), kickers and
+ * metadata in DM Mono uppercase. Dark mode shifts paper to olive (#3a3829) and blocks to charcoal (#1f1f1c)
+ * while keeping pure black 2px edges and hard black shadows.
+ *
+ * Measured geometry (not shadcn defaults):
+ * - Control heights: 40px default (--cb-h), 36px sm (--cb-h-sm), 44px lg (--cb-h-lg), 30px xs (--cb-h-xs)
+ * - Table header 48px (--cb-head-h), table row 50px (--cb-row-h), card/dialog padding 24px (--cb-pad)
+ * - Unified 5px radius (--cb-radius) on blocks and controls; 0px on checkbox, table, drawer, sheet, marquee;
+ *   999px only on avatars, switch, slider thumb, and reaction pills.
+ *
+ * How it plugs in:
+ * - Defines every shadcn/ui semantic variable (--background, --primary, --sidebar…) under `html:root` / `html.dark`.
+ * - Extra measured & palette variables use the `--cb-` prefix.
+ */
+
+@font-face {
+  font-family: "DM Sans Variable";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("./fonts/DMSans-Variable-latin.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/DMMono-400-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/DMMono-500-latin.woff2") format("woff2");
+}
+
+html:root {
+  color-scheme: light;
+
+  /* ── shadcn/ui semantic tokens ── */
+  --background: #fbf4dc;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #facc00;
+  --primary-foreground: #000000;
+  --secondary: #ffffff;
+  --secondary-foreground: #000000;
+  --muted: #f3efe0;
+  --muted-foreground: #4a4943;
+  --accent: #fff1b0;
+  --accent-foreground: #000000;
+  --destructive: #d42a2d;
+  --border: #000000;
+  --input: #000000;
+  --ring: #000000;
+  --chart-1: #facc00;
+  --chart-2: #000000;
+  --chart-3: #7a83ff;
+  --chart-4: #00b884;
+  --chart-5: #ff4d50;
+  --radius: 5px;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #facc00;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #facc00;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #000000;
+  --sidebar-ring: #000000;
+  --font-sans: var(--cb-sans);
+
+  /* ── Measured geometry for Citron Block's neo-brutalist geometry ── */
+  --cb-radius: 5px;
+  --cb-border: 2px;
+  --cb-shadow-x: 4px;
+  --cb-shadow-y: 4px;
+  --cb-h: 40px;
+  --cb-h-sm: 36px;
+  --cb-h-lg: 44px;
+  --cb-h-xs: 30px;
+  --cb-head-h: 48px;
+  --cb-row-h: 50px;
+  --cb-pad: 24px;
+  --cb-pad-sm: 16px;
+  --cb-sidebar-w: 248px;
+
+  /* ── Hard unblurred neo-brutalist shadows ── */
+  --cb-line: #000000;
+  --cb-shadow: 4px 4px 0 0 #000000;
+  --cb-shadow-reverse: -4px -4px 0 0 #000000;
+  --cb-shadow-tight: 2px 2px 0 0 #000000;
+  --cb-shadow-modal: 6px 6px 0 0 #000000;
+  --cb-backdrop: rgb(0 0 0 / 0.55);
+
+  /* ── Typography ── */
+  --cb-sans: "DM Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --cb-mono: "DM Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ── Citron Block palette ── */
+  --cb-paper: #fbf4dc;
+  --cb-paper-alt: #f3efe0;
+  --cb-paper-deep: #e6dfc4;
+  --cb-ink: #000000;
+  --cb-ink-dim: #4a4943;
+  --cb-ink-quiet: #6b6a63;
+
+  --cb-brand: #facc00;
+  --cb-brand-text: #6b5400;
+  --cb-citron-tint: #fff1b0;
+  --cb-citron-tint-fg: #000000;
+  --cb-on-citron: #000000;
+  --cb-on-citron-dim: #3d3300;
+  --cb-on-citron-ok: #064d33;
+  --cb-on-citron-err: #8a1215;
+
+  --cb-periwinkle: #7a83ff;
+  --cb-ok: #0b7a52;
+  --cb-ok-fill: #d6f7e8;
+  --cb-warn: #7a5200;
+  --cb-warn-fill: #fff1b0;
+  --cb-err-fill: #ff4d50;
+  --cb-err-tint: #ffe0e0;
+
+  /* ── Code surfaces (theme-adaptive, never forced dark in light mode) ── */
+  --cb-code-bg: #f3efe0;
+  --cb-code-fg: #000000;
+  --cb-code-dim: #4a4943;
+  --cb-code-add: #0b7a52;
+  --cb-code-del: #d42a2d;
+  --cb-code-key: #6b5400;
+
+  /* ── Motion ── */
+  --cb-ease: cubic-bezier(0, 0, 0.2, 1);
+  --cb-quick: 140ms;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --background: #3a3829;
+  --foreground: #eeefe9;
+  --card: #1f1f1c;
+  --card-foreground: #eeefe9;
+  --popover: #1f1f1c;
+  --popover-foreground: #eeefe9;
+  --primary: #facc00;
+  --primary-foreground: #000000;
+  --secondary: #1f1f1c;
+  --secondary-foreground: #eeefe9;
+  --muted: #26251f;
+  --muted-foreground: #b6b4a9;
+  --accent: #3d3510;
+  --accent-foreground: #ffe066;
+  --destructive: #ff6164;
+  --border: #000000;
+  --input: #000000;
+  --ring: #facc00;
+  --chart-1: #facc00;
+  --chart-2: #eeefe9;
+  --chart-3: #99a0ff;
+  --chart-4: #05e17a;
+  --chart-5: #ff6164;
+  --sidebar: #1f1f1c;
+  --sidebar-foreground: #eeefe9;
+  --sidebar-primary: #facc00;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #facc00;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #000000;
+  --sidebar-ring: #facc00;
+
+  --cb-paper: #3a3829;
+  --cb-paper-alt: #26251f;
+  --cb-paper-deep: #3a392f;
+  --cb-ink: #eeefe9;
+  --cb-ink-dim: #b6b4a9;
+  --cb-ink-quiet: #8c8a80;
+
+  --cb-brand: #facc00;
+  --cb-brand-text: #facc00;
+  --cb-citron-tint: #3d3510;
+  --cb-citron-tint-fg: #ffe066;
+  --cb-periwinkle: #99a0ff;
+  --cb-ok: #05e17a;
+  --cb-ok-fill: #0b2e1f;
+  --cb-warn: #ffcc33;
+  --cb-warn-fill: #3d3510;
+  --cb-err-fill: #ff4d50;
+  --cb-err-tint: #3d1414;
+
+  --cb-code-bg: #1f1f1c;
+  --cb-code-fg: #eeefe9;
+  --cb-code-dim: #b6b4a9;
+  --cb-code-add: #05e17a;
+  --cb-code-del: #ff6164;
+  --cb-code-key: #ffe066;
+}
+
+@theme inline {
+  --color-paper: var(--cb-paper);
+  --color-paper-alt: var(--cb-paper-alt);
+  --color-paper-deep: var(--cb-paper-deep);
+  --color-ink: var(--cb-ink);
+  --color-ink-dim: var(--cb-ink-dim);
+  --color-ink-quiet: var(--cb-ink-quiet);
+  --color-brand: var(--cb-brand);
+  --color-citron-tint: var(--cb-citron-tint);
+  --color-citron-tint-fg: var(--cb-citron-tint-fg);
+  --color-periwinkle: var(--cb-periwinkle);
+  --color-ok: var(--cb-ok);
+  --color-warn: var(--cb-warn);
+  --font-cb-sans: var(--cb-sans);
+  --font-cb-mono: var(--cb-mono);
+  --shadow-cb-block: var(--cb-shadow);
+  --shadow-cb-reverse: var(--cb-shadow-reverse);
+  --shadow-cb-tight: var(--cb-shadow-tight);
+  --shadow-cb-modal: var(--cb-shadow-modal);
+  --ease-cb: var(--cb-ease);
+}
+
+/* Body type: 16px / 24px DM Sans Medium (500) per .fig `base`; headings DM Sans Bold (700). */
+@layer base {
+  body {
+    font-family: var(--cb-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}

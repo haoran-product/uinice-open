@@ -1,0 +1,106 @@
+# Cerulean Air
+
+> UINice Open Design System (MIT): airy sky-cloud SaaS & AI workspace shaped from Cerulean Air SaaS & AI Flows, 81 component files / 85 React components (Tailwind v4, Base UI, shadcn/ui-compatible), 4 full-page templates. Read `README.md` first; the method is `../../SKILL.md`.
+
+## Start here
+
+- [README.md](README.md): the look, the five rules you never break, the component folder name (`cerulean`).
+- [STYLE.md](STYLE.md): install steps, "Measured, not shadcn" dimensions table, the full rule list, and the 81-file component table.
+- [choose.md](choose.md): when to pick Cerulean Air, when not to, and situation → component rows.
+- [../../references/patterns.md](../../references/patterns.md): sign-in, empty state, filtered table, settings form, confirm delete — with code.
+
+## Templates
+
+- [templates/dashboard/page.tsx](templates/dashboard/page.tsx): Cerulean Air-style cloud overview — floating `.ca-nav-rail` header with `.ca-orb` chrome, `44px` Outfit Light greeting heading, borderless `24px` KPI & micro-bar cards, full-height `28px` `.ca-atmos` real-time throughput panel, and searchable orders ledger.
+- [templates/assistant/page.tsx](templates/assistant/page.tsx): AI review studio — floating `260px` `24px` recent-analysis rail with `.ca-ink` New analysis pill and `14px` `.ca-active-row`, atmospheric `.ca-atmos-banner` answer card, confidence-bar insight cards, and `300px` Sources card with `22px` `.ca-index-dot` citations.
+- [templates/settings/page.tsx](templates/settings/page.tsx): airy workspace settings — `.ca-nav-rail` chrome, `44px` Light page head, borderless `24px` section cards, `40px` full-pill inputs, `20px` sky-tint radio cards, `26px` capsule switches, and danger zone dialog.
+- [templates/landing/page.tsx](templates/landing/page.tsx): sky-cloud SaaS landing — transparent header with centered `.ca-nav-rail`, `64px` Outfit Light hero with `42px` cerulean + outlined pills, `.ca-atmos` telemetry showcase panel, `24px` white bento grid, and `.ca-atmos-banner` CTA strip.
+
+## Styles
+
+- [styles/cerulean/tokens.css](styles/cerulean/tokens.css): sky-mist canvas `#e9f4fc`, pure white cards, cerulean `#0277b5` primary, atmospheric gradient stops, measured `--ca-*` geometry & Elevation/Soft/Float/Dock shadows, Outfit / DM Sans / DM Mono fonts, light + dark.
+- [styles/cerulean/signature.css](styles/cerulean/signature.css): `.ca-primary` `.ca-ink` `.ca-capsule` `.ca-orb` `.ca-tile-btn` `.ca-card` `.ca-atmos` `.ca-atmos-banner` `.ca-atmos-dot` `.ca-sunken-row` `.ca-active-row` `.ca-nav-rail` `.ca-dock` `.ca-float` `.ca-index-dot` `.ca-pill-tag` `.ca-callout-pill` `.ca-display` `.ca-h1` `.ca-num-xl` `.ca-num-lg` `.ca-num-md` `.ca-num-sm` `.ca-micro` `.ca-confidence-track` `.ca-press` `.ca-ping` `.ca-shimmer` `.ca-shimmer-text`.
+
+## Components
+
+- [ActionBar](docs/action-bar.md): Measured from Cerulean Air's frosted floating Tab Bar dock (.ca-dock, 24px backdrop blur, full pill, Elevation/Dock shadow) or solid ocean-ink bar (tone="ink"), pairin
+- [Agenda](docs/agenda.md): Day-grouped schedule inside borderless 24px white cards: 18px Outfit Medium day title with a sky-tint Today pill, tabular DM Mono time rail, 8px data dots, 14px
+- [Alert](docs/alert.md): Borderless 20px rounded inline notice washed in soft sky/status tint (--ca-sunken, --ca-up-tint, --ca-warn-tint, --ca-down-tint) with an 8px leading status dot,
+- [AppLayout](docs/app-layout.md): Open sky-mist canvas shell calibrated to Cerulean Air: borderless 260px floating white Sidebar beside an open main region (no outer card wrapper around the page, so 24
+- [Area Chart](docs/area-chart.md): Luminous cerulean sky-wash area plot on LineChart's engine: framed in a 16px --ca-sunken sky-mist bed (or transparent over .ca-atmos with surface="atmos"), with
+- [Avatar](docs/avatar.md): Measured from Cerulean Air's 40px circular header avatar: default 40px (sm 30px, lg 48px), 13px Outfit Regular initials, `ink` applies the cerulean-to-teal atmospheric
+- [Badge](docs/badge.md): 26px full-pill metadata and status chip calibrated to Cerulean Air (px 10px, gap 6px, 12px regular label, 8px dot).
+- [Bar Chart](docs/bar-chart.md): Measured from Cerulean Air's soft pill-capped columns and dense 1.5px micro-bar spectrum (supporting surface="atmos" for white micro-bars inside .ca-atmos cerulean tel
+- [Breadcrumb](docs/breadcrumb.md): Floating pill-framed 13px sky-mist trail with dot separators (`·`); hoverable ancestor links tint softly into --ca-sunken, while the current page sits inside a 
+- [Button](docs/button.md): Full-pill action control calibrated to Cerulean Air: 42px default height, 18px side padding, 8px icon gap, 14px regular label, 1.35px stroke icons.
+- [Card](docs/card.md): Borderless pure white 24px surface floating directly on the sky-mist canvas, calibrated to Cerulean Air: 20px vertical / 22px horizontal padding and 14px vertical rhyt
+- [Carousel](docs/carousel.md): Native CSS scroll-snap slide deck framed in a 24px viewport with 16px slide gutters, translucent 44px .ca-orb navigation buttons, and a sky-mist capsule dot ind
+- [Cell](docs/cell.md): Borderless pure white 24px settings container holding airy 56px rows separated by soft sky hairlines, paired with 32px 10px-rounded sunken icon badges, 10px Mic
+- [ChainOfThought](docs/chain-of-thought.md): Collapsible AI reasoning trace triggered by a 30px sunken sky-mist pill; steps descend along a soft sky hairline with atmospheric gradient dots.
+- [Chart Tooltip](docs/chart-tooltip.md): 20px .ca-float hover value card with Cerulean Air Elevation/Float shadow, 10px Micro uppercase heading, 8px circular colour dots, Outfit Light tabular figures, and a 1
+- [ChatAttachment](docs/chat-attachment.md): Measured from Cerulean Air's 14px sunken source rows (.ca-sunken-row): chip renders a 54px sunken sky-mist tile with a 34px floating white icon square (shadow-ca-soft)
+- [ChatConversation](docs/chat-conversation.md): Open sky-mist AI Review reading stream (max-w-[780px], 18px vertical card rhythm) with soft top/bottom sky-mist edge fades, auto-stick scroll tracking, and a fr
+- [ChatList](docs/chat-list.md): Measured directly from Cerulean Air's 260px Recent Analysis rail: 40px borderless sunken sky-mist search pill (--ca-sunken), 10px Micro group headings ("Recent"), and 
+- [ChatLoader](docs/chat-loader.md): Streaming AI status indicator: pulsing cerulean dots in a sky-mist pill capsule, sparkle shimmer + pill skeleton lines, or .ca-sunken-row step progression with 
+- [ChatMessage](docs/chat-message.md): calibrated to Cerulean Air AI Review: user prompts sit right-aligned in a 20px sky-tint capsule (--ca-tint / --ca-tint-ink); assistant replies sit left-aligned on bord
+- [ChatSource](docs/chat-source.md): Measured directly from Cerulean Air's Sources · 4 citation tiles: 22px solid ocean-ink numbered circle (.ca-index-dot), 11px DM Mono source identifier inside a 32px su
+- [CheckboxButtonGroup](docs/checkbox-button-group.md): Multi-select drawn as 40px full-pill capsules (variant="button") or 20px borderless white tiles (variant="card") with 32px sunken icon badges; checked options s
+- [Checkbox](docs/checkbox.md): 20px (or 18px sm) airy sky checkbox with 7px corners and 1px --ca-line-strong border; hovers softly into --ca-sunken, fills solid cerulean with subtle Elevation
+- [CodeBlock](docs/code-block.md): 20px rounded sky-mist code surface (--ca-code-bg) set in DM Mono 11px/12.5px with a 42px capsule filename header, 10px Micro language pill, and a 30px 10px-roun
+- [Command](docs/command.md): 28px .ca-float command palette with Elevation/Float shadow, a 42px full-pill sunken search capsule (--ca-sunken), 10px Micro section labels, pill-framed shortcu
+- [Composed Chart](docs/composed-chart.md): Combines Cerulean Air's soft pill-capped columns (--ca-well muted bars highlighted in chart-1, or white over .ca-atmos) with crisp 1.75px curves inside a 24px --ca-sun
+- [ContextMenu](docs/context-menu.md): Right-click 24px .ca-float menu mirroring DropdownMenu: Elevation/Float shadow, 10px inner padding, 40px 14px-rounded rows that wash into --ca-tint on highlight
+- [DataGrid](docs/data-grid.md): Borderless pure white 24px ledger card with a soft --ca-sunken header band, sky-tint sortable pill headers, 20px cerulean checkboxes, 50px airy rows, 44px .ca-o
+- [Table](docs/data-table.md): Airy borderless Cerulean Air ledger: 10px Micro uppercase column headers (.ca-micro) with zero fill, 50px spacious rows separated by soft sky hairlines, --ca-sunken ho
+- [Dialog](docs/dialog.md): 28px borderless floating popover sheet (.ca-float) with Elevation/Float shadow over a soft blurred ocean-slate backdrop; 26px inner padding, 22px Outfit Regular
+- [Donut Chart](docs/donut-chart.md): Measured from Cerulean Air's 130px circular Workspace Health gauge: 128px diameter cradled in a sky-mist halo, 12px slender ring on --ca-well track (or white on .ca-at
+- [DropZone](docs/drop-zone.md): 24px rounded sky-mist dashed drop surface (px 22px, py 28px) centered around a 44px .ca-orb icon badge in a soft sky ring, 15px Outfit Medium prompt (.ca-title-
+- [DropdownMenu](docs/dropdown-menu.md): 24px .ca-float menu panel with Cerulean Air Elevation/Float shadow, 10px inner padding, 40px 14px-rounded rows washed in --ca-tint on highlight, 1.35px lightweight ico
+- [Emoji Picker](docs/emoji-picker.md): 28px .ca-float popover with a 40px borderless sunken search pill (--ca-sunken) + inline clear orb, a floating .ca-nav-rail category capsule with ocean-ink activ
+- [Emoji Reaction](docs/emoji-reaction.md): 30px sunken sky-mist capsule reaction pill (sm 26px) matching Cerulean Air's metadata chips; pressed pills shift to sky-tint (--ca-tint / --ca-tint-ink) with a 1px cer
+- [Empty State](docs/empty-state.md): Open 24px pure white sky-cloud empty surface (py 36px, px 24px) centered around a 44px circular .ca-orb icon badge nestled in a sky-mist halo ring, 18px Outfit 
+- [File Tree](docs/file-tree.md): Calm 20px-rounded tree container with 36px 14px-rounded rows, 12px DM Mono paths, subtle vertical sky branch hairlines, and 1.35px icons; the active file washes
+- [FloatingToc](docs/floating-toc.md): Borderless 24px pure white section index rail with 10px Micro heading and 14px-rounded --ca-tint active rows accented by a 6px cerulean dot; below lg collapses 
+- [HoloCard](docs/holo-card.md): Borderless 28px interactive tilt card (white or cerulean .ca-atmos with tone="atmos") swept by an airy atmospheric cerulean light sheen following the pointer, r
+- [HoverCard](docs/hover-card.md): 24px floating preview panel (.ca-float, p 20px, Elevation/Float shadow; or tone="atmos" for luminous cerulean preview), triggered from a calm sky-tinted inline 
+- [InlineSelect](docs/inline-select.md): Sentence-embedded selector rendered as a lightweight sky-tint pill underline with a 1.35px stroke chevron, opening a 24px .ca-float SelectContent list.
+- [Input](docs/input.md): 40px full-pill white field measured from Cerulean Air's filter/date capsule: 1px --ca-line-strong border, 16px side padding, 14px regular text, --ca-muted-2 placeholde
+- [ItemCard](docs/item-card.md): Measured from Cerulean Air's AI Insight card: borderless 24px white surface (20px/22px padding, 14px gap) with a 32px circular atmospheric gradient icon badge (.ca-atm
+- [Kanban](docs/kanban.md): Borderless pure white 24px lane cards (18px padding) with 10px Micro column titles and 14px sunken sky-mist task tiles (.ca-sunken-row) spaced 8px apart.
+- [Kbd](docs/kbd.md): 22px full-pill sunken sky-mist keycap (.ca-pill-tag geometry) with a subtle 1px sky hairline and 11px DM Mono glyph.
+- [KPI](docs/kpi.md): Measured from Cerulean Air's 252×162px KPI Card: borderless white 24px surface, 20px/22px padding, 14px vertical rhythm.
+- [Line Chart](docs/line-chart.md): Airy SVG line/area chart framed with a floating .ca-nav-rail legend strip, crisp 1.75px cerulean strokes, 11px DM Mono Y-axis ticks, 10px Micro uppercase X-axis
+- [List View](docs/list-view.md): Measured from Cerulean Air's Sources stack: separate 14px-rounded sunken sky-mist rows (.ca-sunken-row, 10px padding, 10px icon gap) spaced 8px apart with zero divide-
+- [Map](docs/map.md): Measured from Cerulean Air's Accounts-by-region card: 24px-rounded sunken sky-mist sea canvas (--ca-sunken) with subtle white coordinate graticules, dot-matrix contine
+- [Markdown](docs/markdown.md): Zero-dependency React Markdown renderer styled in Cerulean Air's typography scale (.ca-h3, .ca-title-l, .ca-title-m), pill-framed inline code (.ca-pill-tag), sunken ca
+- [NativeSelect](docs/native-select.md): Native <select> shaped as Cerulean Air's 40px full-pill capsule (sm 34px) with a 24px circular --ca-sunken chevron well, 1px --ca-line-strong border, 16px left padding
+- [Navbar](docs/navbar.md): Cerulean Air 56px open sky-canvas header: 32px cerulean-to-teal gradient mark + 22px Outfit regular wordmark on the left, a 52px floating white pill-rail (.ca-nav-rail
+- [NumberStepper](docs/number-stepper.md): 40px full-pill numeric capsule (sm 34px) with 1px --ca-line-strong border, Outfit Light tabular readout, and 1.35px circular decrement/increment caps.
+- [Number Value](docs/number-value.md): Formatted Intl numeral set in Cerulean Air's Outfit Light tabular geometry (ca-num-xl/lg/md/sm), rendering currency symbols, percent signs, and units as softened 0.65e
+- [Pagination](docs/pagination.md): Cerulean Air floating white capsule rail (.ca-nav-rail, p 5px) housing 36px circular page buttons; the active page flips into a solid ocean-ink pill (.ca-ink) while in
+- [Pressable Feedback](docs/pressable-feedback.md): Tactile 0.985 press scale on an Cerulean Air surface (plain, 24px card, or full-pill) with a soft cerulean wash ripple expanding from the pointer (or center on keyboar
+- [Progress](docs/progress.md): Measured directly from Cerulean Air's AI Insight confidence bar: 6px height, 3px radius (.ca-confidence-track) in --ca-well with cerulean fill (or white fill over .ca-
+- [PromptInput](docs/prompt-input.md): Borderless 28px pure white AI composer card (p 18px, Elevation/Soft lift) with auto-growing 14px textarea, a sunken sky-mist capsule toolbar strip (--ca-sunken)
+- [PromptSuggestions](docs/prompt-suggestion.md): Starter prompts rendered as 36px full-pill white capsules (variant="chips") or 24px borderless white insight tiles (variant="cards") with 32px circular atmosphe
+- [Radar Chart](docs/radar-chart.md): Airy circular spider plot nestled in a 24px --ca-sunken sky-mist halo (or white-on-cerulean with surface="atmos"): soft radial core wash, 1.75px strokes, glowin
+- [Radial Chart](docs/radial-chart.md): Measured from Cerulean Air's 130px Workspace Health ring and 300px Real-time Throughput semicircular gauge: slender rounded arcs on --ca-well tracks (or crisp white ar
+- [Radio](docs/radio-cards.md): RadioGroupItem is a 20px full circle with 1px --ca-line-strong border and a 6px cerulean checked ring; RadioCardItem renders a 20px rounded white card (16px pad
+- [Rating](docs/rating.md): Five lightweight 1.35px stroke stars nestled in a pill-shaped --ca-sunken sky-mist capsule; selected stars light up cerulean (--ca-cerulean), empty stars sit so
+- [Resizable](docs/resizable.md): Floating 24px white workspace panes resting on the open sky-mist canvas, separated by an airy 12px sky gutter with a centered cerulean hairline and optional Ele
+- [RichTextEditor](docs/rich-text-editor.md): Borderless 24px pure white Cerulean Air document editor housing a floating .ca-nav-rail capsule formatting bar with 32px .ca-tile-btn buttons washed sky-tint when acti
+- [Segment](docs/segment.md): Cerulean Air floating white capsule rail (.ca-nav-rail, 5px inner padding, 4px gap, 1px sky border) where the active option flips into a solid ocean-ink pill (bg-foreg
+- [Select](docs/select.md): 40px full-pill .ca-capsule trigger with a 24px circular --ca-sunken chevron well (sm 34px); opens a 24px .ca-float popover menu (p 10px) with 40px 14px-rounded 
+- [Sheet](docs/sheet.md): Floating 28px .ca-float drawer inset 12px from the viewport edge with Cerulean Air Elevation/Float shadow, 22px Outfit Regular title, airy 24px body padding, and a hai
+- [Sidebar](docs/sidebar.md): Floating borderless 260px white 24px card measured from Cerulean Air's AI Review left rail (px 14px, py 18px, 6px row rhythm).
+- [Slider](docs/slider.md): Cerulean Air 6px rounded-[3px] sunken confidence rail (--ca-well) with cerulean fill, a 20px white circular thumb carrying Elevation/Soft lift and a soft sky-tint hove
+- [Sparkline](docs/sparkline.md): Measured directly from Cerulean Air's 84×22px KPI Spark Bars: crisp hairline vertical micro-bars (rx=1) rising from a clean baseline, coloured by semantic trend (--ca-
+- [Stepper](docs/stepper.md): Floating white Cerulean Air capsule rail (.ca-nav-rail) joining 28px circular step orbs via 2px rounded sky connectors: current = solid ocean-ink (.ca-ink), done = sky
+- [Switch](docs/switch.md): 46×26px full-pill capsule switch (sm 34×20px): --ca-well sky track when off, solid cerulean when on, and a crisp white floating thumb with Elevation/Soft lift a
+- [Tabs](docs/tabs.md): default / line = open 14px navigation strip with a sliding 2px cerulean indicator; well = Cerulean Air 52px white floating capsule rail (.ca-nav-rail) where a solid oc
+- [TextShimmer / Skeleton](docs/text-shimmer.md): Airy sky-mist shimmer sweep for streaming AI reasoning copy (.ca-shimmer-text) and rounded-full pill / 24px card-radius placeholder blocks (.ca-shimmer).
+- [Timeline](docs/timeline.md): Open vertical chronology with 10px circular milestones on a sky hairline; active milestones carry the cerulean-to-teal gradient dot (.ca-atmos-dot), paired with
+- [Toast](docs/toast.md): Floating 20px .ca-float notification with Cerulean Air Elevation/Float shadow, 32px circular status badge, 14px title, 12px description, and full-pill action button.
+- [ToolCall](docs/tool-call.md): Borderless 24px pure white AI tool execution card with a 32px sky-tint circular icon orb, 12px DM Mono tool name, 26px status pill, 1.35px stroke chevron, and 1
+- [Tooltip](docs/tooltip.md): Full-pill ocean-ink callout (.ca-callout-pill, 12px regular text, shadow-ca-dock) matching Cerulean Air's floating map callouts, or tone="light" for a crisp white 16px
+- [TrendChip](docs/trend-chip.md): Cerulean Air 24px full-pill status delta using soft status washes (--ca-up-tint / --ca-down-tint) and 12px tabular figures with crisp directional signs.
+- [Widget](docs/widget.md): Measured from Cerulean Air's dashboard telemetry cards: borderless 24px pure white container, 14px regular muted title on the left, 32px 10px-rounded quiet actions (.c

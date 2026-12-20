@@ -1,0 +1,358 @@
+/*
+ * Cyanotype Plan · tokens (v3 · Flat Precision Architectural Blueprint Workbench)
+ * UINice Open Design System (MIT) · Dark-first Prussian cyanotype & structural drawing review system.
+ *
+ * Palette:
+ * - Dark mode (hero): Deep Prussian blueprint navy canvas (#08172b) with 28px/140px 1px drafting grid,
+ *   flat Prussian artboards (#0d213d), crisp drafting-white ink (#ebf4ff), high-contrast flat primary
+ *   actions (#dff1ff with #061529 Prussian ink, 15.1:1 AAA), mid-Prussian secondary surface (#153159),
+ *   and luminous cyanotype cyan (#38bdf8) reserved for active drafting focus, grid datum, and charts.
+ * - Light mode: Archival diazo blueprint paper (#eef5fc / #ffffff), deep Prussian blue primary actions
+ *   (#0b4a8c with #ffffff ink, 8.9:1 AAA), soft diazo secondary surface (#d7e7f7).
+ *
+ * Flat precision geometry:
+ * - Radii: 2px checkbox, 3px controls/inputs/tags, 4px schematic zones/nodes, 6px artboards/overlays.
+ * - Heights: 24px xs/tag, 30px sm tool, 34px icon square, 38px default control, 44px lg CTA, 60px navbar.
+ * - Elevation: flat tonal surface stepping with 1px Prussian hairlines (zero card/button drop shadows).
+ */
+
+@font-face {
+  font-family: "Space Grotesk Variable";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("./fonts/SpaceGrotesk-Variable-latin.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "IBM Plex Sans Variable";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("./fonts/IBMPlexSans-Variable-latin.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/IBMPlexMono-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/IBMPlexMono-500-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/IBMPlexMono-600-latin.woff2") format("woff2");
+}
+
+html:root {
+  color-scheme: light;
+
+  /* ── core shadcn semantic variables (light: archival diazo blueprint paper) ── */
+  --background: #eef5fc;
+  --foreground: #0a203b;
+  --card: #ffffff;
+  --card-foreground: #0a203b;
+  --popover: #ffffff;
+  --popover-foreground: #0a203b;
+  --primary: #0b4a8c;
+  --primary-foreground: #ffffff;
+  --secondary: #d7e7f7;
+  --secondary-foreground: #0a203b;
+  --muted: #e1edf8;
+  --muted-foreground: #3b5878;
+  --accent: #d0e7fc;
+  --accent-foreground: #073363;
+  --destructive: #b42b2b;
+  --border: #bdd4ea;
+  --input: #7da5ce;
+  --ring: #0b4a8c;
+  /* Strict monochrome blueprint chart scale */
+  --chart-1: #0b4a8c;
+  --chart-2: #1e6cb8;
+  --chart-3: #4b94d6;
+  --chart-4: #7cb4e4;
+  --chart-5: #5e7a99;
+  --radius: 0.1875rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0a203b;
+  --sidebar-primary: #0b4a8c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #d0e7fc;
+  --sidebar-accent-foreground: #073363;
+  --sidebar-border: #bdd4ea;
+  --sidebar-ring: #0b4a8c;
+  --font-sans: var(--hb-sans);
+
+  /* ── measured flat blueprint geometry ── */
+  --hb-grid: 28px;
+  --hb-grid-span: 140px;
+  --hb-r-check: 2px;
+  --hb-r-ctl: 3px;
+  --hb-r-zone: 4px;
+  --hb-r-node: 4px;
+  --hb-r-board: 6px;
+  --hb-r-pill: 3px;
+  --hb-h-xs: 24px;
+  --hb-h-pill: 24px;
+  --hb-h-sm: 30px;
+  --hb-h-ind: 34px;
+  --hb-h-ctl: 38px;
+  --hb-h-lg: 44px;
+  --hb-h-nav: 60px;
+  --hb-pad-node: 20px;
+  --hb-pad-zone: 14px;
+  --hb-pad-btn: 14px;
+  --hb-pad-nav: 24px;
+  --hb-gap-item: 8px;
+  --hb-gap-tight: 8px;
+  --hb-gap-node: 16px;
+  --hb-gap-block: 20px;
+  --hb-side-w: 244px;
+
+  /* ── typography ── */
+  --hb-display: "Space Grotesk Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --hb-sans: "IBM Plex Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --hb-mono: "IBM Plex Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ── blueprint drafting surfaces, 5-tier buttons & inks (light) ── */
+  --hb-brand: #0b4a8c;
+  --hb-brand-hover: #08396e;
+  --hb-brand-text: #0b4a8c;
+  --hb-pri-hover: #08396e;
+  --hb-pri-active: #062c56;
+  --hb-sec-border: #a5c6e5;
+  --hb-sec-hover: #c6ddf4;
+  --hb-sec-active: #b4d2ef;
+  --hb-hair: #bdd4ea;
+  --hb-rule: #7da5ce;
+  --hb-dash: #4c82b8;
+  --hb-ink-dim: #547294;
+  --hb-well: #e1edf8;
+  --hb-well-deep: #cfe2f4;
+  --hb-select: #d0e7fc;
+  --hb-select-hover: #badbfb;
+  --hb-select-ink: #073363;
+
+  /* ── Prussian datum plate ── */
+  --hb-hero-bg: #08172b;
+  --hb-hero-border: #2c5b96;
+  --hb-hero-grid: rgb(56 189 248 / 0.11);
+  --hb-hero-ink: #ebf4ff;
+  --hb-hero-muted: #98b9de;
+
+  /* ── semantic state channels (restrained, text-led, zero colored dots) ── */
+  --hb-success: #0f766e;
+  --hb-success-bg: #d9f2ec;
+  --hb-success-ink: #0a4d45;
+  --hb-warning: #9a5b13;
+  --hb-warning-bg: #faeec9;
+  --hb-warning-ink: #6e3f0b;
+  --hb-danger: #b42b2b;
+  --hb-danger-hover: #962222;
+  --hb-danger-bg: #fce8e8;
+  --hb-danger-ink: #7f1d1d;
+
+  /* ── hairline grid & flat elevation ── */
+  --hb-grid-line: rgb(11 74 140 / 0.045);
+  --hb-grid-major: rgb(11 74 140 / 0.09);
+  --hb-tick: rgb(11 74 140 / 0.36);
+  --hb-card-lift: none;
+  --hb-float: 0 6px 24px rgb(10 32 59 / 0.12);
+  --hb-knob-lift: none;
+  --hb-backdrop: rgb(8 23 43 / 0.48);
+
+  /* ── code block ── */
+  --hb-code-bg: #e4effa;
+  --hb-code-fg: #0a203b;
+  --hb-code-dim: #3b5878;
+  --hb-code-add: #0f766e;
+  --hb-code-del: #b42b2b;
+  --hb-code-key: #0b4a8c;
+
+  /* ── motion ── */
+  --hb-ease: cubic-bezier(0.2, 0, 0, 1);
+  --hb-quick: 120ms;
+  --hb-medium: 200ms;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --background: #08172b;
+  --foreground: #ebf4ff;
+  --card: #0d213d;
+  --card-foreground: #ebf4ff;
+  --popover: #112a4d;
+  --popover-foreground: #ebf4ff;
+  --primary: #dff1ff;
+  --primary-foreground: #061529;
+  --secondary: #153159;
+  --secondary-foreground: #e6f2ff;
+  --muted: #061223;
+  --muted-foreground: #8fb0d6;
+  --accent: #102e54;
+  --accent-foreground: #8cd8fd;
+  --destructive: #e05a5a;
+  --border: #1a3860;
+  --input: #2c558c;
+  --ring: #38bdf8;
+  /* Strict monochrome blueprint chart scale */
+  --chart-1: #38bdf8;
+  --chart-2: #7dd3fc;
+  --chart-3: #2486c2;
+  --chart-4: #4c7ba8;
+  --chart-5: #294c78;
+  --sidebar: #0d213d;
+  --sidebar-foreground: #ebf4ff;
+  --sidebar-primary: #dff1ff;
+  --sidebar-primary-foreground: #061529;
+  --sidebar-accent: #102e54;
+  --sidebar-accent-foreground: #8cd8fd;
+  --sidebar-border: #1a3860;
+  --sidebar-ring: #38bdf8;
+
+  --hb-brand: #38bdf8;
+  --hb-brand-hover: #60ccfa;
+  --hb-brand-text: #7dd3fc;
+  --hb-pri-hover: #f2f9ff;
+  --hb-pri-active: #c8e7fe;
+  --hb-sec-border: #285186;
+  --hb-sec-hover: #1c3e6f;
+  --hb-sec-active: #11284a;
+  --hb-hair: #1a3860;
+  --hb-rule: #2f5b96;
+  --hb-dash: #3c72b5;
+  --hb-ink-dim: #6f94be;
+  --hb-well: #061223;
+  --hb-well-deep: #0b1c36;
+  --hb-select: #102e54;
+  --hb-select-hover: #163d6e;
+  --hb-select-ink: #8cd8fd;
+
+  --hb-hero-bg: #061222;
+  --hb-hero-border: #2f5b96;
+  --hb-hero-grid: rgb(56 189 248 / 0.11);
+  --hb-hero-ink: #ebf4ff;
+  --hb-hero-muted: #8fb0d6;
+
+  --hb-success: #45c49e;
+  --hb-success-bg: #0b2b2c;
+  --hb-success-ink: #7ae0bf;
+  --hb-warning: #d9a441;
+  --hb-warning-bg: #2b2316;
+  --hb-warning-ink: #f0ca75;
+  --hb-danger: #b53232;
+  --hb-danger-hover: #c93b3b;
+  --hb-danger-bg: #2e1520;
+  --hb-danger-ink: #fca5a5;
+
+  --hb-grid-line: rgb(56 189 248 / 0.048);
+  --hb-grid-major: rgb(56 189 248 / 0.095);
+  --hb-tick: rgb(56 189 248 / 0.42);
+  --hb-card-lift: none;
+  --hb-float: 0 6px 24px rgb(2 8 18 / 0.42);
+  --hb-knob-lift: none;
+  --hb-backdrop: rgb(4 11 22 / 0.68);
+
+  --hb-code-bg: #061223;
+  --hb-code-fg: #ebf4ff;
+  --hb-code-dim: #8fb0d6;
+  --hb-code-add: #7ae0bf;
+  --hb-code-del: #fca5a5;
+  --hb-code-key: #7dd3fc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-brand: var(--hb-brand);
+  --color-brand-text: var(--hb-brand-text);
+  --color-hair: var(--hb-hair);
+  --color-rule: var(--hb-rule);
+  --color-dash: var(--hb-dash);
+  --color-ink-dim: var(--hb-ink-dim);
+  --color-well: var(--hb-well);
+  --color-well-deep: var(--hb-well-deep);
+  --color-select: var(--hb-select);
+  --color-select-ink: var(--hb-select-ink);
+  --color-success: var(--hb-success);
+  --color-warning: var(--hb-warning);
+  --color-danger: var(--hb-danger);
+
+  --font-sans: var(--hb-sans);
+  --font-display: var(--hb-display);
+  --font-mono: var(--hb-mono);
+  --font-hb-display: var(--hb-display);
+  --font-hb-sans: var(--hb-sans);
+  --font-hb-mono: var(--hb-mono);
+  --ease-hb: var(--hb-ease);
+
+  --radius-sm: var(--hb-r-check);
+  --radius-md: var(--hb-r-ctl);
+  --radius-lg: var(--hb-r-node);
+  --radius-xl: var(--hb-r-board);
+}
+
+@layer base {
+  * {
+    border-color: var(--hb-hair);
+  }
+  body {
+    background-color: var(--background);
+    background-image:
+      linear-gradient(var(--hb-grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--hb-grid-line) 1px, transparent 1px);
+    background-size: var(--hb-grid) var(--hb-grid);
+    color: var(--foreground);
+    font-family: var(--hb-sans);
+    font-size: 15px;
+    line-height: 23px;
+    font-feature-settings: "tnum" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--hb-display);
+    font-style: normal;
+  }
+}

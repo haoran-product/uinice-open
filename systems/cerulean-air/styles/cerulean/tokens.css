@@ -1,0 +1,258 @@
+/*
+ * Cerulean Air · tokens
+ * UINice Open Design System (MIT) · airy sky-cloud workspace shaped by Cerulean Air SaaS & AI Flows.
+ *
+ * Luminous sky-mist canvas (#e9f4fc), borderless pure white 24px cards (#ffffff),
+ * deep ocean-slate ink (#0c2438), atmospheric cerulean-to-teal hero panels,
+ * and crisp cerulean primary pills (#0277b5) with pure white ink (5.0:1 AA).
+ * Upright Outfit Light/ExtraLight headings and numerals, DM Sans body, DM Mono identifiers.
+ *
+ * How it plugs in:
+ * - Defines every shadcn/ui variable (--background, --primary, --sidebar…), so existing components pick up the look.
+ * - Selectors are `html:root` and `html.dark`: one notch more specific than shadcn's `:root` / `.dark`.
+ * - Dark mode follows shadcn: a `dark` class on <html>.
+ * - Extra variables are prefixed --ca-.
+ */
+
+@font-face {
+  font-family: "Outfit Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/Outfit-Variable-latin.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "DM Sans Variable";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("./fonts/DMSans-Variable-latin.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/DMMono-400-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/DMMono-500-latin.woff2") format("woff2");
+}
+
+html:root {
+  color-scheme: light;
+
+  /* ── shadcn/ui semantic variables ── */
+  --background: #e9f4fc;
+  --foreground: #0c2438;
+  --card: #ffffff;
+  --card-foreground: #0c2438;
+  --popover: #ffffff;
+  --popover-foreground: #0c2438;
+  --primary: #0277b5;
+  --primary-foreground: #ffffff;
+  --secondary: #e2f1fc;
+  --secondary-foreground: #0c2438;
+  --muted: #eef6fd;
+  --muted-foreground: #48647a;
+  --accent: #dff1fe;
+  --accent-foreground: #035887;
+  --destructive: #c9372c;
+  --border: #d5e6f4;
+  --input: #b8d5eb;
+  --ring: #0284c7;
+  --chart-1: #0284c7;
+  --chart-2: #0d9488;
+  --chart-3: #4f46e5;
+  --chart-4: #d97706;
+  --chart-5: #db2777;
+  --radius: 1.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0c2438;
+  --sidebar-primary: #0277b5;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dff1fe;
+  --sidebar-accent-foreground: #035887;
+  --sidebar-border: #d5e6f4;
+  --sidebar-ring: #0284c7;
+  --font-sans: var(--ca-sans);
+
+  /* ── Cerulean Air typography ── */
+  --ca-display: "Outfit Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --ca-sans: "DM Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --ca-mono: "DM Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ── Cerulean Air surfaces & inks (mapped from Cerulean Air Theme variables) ── */
+  --ca-sunken: #edf5fc;
+  --ca-elevated: #ffffff;
+  --ca-muted-2: #7692a8;
+  --ca-line-strong: #b4d2e8;
+  --ca-well: #d9eaf7;
+  --ca-tint: #dff1fe;
+  --ca-tint-hover: #cbe6fc;
+  --ca-tint-ink: #035887;
+  --ca-cerulean: #0284c7;
+  --ca-primary-hover: #02669c;
+  --ca-capsule-hover: #f3f9fe;
+
+  /* ── Atmospheric cerulean-to-teal hero gradient ── */
+  --ca-atmos-from: #0369a1;
+  --ca-atmos-mid: #0284c7;
+  --ca-atmos-to: #0d9488;
+  --ca-atmos-ink: #ffffff;
+
+  /* ── Status signals ── */
+  --ca-up: #0d7a5c;
+  --ca-up-tint: #dff5ee;
+  --ca-warn: #9a5d0c;
+  --ca-warn-tint: #fef2da;
+  --ca-down: #c9372c;
+  --ca-down-tint: #fdeae8;
+  --ca-danger-fill: #c9372c;
+
+  /* ── Measured Cerulean Air elevation (Elevation/Soft, Elevation/Float, Tab Bar) ── */
+  --ca-elev-soft: 0 6px 20px rgb(12 36 56 / 0.06);
+  --ca-elev-float: 0 24px 56px -8px rgb(12 36 56 / 0.18);
+  --ca-elev-dock: 0 12px 30px rgb(12 36 56 / 0.14);
+  --ca-backdrop: rgb(12 36 56 / 0.34);
+
+  /* ── Measured Cerulean Air geometry tokens ── */
+  --ca-card-r: 24px;
+  --ca-atmos-r: 28px;
+  --ca-row-r: 14px;
+  --ca-btn-h: 42px;
+  --ca-btn-h-sm: 34px;
+  --ca-ctl-h: 40px;
+  --ca-orb-size: 44px;
+  --ca-tile-btn: 32px;
+
+  /* ── Code surfaces follow the theme ── */
+  --ca-code-bg: #edf5fc;
+  --ca-code-fg: #0c2438;
+  --ca-code-dim: #48647a;
+  --ca-code-add: #0d7a5c;
+  --ca-code-del: #c9372c;
+  --ca-code-key: #035887;
+
+  /* ── Motion ── */
+  --ca-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ca-quick: 0.18s;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --background: #06111c;
+  --foreground: #eef7ff;
+  --card: #0f2236;
+  --card-foreground: #eef7ff;
+  --popover: #122840;
+  --popover-foreground: #eef7ff;
+  --primary: #38bdf8;
+  --primary-foreground: #06131f;
+  --secondary: #152d46;
+  --secondary-foreground: #eef7ff;
+  --muted: #12263b;
+  --muted-foreground: #92b0c9;
+  --accent: #143352;
+  --accent-foreground: #7dd3fc;
+  --destructive: #f06a5d;
+  --border: #1d3752;
+  --input: #2b4d70;
+  --ring: #38bdf8;
+  --chart-1: #38bdf8;
+  --chart-2: #2dd4bf;
+  --chart-3: #818cf8;
+  --chart-4: #fbbf24;
+  --chart-5: #f472b6;
+  --sidebar: #0f2236;
+  --sidebar-foreground: #eef7ff;
+  --sidebar-primary: #38bdf8;
+  --sidebar-primary-foreground: #06131f;
+  --sidebar-accent: #143352;
+  --sidebar-accent-foreground: #7dd3fc;
+  --sidebar-border: #1d3752;
+  --sidebar-ring: #38bdf8;
+
+  --ca-sunken: #0b1a2b;
+  --ca-elevated: #142b44;
+  --ca-muted-2: #6f91ae;
+  --ca-line-strong: #2c4e70;
+  --ca-well: #16304a;
+  --ca-tint: #143352;
+  --ca-tint-hover: #1a4066;
+  --ca-tint-ink: #7dd3fc;
+  --ca-cerulean: #38bdf8;
+  --ca-primary-hover: #5cc9fa;
+  --ca-capsule-hover: #17324e;
+
+  --ca-atmos-from: #075985;
+  --ca-atmos-mid: #0284c7;
+  --ca-atmos-to: #0f766e;
+  --ca-atmos-ink: #ffffff;
+
+  --ca-up: #34d399;
+  --ca-up-tint: #0c2b24;
+  --ca-warn: #fbbf24;
+  --ca-warn-tint: #2d230d;
+  --ca-down: #f06a5d;
+  --ca-down-tint: #321618;
+  --ca-danger-fill: #c9372c;
+
+  --ca-elev-soft: 0 6px 20px rgb(0 0 0 / 0.32);
+  --ca-elev-float: inset 0 0 0 1px rgb(125 211 252 / 0.14), 0 24px 56px -8px rgb(0 0 0 / 0.65);
+  --ca-elev-dock: inset 0 0 0 1px rgb(125 211 252 / 0.12), 0 12px 30px rgb(0 0 0 / 0.52);
+  --ca-backdrop: rgb(2 8 15 / 0.64);
+
+  --ca-code-bg: #0a1929;
+  --ca-code-fg: #e2f1ff;
+  --ca-code-dim: #92b0c9;
+  --ca-code-add: #6ee7b7;
+  --ca-code-del: #fca5a5;
+  --ca-code-key: #7dd3fc;
+}
+
+@theme inline {
+  --color-sunken: var(--ca-sunken);
+  --color-elevated: var(--ca-elevated);
+  --color-muted-2: var(--ca-muted-2);
+  --color-tint: var(--ca-tint);
+  --color-tint-ink: var(--ca-tint-ink);
+  --color-cerulean: var(--ca-cerulean);
+  --color-up: var(--ca-up);
+  --color-warn: var(--ca-warn);
+  --color-down: var(--ca-down);
+  --font-ca-display: var(--ca-display);
+  --font-ca-sans: var(--ca-sans);
+  --font-ca-mono: var(--ca-mono);
+  --shadow-ca-soft: var(--ca-elev-soft);
+  --shadow-ca-float: var(--ca-elev-float);
+  --shadow-ca-dock: var(--ca-elev-dock);
+  --ease-ca: var(--ca-ease);
+}
+
+@layer base {
+  body {
+    font-family: var(--ca-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--ca-display);
+    font-style: normal;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+}

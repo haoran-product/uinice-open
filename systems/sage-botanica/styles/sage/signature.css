@@ -1,0 +1,351 @@
+/*
+ * Sage Botanica · signature classes
+ * Calibrated to Sage Botanica's asymmetric botanical leaf-cut geometry.
+ *
+ * The unmistakable botanical architecture:
+ *   .sb-botanical-canvas  misty sage paper ground with oversized translucent botanical ring watermarks
+ *   .sb-leaf-cut          asymmetric 41px bottom-left leaf-arch hero backdrop in sage wash (#dce8d6)
+ *   .sb-leaf-panel        flat 14px misty-white card panel on a 1px vein edge, zero drop shadow
+ *   .sb-card-leaf         14px tonal sage wash card (#dce8d6) with zero border and zero shadow
+ *   .sb-scoop             right-edge parabolic scoop action bay (rounded-l-[82px] rounded-r-[15px]) in #c3dcb7
+ *   .sb-clay-banner       warm terracotta-peach 14px feature/promo block (#f4decb)
+ *   .sb-canopy-tile       deep sage hero KPI tile with 41px bottom-left leaf cut and crisp light ink
+ *   .sb-cta               solid herbal sage primary action bar (46px default, 54px wide bar, zero shadow)
+ *   .sb-leaf-btn          tonal sage wash secondary button, shifts one shade deeper on hover
+ *   .sb-squircle          45×45px 15px-radius botanical icon tile (zero border, zero shadow)
+ *   .sb-squircle-mini     30×30px 10px-radius mini icon tile for card corners and compact chrome
+ *   .sb-field             46px 14px-radius stem-outlined search/input field (1px --sb-stem)
+ *   .sb-pill              21px 12px-radius solid botanical rating & status pill
+ *   .sb-stem-tabs         Sage Botanica category tabs with a 32×2px flush-left bottom stem mark under active
+ *   .sb-active-leaf       active list/sidebar row in sage wash (--sb-leaf) with semibold brand ink & 1px --sb-scoop border
+ *   .sb-dock              28px top-rounded bottom navigation dock with upward whisper shadow and 7×3px active dash
+ *   .sb-canopy            floating overlay sheet (dialog, menu, popover, toast) with 28px leaf-cut corner & canopy shadow
+ *   .sb-display           Outfit 35px / 42px medium display headline (-0.02em)
+ *   .sb-banner-title      Outfit 26px / 31px semibold banner headline (-0.02em)
+ *   .sb-price             17px medium tabular figure (pairs with .sb-cents)
+ *   .sb-kicker            12px semibold uppercase spec label (PRICE / SIZE / section kickers)
+ *   .sb-spec-label        9px semibold uppercase micro-spec label (LIGHT / TEMPERATURE / WATER)
+ *   .sb-dot-bar           15×5px elongated active indicator pill vs 5×5px inactive dots
+ *   .sb-press             gentle botanical press feedback (scale 0.98)
+ */
+
+@layer components {
+  .sb-botanical-canvas {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--background);
+    background-image:
+      radial-gradient(circle at 92% 8%, transparent 0 118px, var(--sb-watermark) 118px 176px, transparent 176px),
+      radial-gradient(circle at 6% 78%, transparent 0 140px, var(--sb-watermark) 140px 206px, transparent 206px);
+  }
+
+  .sb-leaf-cut {
+    border-radius: var(--sb-r-card) var(--sb-r-card) var(--sb-r-card) var(--sb-r-leaf);
+    background-color: var(--sb-leaf);
+    color: var(--sb-leaf-ink);
+  }
+
+  .sb-leaf-panel {
+    border-radius: var(--sb-r-card);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--sb-vein);
+  }
+
+  .sb-card-leaf {
+    border-radius: var(--sb-r-card);
+    background-color: var(--sb-leaf);
+    color: var(--sb-leaf-ink);
+  }
+
+  .sb-scoop {
+    border-radius: 82px 15px 15px 82px;
+    background-color: var(--sb-scoop);
+    color: var(--sb-leaf-ink);
+  }
+  .sb-scoop:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--sb-scoop-hover);
+  }
+
+  .sb-clay-banner {
+    border-radius: var(--sb-r-card);
+    background-color: var(--sb-clay);
+    color: var(--sb-clay-ink);
+  }
+
+  .sb-canopy-tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--sb-r-card) var(--sb-r-card) var(--sb-r-card) var(--sb-r-leaf);
+    background-color: var(--sb-canopy-bg);
+    color: var(--sb-canopy-fg);
+    --foreground: var(--sb-canopy-fg);
+    --card-foreground: var(--sb-canopy-fg);
+    --muted-foreground: var(--sb-canopy-muted);
+    --sb-mist: var(--sb-canopy-muted);
+  }
+
+  .sb-cta {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+  }
+  .sb-cta:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--sb-brand-hover);
+  }
+
+  .sb-leaf-btn {
+    color: var(--sb-leaf-ink);
+    background-color: var(--sb-leaf);
+  }
+  .sb-leaf-btn:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--sb-scoop);
+  }
+
+  .sb-squircle {
+    display: inline-grid;
+    place-items: center;
+    width: var(--sb-tile);
+    height: var(--sb-tile);
+    flex-shrink: 0;
+    border-radius: var(--sb-r-squircle);
+    background-color: var(--card);
+    color: var(--sb-brand-text);
+  }
+  .sb-squircle:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--sb-leaf);
+  }
+
+  .sb-squircle-mini {
+    display: inline-grid;
+    place-items: center;
+    width: var(--sb-ctl-xs);
+    height: var(--sb-ctl-xs);
+    flex-shrink: 0;
+    border-radius: var(--sb-r-mini);
+    background-color: var(--card);
+    color: var(--sb-brand-text);
+  }
+  .sb-squircle-mini:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--sb-leaf);
+  }
+
+  .sb-field {
+    height: var(--sb-ctl-h);
+    border-radius: var(--sb-r-card);
+    border: 1px solid var(--sb-stem);
+    background-color: var(--card);
+    padding-inline: 16px;
+    color: var(--foreground);
+  }
+
+  .sb-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 21px;
+    padding-inline: 8px;
+    border-radius: var(--sb-r-pill);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+  }
+
+  .sb-stem-tabs {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sb-stem-tabs > * {
+    position: relative;
+    padding-bottom: 7px;
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 500;
+    color: var(--sb-mist);
+    white-space: nowrap;
+    transition: color var(--sb-quick) var(--sb-ease);
+  }
+  .sb-stem-tabs > [data-active],
+  .sb-stem-tabs > [aria-selected="true"],
+  .sb-stem-tabs > [aria-current="page"] {
+    font-weight: 600;
+    color: var(--sb-brand-text);
+  }
+  .sb-stem-tabs > [data-active]::after,
+  .sb-stem-tabs > [aria-selected="true"]::after,
+  .sb-stem-tabs > [aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 32px;
+    height: 2px;
+    border-radius: 999px;
+    background-color: var(--primary);
+  }
+
+  .sb-active-leaf {
+    position: relative;
+    background-color: var(--sb-leaf);
+    color: var(--sb-brand-text);
+    border: 1px solid var(--sb-scoop);
+  }
+
+  .sb-dock {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: 68px;
+    border-radius: var(--sb-r-dock) var(--sb-r-dock) 0 0;
+    background-color: var(--card);
+    box-shadow: var(--sb-dock-shadow);
+  }
+  .sb-dock > * {
+    position: relative;
+    color: var(--sb-mist);
+  }
+  .sb-dock > [aria-current="page"],
+  .sb-dock > [data-active] {
+    color: var(--foreground);
+  }
+  .sb-dock > [aria-current="page"]::after,
+  .sb-dock > [data-active]::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    translate: -50% 0;
+    width: 7px;
+    height: 3px;
+    border-radius: 999px;
+    background-color: var(--foreground);
+  }
+
+  .sb-canopy {
+    border-radius: var(--sb-r-card) var(--sb-r-card) var(--sb-r-card) var(--sb-r-dock);
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    border: 1px solid var(--sb-vein);
+    box-shadow: var(--sb-canopy-shadow);
+  }
+
+  .sb-display {
+    font-family: var(--sb-display);
+    font-size: 35px;
+    line-height: 42px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .sb-banner-title {
+    font-family: var(--sb-display);
+    font-size: 26px;
+    line-height: 31px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .sb-price {
+    font-family: var(--sb-display);
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sb-cents {
+    opacity: 0.55;
+    font-weight: inherit;
+  }
+
+  .sb-kicker {
+    font-family: var(--sb-sans);
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--sb-mist);
+  }
+
+  .sb-spec-label {
+    font-family: var(--sb-sans);
+    font-size: 9px;
+    line-height: 14px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sb-mist);
+  }
+
+  .sb-dot-bar {
+    width: 15px;
+    height: 5px;
+    border-radius: 999px;
+    background-color: var(--primary);
+  }
+
+  .sb-press {
+    transition:
+      scale 120ms var(--sb-ease),
+      background-color var(--sb-quick) var(--sb-ease),
+      color var(--sb-quick) var(--sb-ease),
+      border-color var(--sb-quick) var(--sb-ease),
+      opacity var(--sb-quick) var(--sb-ease);
+  }
+  .sb-press:active:not(:disabled):not([data-disabled]) {
+    scale: 0.98;
+  }
+
+  .sb-ping {
+    animation: sb-ping 2.4s var(--sb-ease) infinite;
+  }
+
+  .sb-shimmer {
+    background: linear-gradient(90deg, var(--sb-dew), var(--sb-leaf), var(--sb-dew));
+    background-size: 200% 100%;
+    animation: sb-shimmer 1.4s linear infinite;
+  }
+  .sb-shimmer-text {
+    color: transparent;
+    background: linear-gradient(90deg, var(--sb-mist) 0%, var(--foreground) 50%, var(--sb-mist) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: sb-shimmer 1.6s linear infinite;
+  }
+}
+
+@keyframes sb-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes sb-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70%,
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-shimmer,
+  .sb-shimmer-text,
+  .sb-ping {
+    animation: none;
+  }
+  .sb-press:active {
+    scale: none;
+  }
+}

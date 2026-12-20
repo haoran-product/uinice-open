@@ -1,0 +1,516 @@
+/*
+ * Carbon Edge · signature (v2 · steel-rule industrial grid specification)
+ *
+ * Every surface, control, rule, and shadow follows Carbon Edge's 0px steel-rule grid geometry:
+ *   Actions:
+ *     .ce-primary        IBM Blue 60 (#0f62fe) primary action, 0px corners, Carbon double-line inset focus
+ *     .ce-secondary      Carbon Gray 80 (#393939 / #6f6f6f dark) solid secondary action with pure white ink
+ *     .ce-tertiary       1px IBM Blue outline button, fills solid blue on hover
+ *     .ce-danger         Carbon Red 60 (#da1e28) flat destructive button
+ *     .ce-ghost          transparent button with Carbon layer-hover fill
+ *     .ce-focus          Carbon 2px solid inset focus outline (zero blurred rings)
+ *   Fields & Selection:
+ *     .ce-field          bottom-bordered filled Carbon input (bg layer-01 + 1px bottom rule; 2px inset focus/error)
+ *     .ce-check-box      16px 0px sharp Carbon checkbox (1px ink border; checked solid foreground ink)
+ *     .ce-switcher       1px inverse-ink Content Switcher frame
+ *     .ce-switcher-item  Content Switcher segment; active flips solid Carbon ink with inverse text
+ *   Surfaces & Navigation:
+ *     .ce-tile           0px flat Carbon layer-01 tile with zero drop shadow
+ *     .ce-tile-raised    0px layer-02 tile with 1px structural border
+ *     .ce-tile-accent    featured KPI / lead tile on neutral layer-01 with 1px rule and 2px IBM Blue top rule (zero tinted block fill)
+ *     .ce-tile-click     interactive Carbon tile with layer-hover shift and 2px focus outline
+ *     .ce-shell-header   48px Carbon Gray 100 global UI Shell top bar (#161616)
+ *     .ce-shell-link     48px UI Shell header link with 3px bottom IBM Blue active rail
+ *     .ce-shell-nav      256px flush left panel with 1px right rule
+ *     .ce-nav-active     Blue 10 tinted fill + 1px blue perimeter frame + semibold IBM Blue ink & icon
+ *     .ce-tree-active    Blue 10 tinted fill + 1px blue perimeter frame + semibold IBM Blue ink for Tree View selection
+ *     .ce-tab-line       1px bottom-ruled Carbon Line Tab with selected layer highlight
+ *     .ce-tab-contained  2px top-ruled Carbon Contained Tab
+ *   Data, Overlays & Feedback:
+ *     .ce-table-head     48px #e0e0e0 / #393939 Carbon Data Table header strip
+ *     .ce-table-batch    48px solid #0f62fe Data Table batch action toolbar
+ *     .ce-tag            measured 18/24/32px Carbon pill tag (the one rounded-full badge surface)
+ *     .ce-notice         0px Notification/Alert with 3px semantic top bar + 1px semantic tint border
+ *     .ce-notice-hc      high-contrast dark Toast (#393939 light / #f4f4f4 dark) with 3px semantic top bar + float shadow
+ *     .ce-float          0px floating overlay (Popover/Menu/Dropdown/Dialog) with measured 0 2px 6px rgba(0,0,0,0.3) shadow
+ *     .ce-modal-footer   64px full-bleed split bottom action bar (1px seam between equal-width buttons)
+ *     .ce-step-rail      2px horizontal top bar for Carbon Progress Indicator
+ *   Typography & Motion:
+ *     .ce-display        IBM Plex Sans Light (300) expressive display heading
+ *     .ce-heading        IBM Plex Sans Regular (400) productive heading
+ *     .ce-label          Carbon label-01 (12px / 16px, +0.32px tracking)
+ *     .ce-meta           Carbon code-01 (IBM Plex Mono, 12px / 16px, +0.32px tracking)
+ *     .ce-num            tabular-nums numeric figure
+ *     .ce-cents          muted decimal cents suffix
+ *     .ce-motion         Carbon productive 110ms transition
+ *     .ce-ping .ce-shimmer .ce-shimmer-text
+ */
+
+@layer components {
+  /* ── Actions ──────────────────────────────────────────────── */
+  .ce-primary {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+    border-radius: 0px;
+    box-shadow: none;
+  }
+  .ce-primary:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--ce-brand-hover);
+  }
+  .ce-primary:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--ce-brand-active);
+  }
+  .ce-primary:focus-visible {
+    outline: none;
+    box-shadow:
+      inset 0 0 0 2px var(--ce-focus),
+      inset 0 0 0 3px var(--ce-focus-inset);
+  }
+
+  .ce-secondary {
+    color: var(--secondary-foreground);
+    background-color: var(--ce-btn-secondary);
+    border-radius: 0px;
+    box-shadow: none;
+  }
+  .ce-secondary:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--ce-btn-secondary-hover);
+  }
+  .ce-secondary:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--ce-btn-secondary-active);
+  }
+  .ce-secondary:focus-visible {
+    outline: none;
+    box-shadow:
+      inset 0 0 0 2px var(--ce-focus),
+      inset 0 0 0 3px var(--ce-focus-inset);
+  }
+  .ce-secondary.is-on,
+  .ce-secondary[aria-pressed="true"],
+  .ce-secondary[data-pressed]:not([data-popup-open]) {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .ce-tertiary {
+    color: var(--ce-brand);
+    background-color: transparent;
+    border-radius: 0px;
+    box-shadow: inset 0 0 0 1px var(--ce-brand);
+  }
+  .ce-tertiary:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--ce-brand-hover);
+    color: var(--primary-foreground);
+    box-shadow: inset 0 0 0 1px var(--ce-brand-hover);
+  }
+  .ce-tertiary:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--ce-brand-active);
+    color: var(--primary-foreground);
+  }
+  .ce-tertiary:focus-visible {
+    outline: none;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow:
+      inset 0 0 0 2px var(--ce-focus),
+      inset 0 0 0 3px var(--ce-focus-inset);
+  }
+
+  .ce-danger {
+    color: var(--destructive-foreground);
+    background-color: var(--ce-danger);
+    border-radius: 0px;
+    box-shadow: none;
+  }
+  .ce-danger:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--ce-danger-hover);
+  }
+  .ce-danger:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--ce-danger-active);
+  }
+  .ce-danger:focus-visible {
+    outline: none;
+    box-shadow:
+      inset 0 0 0 2px var(--ce-focus),
+      inset 0 0 0 3px var(--ce-focus-inset);
+  }
+
+  .ce-ghost {
+    color: var(--foreground);
+    background-color: transparent;
+    border-radius: 0px;
+  }
+  .ce-ghost:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--ce-layer-hover);
+  }
+  .ce-ghost:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--ce-layer-active);
+  }
+
+  .ce-focus:focus-visible {
+    outline: var(--ce-focus-w) solid var(--ce-focus);
+    outline-offset: calc(var(--ce-focus-w) * -1);
+  }
+
+  /* ── Fields & Selection ───────────────────────────────────── */
+  .ce-field {
+    border-radius: 0px;
+    background-color: var(--ce-field);
+    color: var(--foreground);
+    border: 0;
+    border-bottom: 1px solid var(--ce-field-line);
+    outline: none;
+    transition:
+      background-color var(--ce-fast) var(--ce-ease),
+      outline-color var(--ce-fast) var(--ce-ease),
+      border-color var(--ce-fast) var(--ce-ease);
+  }
+  .ce-field:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--ce-field-hover);
+  }
+  .ce-field:focus-visible,
+  .ce-field:focus-within {
+    outline: var(--ce-focus-w) solid var(--ce-focus);
+    outline-offset: calc(var(--ce-focus-w) * -1);
+    border-bottom-color: transparent;
+  }
+  .ce-field[aria-invalid="true"],
+  .ce-field:has([aria-invalid="true"]) {
+    outline: var(--ce-focus-w) solid var(--ce-danger);
+    outline-offset: calc(var(--ce-focus-w) * -1);
+    border-bottom-color: transparent;
+  }
+
+  .ce-check-box {
+    border-radius: 0px;
+    border: 1px solid var(--foreground);
+    background-color: transparent;
+  }
+  .ce-check-box[data-checked],
+  .ce-check-box[data-indeterminate] {
+    background-color: var(--foreground);
+    border-color: var(--foreground);
+    color: var(--background);
+  }
+
+  .ce-switcher {
+    display: inline-flex;
+    align-items: stretch;
+    border-radius: 0px;
+    border: 1px solid var(--ce-rule-inverse);
+    background-color: transparent;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ce-switcher-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0px;
+    color: var(--ce-ink-secondary);
+    background-color: transparent;
+    transition:
+      background-color var(--ce-fast) var(--ce-ease),
+      color var(--ce-fast) var(--ce-ease);
+  }
+  .ce-switcher-item:hover:not([data-pressed]):not([aria-pressed="true"]) {
+    background-color: var(--ce-layer-hover);
+    color: var(--foreground);
+  }
+  .ce-switcher-item[data-pressed],
+  .ce-switcher-item[aria-pressed="true"] {
+    background-color: var(--ce-rule-inverse);
+    color: var(--ce-ink-inverse);
+    font-weight: 600;
+  }
+
+  /* ── Surfaces & Navigation ────────────────────────────────── */
+  .ce-tile {
+    background-color: var(--ce-layer-01);
+    color: var(--card-foreground);
+    border-radius: 0px;
+    box-shadow: none;
+  }
+
+  .ce-tile-raised {
+    background-color: var(--ce-layer-02);
+    color: var(--card-foreground);
+    border-radius: 0px;
+    border: 1px solid var(--ce-rule);
+    box-shadow: none;
+  }
+
+  .ce-tile-accent {
+    background-color: var(--ce-layer-01);
+    color: var(--foreground);
+    border-radius: 0px;
+    border: 1px solid var(--ce-rule);
+    border-top: 2px solid var(--ce-brand);
+    box-shadow: none;
+  }
+
+  .ce-tile-click {
+    background-color: var(--ce-layer-01);
+    color: var(--foreground);
+    border-radius: 0px;
+    transition: background-color var(--ce-fast) var(--ce-ease);
+  }
+  .ce-tile-click:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--ce-layer-hover);
+  }
+
+  .ce-shell-header {
+    background-color: var(--ce-shell-bg);
+    color: var(--ce-shell-fg);
+    border-bottom: 1px solid var(--ce-shell-border);
+    min-height: var(--ce-shell-h);
+    border-radius: 0px;
+  }
+
+  .ce-shell-link {
+    display: inline-flex;
+    align-items: center;
+    height: var(--ce-shell-h);
+    padding-inline: var(--ce-pad);
+    color: var(--ce-shell-muted);
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0.16px;
+    border-radius: 0px;
+    transition:
+      background-color var(--ce-fast) var(--ce-ease),
+      color var(--ce-fast) var(--ce-ease);
+  }
+  .ce-shell-link:hover {
+    background-color: var(--ce-shell-hover);
+    color: var(--ce-shell-fg);
+  }
+  .ce-shell-link[data-active],
+  .ce-shell-link[aria-current="page"] {
+    color: var(--ce-shell-fg);
+    font-weight: 600;
+    box-shadow: inset 0 calc(var(--ce-bar-w) * -1) 0 0 var(--primary);
+  }
+
+  .ce-shell-nav {
+    background-color: var(--sidebar);
+    color: var(--sidebar-foreground);
+    border-right: 1px solid var(--ce-rule);
+    border-radius: 0px;
+  }
+
+  .ce-nav-active {
+    color: var(--ce-brand-text);
+    background-color: var(--ce-brand-tint);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--ce-brand-tint-border);
+  }
+  .ce-nav-active svg {
+    color: var(--ce-brand);
+  }
+
+  .ce-tree-active {
+    color: var(--ce-brand-text);
+    background-color: var(--ce-brand-tint);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--ce-brand-tint-border);
+  }
+  .ce-tree-active svg {
+    color: var(--ce-brand);
+  }
+
+  .ce-tab-line {
+    border-bottom: 1px solid var(--ce-rule);
+    border-radius: 0px;
+  }
+  .ce-tab-line[data-selected],
+  .ce-tab-line[aria-selected="true"] {
+    background-color: var(--ce-layer-selected);
+    border-bottom-color: var(--foreground);
+    color: var(--foreground);
+    font-weight: 600;
+  }
+
+  .ce-tab-contained {
+    background-color: var(--ce-layer-hover);
+    border-top: 2px solid transparent;
+    border-radius: 0px;
+  }
+  .ce-tab-contained[data-selected],
+  .ce-tab-contained[aria-selected="true"] {
+    background-color: var(--ce-layer-01);
+    border-top-color: var(--ce-brand);
+    color: var(--foreground);
+    font-weight: 600;
+  }
+
+  /* ── Data, Overlays & Feedback ────────────────────────────── */
+  .ce-table-head {
+    background-color: var(--ce-table-head-bg);
+    color: var(--foreground);
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0.16px;
+    font-weight: 600;
+  }
+
+  .ce-table-batch {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    min-height: var(--ce-row-lg);
+    border-radius: 0px;
+  }
+
+  .ce-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 0px;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.32px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .ce-notice {
+    border-radius: 0px;
+    min-height: var(--ce-ctl-lg);
+    border-style: solid;
+    border-width: var(--ce-bar-w) 1px 1px 1px;
+    box-shadow: none;
+  }
+
+  .ce-notice-hc {
+    border-radius: 0px;
+    background-color: var(--ce-hc-bg);
+    color: var(--ce-hc-fg);
+    border-top: var(--ce-bar-w) solid var(--ce-brand);
+    box-shadow: var(--ce-float-shadow);
+  }
+
+  .ce-float {
+    border-radius: 0px;
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    border: 1px solid var(--ce-rule);
+    box-shadow: var(--ce-float-shadow);
+  }
+
+  .ce-modal-footer {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 1px;
+    padding: 0;
+    margin: 0;
+    background-color: var(--ce-rule);
+  }
+  .ce-modal-footer > * {
+    height: var(--ce-ctl-xl);
+    width: 100%;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 14px 16px;
+  }
+
+  .ce-step-rail {
+    border-top: 2px solid var(--ce-rule-subtle);
+    padding-top: 8px;
+  }
+  .ce-step-rail[data-status="done"],
+  .ce-step-rail[data-status="current"] {
+    border-top-color: var(--ce-brand);
+  }
+
+  /* ── Typography & Motion ──────────────────────────────────── */
+  .ce-display {
+    font-weight: 300;
+    letter-spacing: 0;
+    line-height: 1.15;
+  }
+
+  .ce-heading {
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
+
+  .ce-label {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.32px;
+    font-weight: 400;
+  }
+
+  .ce-meta {
+    font-family: var(--ce-mono);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    letter-spacing: 0.32px;
+  }
+
+  .ce-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ce-cents {
+    color: var(--ce-ink-helper);
+    font-weight: inherit;
+  }
+
+  .ce-motion {
+    transition:
+      background-color var(--ce-quick) var(--ce-ease),
+      color var(--ce-quick) var(--ce-ease),
+      border-color var(--ce-quick) var(--ce-ease),
+      box-shadow var(--ce-quick) var(--ce-ease);
+  }
+
+  .ce-ping {
+    animation: ce-ping 2.2s var(--ce-ease) infinite;
+  }
+
+  .ce-shimmer {
+    background: linear-gradient(90deg, var(--ce-layer-01), var(--ce-layer-hover), var(--ce-layer-01));
+    background-size: 200% 100%;
+    animation: ce-shimmer 1.4s linear infinite;
+  }
+  .ce-shimmer-text {
+    color: transparent;
+    background: linear-gradient(90deg, var(--ce-ink-secondary) 0%, var(--foreground) 50%, var(--ce-ink-secondary) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: ce-shimmer 1.6s linear infinite;
+  }
+}
+
+@keyframes ce-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes ce-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70%,
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ce-shimmer,
+  .ce-shimmer-text,
+  .ce-ping {
+    animation: none;
+  }
+}

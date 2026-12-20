@@ -1,0 +1,106 @@
+# Riso Press
+
+> UINice Open Design System (MIT): 3-drum Risograph print craft (孔版油印), 81 component files / 85 React components (Tailwind v4, Base UI, shadcn/ui-compatible), 4 print-editorial templates. Read `README.md` first; the method is `../../SKILL.md`.
+
+## Start here
+
+- [README.md](README.md): the look, the five rules you never break, the component folder name (`riso`).
+- [STYLE.md](STYLE.md): install steps, "Measured, not shadcn" dimensions table, the full rule list, and the 81-file component table.
+- [choose.md](choose.md): when to pick Riso Press, when not to, and situation → component rows.
+- [../../references/patterns.md](../../references/patterns.md): sign-in, empty state, filtered table, settings form, confirm delete — with code.
+
+## Templates
+
+- [templates/dashboard/page.tsx](templates/dashboard/page.tsx): broadsheet front page — bleeding ribbon, folio masthead, running-head index, 4-column ruled KPI band, filterable edition ledger, press notes rail, right-edge proof sheet.
+- [templates/assistant/page.tsx](templates/assistant/page.tsx): printed interview transcript — 248px margin index with halftone LPI slider, single-measure Q&A transcript, perforated tear-off reply slip.
+- [templates/settings/page.tsx](templates/settings/page.tsx): pressroom order form — 01/02/03 `.dr-step` discs in the left gutter, 3px section rules, underline form-line fields, cotton stock radio slips, drift slider, proof switches.
+- [templates/landing/page.tsx](templates/landing/page.tsx): Risograph poster — 180px overprinted `.dr-poster` title over `.dr-sunburst`, `.dr-stat-band`, live drum specimen & spot-ink matrix, 3-step process, edition tickets, `.dr-colophon`.
+
+## Styles
+
+- [styles/riso/tokens.css](styles/riso/tokens.css): 4-drum ink palette, measured `--dr-*` sizes (`--dr-margin`, `--dr-ctl-h`, `--dr-row-h`, `--dr-index-w`), Antonio / Work Sans / Spline Sans Mono fonts, light + dark.
+- [styles/riso/signature.css](styles/riso/signature.css): `.dr-ribbon` `.dr-kicker` `.dr-folio` `.dr-ghost` `.dr-display` `.dr-poster` `.dr-lead-rule` `.dr-broken-rule` `.dr-colophon` `.dr-tally` `.dr-sunburst` `.dr-sheet` `.dr-columns` `.dr-stat-band` `.dr-sticker` `.dr-chip` `.dr-tag` `.dr-step` `.dr-ink` `.dr-plate` `.dr-line-field` `.dr-overlay` `.dr-halftone` `.dr-grain`.
+
+## Components
+
+- [ActionBar](docs/action-bar.md): Floating pressroom dispatch bar: .dr-overlay frame (2px ink border, 3px blue plate) with a 3px top drum-1 rule, solid .dr-chip selection counter, 10px mono foli
+- [Agenda](docs/agenda.md): Broadsheet press schedule: 3px ink head rule per day, Antonio display date header with .dr-chip Today mark, 88px tabular mono time gutter, square spot-ink swatc
+- [Alert](docs/alert.md): Pressroom notice slip: square-cut 2px spot-ink frame with a 3px top ink rule (blue default, spark success, yellow warning, destructive red), 7px status dot, 11p
+- [AppLayout](docs/app-layout.md): Broadsheet workspace shell: 248px (--dr-index-w) margin index rail next to an archival cream column split by a 1px hairline.
+- [Area Chart](docs/area-chart.md): Single spot-ink curve (drum-1 carmine by default) over a 5px SVG halftone dot screen and 2px ink baseline, with square hover markers, 9px mono axes, and keyboar
+- [Avatar](docs/avatar.md): Circular ink portrait framed in a 2px soy-ink stroke (23 / 30 / 44 px) with condensed Antonio monogram fallback; `ink` prints solid drum-1 carmine with a 2px fe
+- [Badge](docs/badge.md): A cover tag: 1.5px line pill in the drum ink, 23px tall, pad 10, mono 9px +18%; `ink` prints as a solid square blue chip (pad 1/5, mono 8px +12%) like the "ATTE
+- [Bar Chart](docs/bar-chart.md): Square-cut Risograph column ledger: secondary bars print in a 6px halftone screen framed in 1px ink; the highlighted bar floods solid drum-1 ink (`highlight="la
+- [Breadcrumb](docs/breadcrumb.md): Folio running trail in 10px mono +20% uppercase separated by 3px ink dots or slashes; the active page is underscored by a 3px drum-1 ink rule.
+- [Button](docs/button.md): A printed action slug: square-cut, 2px ink frame, 11px mono +18% caps.
+- [Card](docs/card.md): A printed sheet: paper stock, 3px ink head rule, square cut, no shadow; 32px sheet margin (18px on phones, 18/14 when size="sm").
+- [Carousel](docs/carousel.md): Native CSS scroll-snap proof strip: square-cut viewport with an 18px gutter, square .dr-plate prev/next controls, and registration-bar indicators (28×4px active
+- [Cell](docs/cell.md): Ruled specification rows on a .dr-sheet (3px top ink rule, 1px 40% hairlines, 46px min row height).
+- [ChainOfThought](docs/chain-of-thought.md): Collapsible pre-flight reasoning log: 11px mono +18% header trigger, 2px top ink rule with horizontal row dividers, inline 10px registration dots (drum-1 done, 
+- [Chart Tooltip](docs/chart-tooltip.md): Floating proof slip for chart readouts: square-cut .dr-overlay frame (2px ink border, 3px blue plate), 9px mono +20% title, square ink swatches, tabular mono va
+- [ChatAttachment](docs/chat-attachment.md): A file pasted into the sheet like a clipping.
+- [ChatConversation](docs/chat-conversation.md): The transcript column: turns run down a paper strip with 18px gutters and 18px between turns, closed by a 3px ink foot rule.
+- [ChatList](docs/chat-list.md): Conversation history set as a contents page: each date group opens on a 9px mono label over a 2px ink rule, rows are 34px ledger lines split by 1px hairlines, t
+- [ChatLoader](docs/chat-loader.md): Pre-press status indicator in three modes: `dots` (three spot-ink drum dots pulsing in sequence), `shimmer` (11px mono kicker + square skeleton bars), and `step
+- [ChatMessage](docs/chat-message.md): An interview transcript in a zine, not a bubble: each turn opens on a byline (author mono 11px bold, a solid .dr-chip role mark, time mono 10px) over a 1px hair
+- [ChatSource](docs/chat-source.md): Citations set as footnotes.
+- [CheckboxButtonGroup](docs/checkbox-button-group.md): Multi-select set as ballot slugs: square-cut, 2px ink frame, 11px mono +18% caps, 38px tall; ticked = drum-1 plate printed 2px off register.
+- [Checkbox](docs/checkbox.md): A ballot square on a printed form: 16px, 2px ink frame, square-cut.
+- [CodeBlock](docs/code-block.md): Galley proof code slab: 3px ink top rule, 1px 40% frame on warm code stock, 4-ink .dr-ribbon and .dr-chip language tag in the header, square 23px .dr-plate copy
+- [Command](docs/command.md): A press-room job index: paper in a 2px ink frame with the 3px blue plate, square cut; the search runs as a 20px lede on a 3px head rule, groups open with mono 9
+- [Composed Chart](docs/composed-chart.md): Square-cut Risograph bars and crisp registration lines sharing one print frame with optional right axis.
+- [ContextMenu](docs/context-menu.md): Right-click (or long-press) index slip, set like DropdownMenu: 2px ink frame, 3px blue plate, square cut, full-bleed 34px rows on 1px hairline separators, highl
+- [DataGrid](docs/data-grid.md): Full broadsheet edition ledger built on Table: 3px top rule, 2px header rule, sortable 9px mono headers, checkbox row selection, 34px ruled rows, halftone empty
+- [Table](docs/data-table.md): A printed ledger, no boxes: 3px ink rule over the head, 2px ink rule under it, 1px 40% hairlines between 34px rows, head in mono 9px +20%, figures in mono tabul
+- [Dialog](docs/dialog.md): A proof sheet pulled onto the press bed: 2px ink frame, 3px blue plate off register, square cut, 32px sheet margin, a 4-bar ribbon bleeding off the top edge, An
+- [Donut Chart](docs/donut-chart.md): Flat-cut spot-ink ring in chart-1…5 order (6th+ merges into "Other") framed by 1px ink hairlines, with a condensed Antonio centre figure and 9px mono caption.
+- [DropZone](docs/drop-zone.md): Perforated crop-cut proof tray: 2px dashed ink frame over a 6px halftone screen, 38px square icon stamp, 11px mono +18% title, and 10px .dr-folio hint.
+- [DropdownMenu](docs/dropdown-menu.md): A printed index slip: paper in a 2px ink frame with the 3px blue plate off register, square cut, full-bleed 34px rows split by 1px hairlines; the highlighted ro
+- [Emoji Picker](docs/emoji-picker.md): Square-cut .dr-overlay stamp tray (2px ink frame, 3px blue plate): .dr-line-field search, 30px category slugs, 9px mono sticky section heads, 8-column keyboard 
+- [Emoji Reaction](docs/emoji-reaction.md): 1.5px line pill tags (.dr-tag, 30px default / 23px sm) pairing an emoji with a tabular mono tally; active reactions flood solid drum-1 carmine with a 2px blue p
+- [Empty State](docs/empty-state.md): Blank proof sheet: 3px ink top rule (.dr-sheet), optional 6px halftone screen (`dots`), 32px padding, square 46px ink stamp icon with 2px blue plate, 28px Anton
+- [File Tree](docs/file-tree.md): Plate & separation index tree: 30px ruled mono rows, 1px 40% ink indent rules, and solid reversed ink active rows with bold type, sunflower-yellow icon, and a d
+- [FloatingToc](docs/floating-toc.md): Margin folio index with a 3px ink head rule and .dr-kicker heading; active section reverses to solid ink with a 6px drum-1 dot.
+- [HoloCard](docs/holo-card.md): Collector proof plate: square-cut 2px ink frame with a 3px blue misregistration plate and optional halftone overprint sheen that tracks pointer tilt (disabled f
+- [HoverCard](docs/hover-card.md): A clipping pinned beside a footnote: paper stock in a 2px ink frame with the 3px blue plate off register, square cut, 300px wide, pad 18/14; the trigger is a li
+- [InlineSelect](docs/inline-select.md): A select set inside a sentence: the value is printed in the running text with a 2px drum-1 under-rule (blue on hover) and a small square chevron; it takes the s
+- [Input](docs/input.md): A form line, not a box: 38px tall, no frame, 2px ink rule underneath that turns drum-1 on focus (.dr-line-field).
+- [ItemCard](docs/item-card.md): Printed catalogue slip (.dr-sheet with 3px top rule, 18px margins, Antonio display title, .dr-folio meta row).
+- [Kanban](docs/kanban.md): Ruled pressroom columns: 3px ink head rule per lane, .dr-kicker column title with solid .dr-chip count, and square-cut 2px ink-framed job tickets on paper stock
+- [Kbd](docs/kbd.md): A metal type sort: square-cut, 1.5px ink line, 9px mono +12% caps, 18px tall, with a 1px drum-2 plate off register.
+- [KPI](docs/kpi.md): A stat set like a moment card: mono 9px +18% kicker with a 7px dot, Antonio numeral (40 → 56px) with a 2px blue ghost, and the delta as a 24×2 lead-rule sub-sta
+- [Line Chart](docs/line-chart.md): Crisp ink registration curves over 1px hairline rules and a 2px ink baseline.
+- [List View](docs/list-view.md): Ruled edition index: 3px ink top rule, 1px 40% hairlines between 38px rows, leading mark, Work Sans title + .dr-folio subtitle, and right-aligned tabular mono f
+- [Map](docs/map.md): Risograph world atlas plate: 72 × 32 halftone dot raster over hairline latitude/longitude graticules, framed by a 2px top ink rule and square spot-ink markers (
+- [Markdown](docs/markdown.md): Broadsheet prose renderer (zero innerHTML): upright Antonio uppercase headings, 14px Work Sans paragraphs, 2px-framed halftone pull-quote boxes with a 3px drum-
+- [NativeSelect](docs/native-select.md): The browser's own <select> set as a form line: 38px (sm 30px), no box, 2px ink under-rule that turns drum-1 on focus, and a solid 18px ink cell with the chevron
+- [Navbar](docs/navbar.md): Broadsheet masthead bar: 3px ink bottom rule, Antonio display brand with square 30px .dr-ink stamp mark, 11px mono +18% running-head links underscored by a 3px 
+- [NumberStepper](docs/number-stepper.md): Mechanical press counter: square-cut 2px ink frame (38px default / 30px sm), 1px hairline-divided −/+ end slugs, and a centered tabular mono figure (.dr-num).
+- [Number Value](docs/number-value.md): A press figure: tabular digits (Intl.NumberFormat), with the currency sign, % and unit set as a raised mono half-size mark beside the figure, like a printed pri
+- [Pagination](docs/pagination.md): Square-cut folio sheet strip: 30px cells (.dr-plate) set in 11px mono +18% tabular numerals; the active sheet stamps solid drum-1 ink with a 2px blue plate (.dr
+- [Pressable Feedback](docs/pressable-feedback.md): Mechanical stamp depression for any interactive element: shifts into its registration plane while pressed and prints an expanding drum-2 ink impression when `ri
+- [Progress](docs/progress.md): Ink-tank tally meter: 12px .dr-tally tick trough framed in 2px soy ink, filled by a square-cut drum-1 bar, with a 10px mono +18% label on the left and a tabular
+- [PromptInput](docs/prompt-input.md): Tear-off pressroom reply slip: square-cut 2px ink frame on paper stock that shifts to drum-1 border + 2px blue plate on focus, 14px Work Sans textarea, 1px hair
+- [PromptSuggestions](docs/prompt-suggestion.md): Starter ink recipes above the reply slip: `chips` prints 30px 1.5px line pills (.dr-tag); `cards` sets a 2-column grid of square-cut 2px-framed press slips with
+- [Radar Chart](docs/radar-chart.md): Risograph multi-axis web: 1px 40% ink spokes and rings, 5px halftone SVG dot fills inside crisp 2px ink polygons, square registration markers on active vertices
+- [Radial Chart](docs/radial-chart.md): Flat-ended spot-ink calibration arcs (`strokeLinecap="butt"`) over paper-stock tracks with 1px ink hairlines.
+- [Radio](docs/radio-cards.md): RadioGroupItem is a 16px registration ring (2px ink line) that fills with a 6px drum-1 dot.
+- [Rating](docs/rating.md): Five ink-stamped stars (14 / 18 / 22 px): filled marks flood drum-1 carmine over a 2px ink stroke, empty marks show paper stock.
+- [Resizable](docs/resizable.md): Broadsheet column split: 1px 40% ink rule between panes that flashes drum-1 carmine on focus or drag, with an optional square-cut 2px ink grip slug (`withHandle
+- [RichTextEditor](docs/rich-text-editor.md): Galley copy editor: square-cut 2px ink frame focusing to drum-1 border + 2px blue plate, 30px square toolbar slugs (solid ink when active), .dr-line-field link 
+- [Segment](docs/segment.md): A printed tab row: one 2px ink frame split into cells by 1px 40% rules; the active cell is solid ink with paper type.
+- [Select](docs/select.md): Trigger is a form line (38px, sm 30px, 2px ink under-rule, square chevron cell).
+- [Sheet](docs/sheet.md): A loose leaf slid in from the edge of the press bed: paper stock, full 2px ink frame, 3px blue plate off register, square cut, 32px sheet margin, ribbon bleedin
+- [Sidebar](docs/sidebar.md): 248px (--dr-index-w) margin index rail separated by a 1px 40% ink rule, 3px header head rule, 9px mono section labels, 34px ruled rows (active row reverses to s
+- [Slider](docs/slider.md): A printer's gauge: a 2px ink rule with a tally scale printed under it, the filled run as a 4px drum-1 bar, and an upright 10×23 ink slug as the handle (drum-2 p
+- [Sparkline](docs/sparkline.md): Compact 34px print trace over a 1px ink baseline, square miter line, optional 4px halftone dot fill, and a square ink end-stamp on the latest figure.
+- [Stepper](docs/stepper.md): Numbered press-pass sequence: 30px circular .dr-step discs linked by 2px ink rules and set in 11px mono +18% labels.
+- [Switch](docs/switch.md): A type-case slot: a rectangular 2px ink frame with a square ink slug that slides across; on, the slot fills with drum-1 ink and the slug turns paper.
+- [Tabs](docs/tabs.md): default/line = a running head: 11px mono +18% caps sitting on a 1px 40% hairline, the active item underscored by a 3px drum-1 rule that slides.
+- [TextShimmer / Skeleton](docs/text-shimmer.md): TextShimmer sweeps drum-1 carmine across muted ink for live pre-press labels; Skeleton prints a square-cut paper proof bar (.dr-shimmer).
+- [Timeline](docs/timeline.md): Press-run ledger log: 3px ink top rule with 1px 40% horizontal row dividers, inline 10px registration dots (drum-1 fill + soft carmine tint when `active`), 11px
+- [Toast](docs/toast.md): Floating pressroom dispatch slip: .dr-overlay frame (2px ink border, 3px blue plate) with a 3px top drum-1 rule, 11px mono +18% title, 14px description, and a 2
+- [ToolCall](docs/tool-call.md): Collapsible pressroom log slip: 2px ink frame with a 3px top drum-ink status rule (primary running, spark done, destructive error), 11px mono command name, Badg
+- [Tooltip](docs/tooltip.md): A tiny ink stat band: solid ink fill with a 3px drum-1 top rule, pad 6/12, mono 9px bold +18% caps, square cut, no arrow and no shadow.
+- [TrendChip](docs/trend-chip.md): A solid square ink chip (pad 1/5, mono 8px +12%, tabular figures) with a cut triangle marker: drum-4 pine when the move is good, drum-1 carmine when bad, a 1.5p
+- [Widget](docs/widget.md): Broadsheet proof module (.dr-sheet with 3px ink top rule, square-cut, zero shadow): Antonio display WidgetTitle (24px), 10px .dr-folio WidgetDescription, right-

@@ -1,0 +1,106 @@
+# Terracotta Linen
+
+> UINice Open Design System (MIT): measured warm-linen app-panel & 0.5px hairline craft (暖陶亚麻编辑风), 81 component files / 85 React components (Tailwind v4, Base UI, shadcn/ui-compatible), 4 editorial workspace templates. Read `README.md` first; the method is `../../SKILL.md`.
+
+## Start here
+
+- [README.md](README.md): the look, the five rules you never break, the component folder name (`terracotta`).
+- [STYLE.md](STYLE.md): install steps, "Measured, not shadcn" dimensions table, the full rule list, and the 81-file component table.
+- [choose.md](choose.md): when to pick Terracotta Linen, when not to, and situation → component rows.
+- [../../references/patterns.md](../../references/patterns.md): sign-in, empty state, filtered table, settings form, confirm delete — with code.
+
+## Templates
+
+- [templates/dashboard/page.tsx](templates/dashboard/page.tsx): Alder Editorial issue desk (`studio.alderpress.co/issues`) — flush 256px warm-linen sidebar (`0.5px` right hairline), 12px linen frame around a 16px `.tl-page-sheet`, 64px top header (`⌘K` search, CSV export, New draft dialog), four flat neutral paper KPI tiles, monochrome terracotta-to-charcoal chart frames, and a 36px-row manuscript schedule with 41px footer bar.
+- [templates/assistant/page.tsx](templates/assistant/page.tsx): Editorial citation & copy desk (`studio.alderpress.co/editor`) — 256px manuscript outline rail with warm terracotta wash `.tl-nav-active` rows, 52px thread header, 12px parchment user blocks, unboxed editorial assistant replies, 0.5px-hairline `ToolCall` & `ChainOfThought`, and floating 16px `.tl-composer` prompt input.
+- [templates/settings/page.tsx](templates/settings/page.tsx): Publication settings (`studio.alderpress.co/settings`) — flush 256px sidebar + 16px `.tl-page-sheet`, 64px header, 0.5px-hairline `.tl-frame` form cards with 24px padding, masthead domain & DKIM mail inputs, membership tier radio cards, 36×20 pill switches, crimson archive alert, and 16px confirm dialog.
+- [templates/landing/page.tsx](templates/landing/page.tsx): Alder Press homepage (`alderpress.co`) — warm linen ground, 64px 0.5px-hairline `Navbar`, sentence-case editorial hero, reading-room strip, Issue #42 table of contents, and transparent membership tiers.
+
+## Styles
+
+- [styles/terracotta/tokens.css](styles/terracotta/tokens.css): warm linen `#f0eee6`/`#faf9f5` light & obsidian `#141413`/`#262624` dark paper palette, 0.5px translucent hairlines, single matte terracotta clay (`#c6613f`/`#d97757` with AA `#141413` ink), monochrome terracotta-to-charcoal chart scale, Source Sans 3 + JetBrains Mono.
+- [styles/terracotta/signature.css](styles/terracotta/signature.css): `.tl-clay` `.tl-hair-btn` `.tl-ink-btn` `.tl-frame` `.tl-page-sheet` `.tl-bar` `.tl-rule` `.tl-tag` `.tl-composer` `.tl-nav-active` `.tl-folio-well` `.tl-folio-chip` `.tl-folio-row` `.tl-folio-meter` `.tl-editorial-caption` `.tl-focus` `.tl-meta` `.tl-display` `.tl-cents` `.tl-press` `.tl-pulse-ink`.
+
+## Components
+
+- [ActionBar](docs/action-bar.md): Floating 12px-radius bulk action tray with a 0.5px warm-charcoal hairline and measured float shadow.
+- [Agenda](docs/agenda.md): Chronological schedule grouped by day with 0.5px warm-charcoal section rules, a 6px-squircle oat Today tag, tabular monospace time rails, 1.4-leading editorial 
+- [Alert](docs/alert.md): Flat zero-shadow 10px-radius notice pairing semantic paper wash, full 0.5px semantic hairline border, and optional 1.5-stroke icon (zero status dots, zero left bars).
+- [AppLayout](docs/app-layout.md): Measured fullscreen workspace layout: a flush 256px warm linen Sidebar with a 0.5px right hairline beside a 12px linen bed framing a 16px-radius 0.5px-hairline 
+- [Area Chart](docs/area-chart.md): Single-series terracotta (`--chart-1`) 1.75px curve over a warm fading area wash and 0.5px top editorial rule, inheriting LineChart's 0.5px dashed charcoal grid
+- [Avatar](docs/avatar.md): Measured warm-linen avatar: 32px default circle (28px sm, 40px lg) bounded by a 0.5px translucent-ink hairline with zero drop shadow.
+- [Badge](docs/badge.md): Measured 6px squircle text-only semantic tag (24px tall, 8px horizontal padding) paired with 0.5px borders and calm paper washes (zero colored status dots).
+- [Bar Chart](docs/bar-chart.md): Warm-parchment bars edged in 0.5px hairlines with a 4px editorial top radius over 0.5px dashed charcoal gridlines; the highlighted bar fills solid `--chart-1` t
+- [Breadcrumb](docs/breadcrumb.md): 12px / 1.4 tertiary charcoal path trail joined by light `/` slashes; current page steps up to primary ink semibold.
+- [Button](docs/button.md): Measured warm-linen app-panel buttons: flat zero-shadow controls with 0.5px translucent-ink hairlines, 1.5-stroke icons, and double-ring focus offset.
+- [Card](docs/card.md): Inline app-panel container: crisp card surface bounded by a 0.5px 15%-ink hairline, 10px corners (sm 8px), zero shadow.
+- [Carousel](docs/carousel.md): Native CSS scroll-snap carousel framed in a 10px-radius viewport with double-ring keyboard focus, circular 0.5px-hairline arrow controls, and 3px stone-to-terra
+- [Cell](docs/cell.md): Grouped settings rows inside a 10px-radius 0.5px-hairline .tl-frame container (zero shadow), split by 0.5px horizontal ink hairlines and generous 20px horizonta
+- [ChainOfThought](docs/chain-of-thought.md): Collapsible reasoning trace with a 28px hairline-free toggle header and a 0.5px warm-charcoal vertical rail.
+- [Chart Tooltip](docs/chart-tooltip.md): Floating 10px-radius 0.5px-hairline value card with measured float elevation (`shadow-tl-float`): tertiary charcoal heading, 2px-radius square or 1.75px line co
+- [ChatAttachment](docs/chat-attachment.md): Composer and message file tiles built on 10px-radius 0.5px-hairline frames (`.tl-frame`) with 6px-squircle linen file icons, tabular monospace byte sizes, seman
+- [ChatConversation](docs/chat-conversation.md): Auto-pinning editorial conversation column closed by a 0.5px warm-charcoal bottom rule, with 24px side gutters, 20px turn cadence, double-ring keyboard focus, a
+- [ChatList](docs/chat-list.md): Measured warm-linen Recents history rail: 32px 8px-radius rows with warm terracotta-wash selection framed by a full 0.5px oat-clay hairline, a 32px 0.5px-hairli
+- [ChatLoader](docs/chat-loader.md): Polite live-region assistant thinking indicator in three editorial forms: three warm-charcoal dots (`dots`), terracotta sparkle with shimmering text and optiona
+- [ChatMessage](docs/chat-message.md): Measured warm-linen conversation cadence: user turns sit in a flat 12px-radius warm-parchment block (`px-[16px] py-[12px]`, zero border/shadow), while assistant
+- [ChatSource](docs/chat-source.md): Source citations shaped as 6px-squircle 0.5px-hairline chips (matching warm-linen tag geometry) or 4px inline monospace citation indices.
+- [CheckboxButtonGroup](docs/checkbox-button-group.md): Multi-select controls built with 0.5px hairlines and zero shadow: variant="button" renders 36px 8px-radius paper buttons with embedded 16px checkboxes; variant=
+- [Checkbox](docs/checkbox.md): Measured warm-linen checkbox: 20×20px default (6px radius) or 16×16px small (4px radius) with a 0.5px 30%-ink hairline and zero shadow.
+- [CodeBlock](docs/code-block.md): 10px-radius code surface framed by a 0.5px warm-charcoal hairline, pairing warm parchment in light mode and deep charcoal in dark mode with JetBrains Mono typog
+- [Command](docs/command.md): 16px-radius palette framed in a 0.5px 30%-ink hairline with measured modal elevation (0 8px 24px): a 48px hairline search bar over 36px 8px-radius rows that hig
+- [Composed Chart](docs/composed-chart.md): Dual-axis editorial chart pairing 4px-top warm-parchment 0.5px-hairline bars (active bar in solid `--chart-1` terracotta) with 1.75px line overlays, 0.5px dashe
+- [ContextMenu](docs/context-menu.md): Right-click 12px-radius popover framed in a 0.5px 30%-ink hairline with measured float shadow (0 2px 8px), 32px 8px-radius rows highlighting in warm stone, 16px
+- [DataGrid](docs/data-grid.md): Full-featured ledger wrapped in a 10px .tl-frame container (0.5px 15%-ink hairline, zero shadow): sortable column headers with 1.5-stroke indicators, 16px row c
+- [Table](docs/data-table.md): Measured task management ledger: unshaded 14px semibold secondary-ink column headers above a 0.5px ink hairline, 36px+ rows separated by 0.5px horizontal hairli
+- [Dialog](docs/dialog.md): 16px-radius modal sheet bounded by a 0.5px 30%-ink hairline with measured modal elevation (0 8px 24px), 24px interior margins, 18px semibold title, 14px / 1.4 s
+- [Donut Chart](docs/donut-chart.md): Five-slice editorial donut ring over a warm-stone (`--tl-stone`) track with a tabular monospace center readout.
+- [DropZone](docs/drop-zone.md): 10px-radius warm linen upload frame bounded by a 1px dashed 30%-ink hairline, 24px vertical breathing room, 32px hairline icon badge (20px 1.5-stroke icon), and
+- [DropdownMenu](docs/dropdown-menu.md): 12px-radius floating menu bounded by a 0.5px 30%-ink hairline with measured float shadow (0 2px 8px).
+- [Emoji Picker](docs/emoji-picker.md): 12px-radius popover framed in a 0.5px 30%-ink hairline with measured float shadow (`0 2px 8px`): 32px hairline search bar, warm-linen 28px 1.5-stroke category s
+- [Emoji Reaction](docs/emoji-reaction.md): 28px-tall 6px squircle reaction chips: 0.5px 30%-ink hairline off, shifting to soft terracotta wash with a 0.5px terracotta border and JetBrains Mono tabular co
+- [Empty State](docs/empty-state.md): Generous 24px-padded quiet placeholder featuring a 40px 8px-radius warm linen icon tile (0.5px hairline, 20px 1.5-stroke icon, zero shadow), 16px semibold headi
+- [File Tree](docs/file-tree.md): 32px 8px-radius rows matching the warm-linen sidebar rail, paired with 16px 1.5-stroke folder/file icons and JetBrains Mono file names; active file takes warm t
+- [FloatingToc](docs/floating-toc.md): Sticky section index using warm terracotta-wash active rows framed by a full 0.5px oat-clay hairline, deep terracotta ink, and double-ring focus.
+- [HoloCard](docs/holo-card.md): Flat 10px-radius 0.5px-hairline paper card (`.tl-frame`) that subtly tilts toward the pointer with a warm terracotta-and-charcoal paper sheen and oat border emp
+- [HoverCard](docs/hover-card.md): 12px-radius preview surface bounded by a 0.5px 30%-ink hairline with measured float elevation (0 2px 8px) and 16px interior padding; trigger links carry a 0.5px
+- [InlineSelect](docs/inline-select.md): Sentence-level picker that inherits surrounding prose size with a 0.5px translucent-ink underline that shifts to terracotta on hover or open, paired with a 1.5-
+- [Input](docs/input.md): Measured warm-linen text input & textarea: 32px default single-line field (8px radius, 12px horizontal padding, 0.5px 30%-ink hairline, zero shadow, 14px / 1.4 
+- [ItemCard](docs/item-card.md): Flat 10px-radius 0.5px-hairline object card (`.tl-frame`) with zero shadows: 20px vertical padding in grids or 24×16px wide rows divided by 0.5px warm-charcoal 
+- [Kanban](docs/kanban.md): Warm linen 10px-radius lanes framed in a 0.5px 15%-ink hairline (zero shadow), crowned by a 12px semibold header with mono count and holding flat 8px-radius 0.5
+- [Kbd](docs/kbd.md): 20px-tall JetBrains Mono keycap on warm linen with a 0.5px 30%-ink hairline and 4px corners (Radius/XS).
+- [KPI](docs/kpi.md): Flat zero-shadow 10px .tl-frame metric tile (20px padding, 0.5px 15%-ink hairline) displaying a 12px sentence-case label, 28px / 1.1 semibold tabular value, and
+- [Line Chart](docs/line-chart.md): Crisp 1.75px SVG strokes over 0.5px dashed warm-charcoal hairlines, paired with 12px monospace tabular axes, a 0.5px vertical hover crosshair, double-ring keybo
+- [List View](docs/list-view.md): Measured warm-linen list view: rows separated by 0.5px translucent-ink horizontal hairlines with 16px vertical padding, 12px gaps, 14px primary ink title, 12px 
+- [Map](docs/map.md): Warm-linen editorial world atlas framed in `.tl-frame` (10px radius, 0.5px hairline) with dashed latitude/longitude graticules, 72×32 warm-stone land dots, terr
+- [Markdown](docs/markdown.md): Zero-dependency React Markdown renderer for assistant replies with 15px 1.5-leading editorial prose, terracotta underlined links, 4px hairline inline code chips
+- [NativeSelect](docs/native-select.md): Native <select> matching warm-linen input geometry: 32px default (28px sm), 8px radius (6px sm), 0.5px 30%-ink hairline, zero shadow, double-ring focus offset, 
+- [Navbar](docs/navbar.md): Full-width 64px top bar matching the fullscreen app header: flat warm linen surface with a 0.5px bottom hairline, 28px rounded-[8px] brand mark, 14px secondary-
+- [NumberStepper](docs/number-stepper.md): 32px default (28px sm) segmented numeric stepper framed in a 0.5px 30%-ink hairline (8px radius, zero shadow), with 0.5px vertical hairlines dividing the 1.5-st
+- [Number Value](docs/number-value.md): Editorial numeric readout powered by Intl.NumberFormat with tabular numerals, muted `.tl-cents` decimal/fraction parts, quiet secondary ink currency/percent/uni
+- [Pagination](docs/pagination.md): 32px 8px-radius square cells (matching default icon buttons) with JetBrains Mono tabular page numbers; active page carries a 0.5px terracotta border over soft t
+- [Pressable Feedback](docs/pressable-feedback.md): Adds tactile 0.985 press settle and a subtle warm charcoal ink ripple (no bright glow) to any interactive element, respecting prefers-reduced-motion.
+- [Progress](docs/progress.md): Measured 3px stone hairline track for data-viz rails, filled with solid matte terracotta clay.
+- [PromptInput](docs/prompt-input.md): Measured warm-linen chat input composer: a 16px-radius card (`.tl-composer`) with a 0.5px warm-charcoal hairline, measured composer elevation (`0 2px 8px`), aut
+- [PromptSuggestions](docs/prompt-suggestion.md): Starter prompts above an empty composer: `chips` renders 32px 8px-radius 0.5px-hairline action chips (`.tl-hair-btn`), while `cards` arranges flat 10px-radius `
+- [Radar Chart](docs/radar-chart.md): Multi-axis editorial spider plot with a 0.75px outer charcoal perimeter, dashed 0.5px inner hairlines, 1.75px terracotta/charcoal series strokes with warm trans
+- [Radial Chart](docs/radial-chart.md): Concentric progress rings (`rings`) or a half-circle arc (`gauge`) set on warm-stone tracks with a 0.5px gauge baseline, tabular monospace center numerals, `.tl
+- [Radio](docs/radio-cards.md): Measured warm-linen radio: 20×20px circle (16px sm) with a 0.5px 30%-ink hairline unchecked; checked upgrades to a 1px terracotta rim framing a crisp 10px terra
+- [Rating](docs/rating.md): Five 1.5-stroke stars: selected stars fill solid matte terracotta clay; unselected stars stay crisp open hairlines in 40%-ink charcoal.
+- [Resizable](docs/resizable.md): Split panes separated by a 0.5px warm-charcoal hairline divider that illuminates in terracotta on focus or drag, with an optional 6px-radius 0.5px-hairline pape
+- [RichTextEditor](docs/rich-text-editor.md): 10px .tl-frame document editor bounded by a 0.5px 30%-ink hairline with a 44px warm linen formatting bar (28px 6px-radius 1.5-stroke tool buttons, 0.5px vertica
+- [Segment](docs/segment.md): 34px warm linen tray bounded by a 0.5px 15%-ink hairline (8px radius, 3px inset); selected option sits flat on a crisp card chip with a 0.5px 30%-ink hairline a
+- [Select](docs/select.md): Trigger matches warm-linen TextInput: 32px default (28px sm) tall, 8px radius, 0.5px 30%-ink hairline, zero shadow, 12px horizontal padding, and 1.5-stroke chev
+- [Sheet](docs/sheet.md): Edge-docked 16px-inner-radius inspection drawer bounded by a 0.5px 30%-ink hairline and measured modal elevation (0 8px 24px).
+- [Sidebar](docs/sidebar.md): Measured warm-linen sidebar: flush 256px warm linen column (#faf9f5) bounded on the right by a 0.5px 15%-ink hairline (zero floating shadow).
+- [Slider](docs/slider.md): Measured data-viz slider: ultra-slim 3px stone track filled with matte terracotta clay, paired with a 16px zero-shadow card thumb outlined in a 0.5px 40%-ink ha
+- [Sparkline](docs/sparkline.md): Compact 32px axis-free trend line rendered with a measured 1.5px non-scaling stroke over a 0.5px dashed warm-charcoal baseline, optional linear area wash, and o
+- [Stepper](docs/stepper.md): Horizontal workflow rail joined by 0.5px translucent-ink hairlines: 22px 6px-radius squircle step indices (JetBrains Mono tabular numerals) — matte terracotta f
+- [Switch](docs/switch.md): Measured toggle switch: 36×20px default (28×16px sm) pill track on warm linen with a 0.5px 30%-ink hairline when off, switching to solid matte terracotta with z
+- [Tabs](docs/tabs.md): default / line = 0.5px translucent-ink base rule with a crisp 2px terracotta sliding bar and 14px secondary-ink labels turning semibold foreground when active.
+- [TextShimmer / Skeleton](docs/text-shimmer.md): Warm charcoal-to-linen sweep over live status text (`TextShimmer`) and 8px-radius parchment shimmer blocks (`Skeleton`) with a faint 0.5px warm hairline; both p
+- [Timeline](docs/timeline.md): Vertical 0.5px translucent-ink hairline rail linking 9px hairline nodes (solid matte terracotta clay when `active`), with 14px medium event titles and 12px tert
+- [Toast](docs/toast.md): 12px-radius floating notification framed in a 0.5px 30%-ink hairline with measured float elevation (0 2px 8px), 1.5-stroke status icons, 14px medium title, 12px
+- [ToolCall](docs/tool-call.md): Collapsible tool invocation card built on `.tl-frame` (10px radius, 0.5px warm-charcoal hairline, zero shadow): 38px header with 1.5px icon, monospace tool iden
+- [Tooltip](docs/tooltip.md): Crisp 6px-radius reversed warm-charcoal label (12px / 1.4, 8px horizontal padding, zero shadow) paired with a subtle arrow and optional inline Kbd hint.
+- [TrendChip](docs/trend-chip.md): 22px-tall 6px squircle delta tag: 0.5px paired semantic border + soft olive/crimson/linen fill with JetBrains Mono tabular figures.
+- [Widget](docs/widget.md): Flat 10px-radius 0.5px-hairline dashboard container (`.tl-frame`) for inline app panels: 52px header bar (with optional 0.5px bottom rule), 24px content padding

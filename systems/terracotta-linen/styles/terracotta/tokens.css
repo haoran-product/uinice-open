@@ -1,0 +1,296 @@
+/*
+ * Terracotta Linen · tokens
+ * UINice Open Design System (MIT) · warm humanist editorial paper & matte terracotta clay.
+ *
+ * Calibrated warm-linen editorial geometry:
+ *   - Light paper bed #f0eee6 with #faf9f5 paper cards; dark warm obsidian #141413 with #262624 paper cards.
+ *   - 0.5px translucent warm-charcoal hairlines (#1f1e1d at 15% / 30% / 40% in light, #dedcd1 in dark).
+ *   - Zero drop shadows on cards, buttons, KPIs, rows, and inputs. Only floating composers/menus (0 2px 8px) and modals (0 8px 24px) cast subtle depth.
+ *   - Radius scale: 4px (xs), 6px (sm / tags / small controls), 8px (md / buttons / inputs), 10px (lg / editorial frames), 12px (xl / menus & bubbles), 16px (2xl / sheets & composers).
+ *   - Controls: 32px default inputs (40px large), 36px default buttons (32px sm, 44px lg), 32px icon buttons (20px 1.5-stroke icons), 36×20px switches, 20×20px checkboxes/radios, 3px tracks.
+ *   - Three-tier warm charcoal ink (#141413, #3d3d3a, #62605a in light; #faf9f5, #c2c0b6, #a09e96 in dark) with Source Sans 3 at 1.4 line-height and JetBrains Mono for tabular numbers and citations.
+ *   - Single matte terracotta accent (#c6613f light / #d97757 dark) with AA-verified warm charcoal ink (#141413) on primary actions; monochrome terracotta-to-charcoal chart scale; zero gradients anywhere.
+ *
+ * How it plugs in:
+ * - Defines every shadcn/ui variable (--background, --primary, --sidebar…), so existing components pick up the palette.
+ * - Selectors use `html:root` and `html.dark` to beat default `:root` / `.dark` blocks in globals.css.
+ * - Dark mode follows shadcn: a `dark` class on <html>.
+ * - Extra variables are prefixed --tl-.
+ */
+
+@font-face {
+  font-family: "Source Sans 3 Variable";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("./fonts/SourceSans3-Variable-latin.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("./fonts/JetBrainsMono-Variable-latin.woff2") format("woff2-variations");
+}
+
+html:root {
+  color-scheme: light;
+
+  /* ── shadcn/ui semantic variables ── */
+  --background: #f0eee6;
+  --foreground: #141413;
+  --card: #faf9f5;
+  --card-foreground: #141413;
+  --popover: #ffffff;
+  --popover-foreground: #141413;
+  --primary: #c6613f;
+  --primary-foreground: #141413;
+  --secondary: #f5f3ec;
+  --secondary-foreground: #141413;
+  --muted: #f5f3ec;
+  --muted-foreground: #62605a;
+  --accent: #e8e6dc;
+  --accent-foreground: #141413;
+  --destructive: #b53333;
+  --border: rgb(31 30 29 / 0.15);
+  --input: rgb(31 30 29 / 0.3);
+  --ring: #c6613f;
+  /* Monochrome terracotta → warm charcoal chart scale */
+  --chart-1: #c6613f;
+  --chart-2: #8f563e;
+  --chart-3: #5e564e;
+  --chart-4: #8d887e;
+  --chart-5: #bcb7ac;
+  --radius: 0.625rem;
+  --sidebar: #f5f3ec;
+  --sidebar-foreground: #141413;
+  --sidebar-primary: #c6613f;
+  --sidebar-primary-foreground: #141413;
+  --sidebar-accent: #eceae1;
+  --sidebar-accent-foreground: #141413;
+  --sidebar-border: rgb(31 30 29 / 0.15);
+  --sidebar-ring: #c6613f;
+  --font-sans: var(--tl-sans);
+  --font-mono: var(--tl-mono);
+
+  /* ── Terracotta Linen measured geometry & typography ── */
+  --tl-sans: "Source Sans 3 Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --tl-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --tl-r-xs: 4px;
+  --tl-r-tag: 6px;
+  --tl-r-ctrl: 8px;
+  --tl-r-card: 10px;
+  --tl-r-menu: 12px;
+  --tl-r-sheet: 16px;
+  --tl-pad-card: 16px;
+  --tl-pad-ctrl: 10px;
+  --tl-px-sm: 8px;
+  --tl-px-md: 12px;
+  --tl-px-lg: 16px;
+  --tl-py-xs: 4px;
+  --tl-py-sm: 6px;
+  --tl-py-md: 8px;
+  --tl-gap-xs: 6px;
+  --tl-gap-sm: 8px;
+  --tl-gap-md: 12px;
+  --tl-h-xs: 24px;
+  --tl-h-sm: 28px;
+  --tl-h-md: 32px;
+  --tl-h-lg: 36px;
+  --tl-text-2xs: 11px;
+  --tl-text-xs: 12px;
+  --tl-text-sm: 13px;
+  --tl-text-body: 14px;
+  --tl-leading: 1.4;
+  --tl-hair-w: 0.5px;
+
+  /* 0.5px translucent charcoal hairlines (15%, 30%, 40%) */
+  --tl-hair: rgb(31 30 29 / 0.15);
+  --tl-hair-mid: rgb(31 30 29 / 0.3);
+  --tl-hair-strong: rgb(31 30 29 / 0.4);
+
+  /* three-tier warm charcoal ink (all >= 4.5:1 on both #f0eee6 and #faf9f5) */
+  --tl-ink-2: #3d3d3a;
+  --tl-ink-3: #62605a;
+
+  /* warm linen paper surfaces */
+  --tl-linen: #f5f3ec;
+  --tl-parchment: #eceae1;
+  --tl-stone: #e3e0d5;
+  --tl-wash: #f4e8e1;
+  --tl-wash-ink: #85381e;
+  --tl-wash-line: #dec1b3;
+
+  /* single matte terracotta clay accent */
+  --tl-brand: #c6613f;
+  --tl-brand-text: #9e4426;
+  --tl-clay-hover: #b55433;
+  --tl-spark: #c6613f;
+  --tl-spark-text: #9e4426;
+  --tl-focus: rgb(198 97 63 / 0.5);
+
+  /* paired status tokens (Background / Border / Text — all >= 4.5:1) */
+  --tl-success: #245718;
+  --tl-success-soft: #e9f1dc;
+  --tl-success-border: #437426;
+  --tl-warning: #5a4612;
+  --tl-warning-soft: #f6eedf;
+  --tl-warning-border: #805c1f;
+  --tl-danger-fill: #b53333;
+  --tl-danger-hover: #8a2424;
+  --tl-danger-soft: #f9ecec;
+  --tl-danger-border: #a73d39;
+  --tl-danger-ink: #8c2420;
+  --tl-info: #2a5796;
+  --tl-info-soft: #e2ecf8;
+  --tl-info-border: #4682d5;
+
+  /* measured elevations (zero on cards/buttons/KPIs/inputs; only composer, float, modal) */
+  --tl-shadow-composer: 0 2px 8px rgb(0 0 0 / 0.08);
+  --tl-shadow-float: 0 2px 8px rgb(0 0 0 / 0.08);
+  --tl-shadow-modal: 0 8px 24px rgb(0 0 0 / 0.12);
+  --tl-backdrop: rgb(20 20 19 / 0.36);
+
+  /* code surfaces */
+  --tl-code-bg: #f5f3ec;
+  --tl-code-fg: #141413;
+  --tl-code-dim: #62605a;
+  --tl-code-add: #245718;
+  --tl-code-del: #8c2420;
+  --tl-code-key: #9e4426;
+
+  /* motion */
+  --tl-ease: cubic-bezier(0.2, 0, 0, 1);
+  --tl-quick: 150ms;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --background: #141413;
+  --foreground: #faf9f5;
+  --card: #262624;
+  --card-foreground: #faf9f5;
+  --popover: #2c2b28;
+  --popover-foreground: #faf9f5;
+  --primary: #d97757;
+  --primary-foreground: #141413;
+  --secondary: #2e2d2a;
+  --secondary-foreground: #faf9f5;
+  --muted: #262624;
+  --muted-foreground: #a09e96;
+  --accent: #302f2c;
+  --accent-foreground: #faf9f5;
+  --destructive: #e0625e;
+  --border: rgb(222 220 209 / 0.15);
+  --input: rgb(222 220 209 / 0.3);
+  --ring: #d97757;
+  /* Monochrome lifted-clay → warm charcoal chart scale */
+  --chart-1: #d97757;
+  --chart-2: #c69178;
+  --chart-3: #a69d92;
+  --chart-4: #7a746c;
+  --chart-5: #55514b;
+  --sidebar: #1d1c1b;
+  --sidebar-foreground: #faf9f5;
+  --sidebar-primary: #d97757;
+  --sidebar-primary-foreground: #141413;
+  --sidebar-accent: #2c2b29;
+  --sidebar-accent-foreground: #faf9f5;
+  --sidebar-border: rgb(222 220 209 / 0.15);
+  --sidebar-ring: #d97757;
+
+  --tl-hair: rgb(222 220 209 / 0.15);
+  --tl-hair-mid: rgb(222 220 209 / 0.3);
+  --tl-hair-strong: rgb(222 220 209 / 0.4);
+
+  --tl-ink-2: #c2c0b6;
+  --tl-ink-3: #a09e96;
+
+  --tl-linen: #1d1c1b;
+  --tl-parchment: #2c2b29;
+  --tl-stone: #353431;
+  --tl-wash: #382620;
+  --tl-wash-ink: #f4bda8;
+  --tl-wash-line: #5a3e33;
+
+  --tl-brand: #d97757;
+  --tl-brand-text: #e89477;
+  --tl-clay-hover: #e3886a;
+  --tl-spark: #d97757;
+  --tl-spark-text: #e89477;
+  --tl-focus: rgb(217 119 87 / 0.5);
+
+  --tl-success: #8bc75b;
+  --tl-success-soft: #1b3616;
+  --tl-success-border: #599130;
+  --tl-warning: #dfb256;
+  --tl-warning-soft: #3a2f10;
+  --tl-warning-border: #a87829;
+  --tl-danger-fill: #e0625e;
+  --tl-danger-hover: #cc524e;
+  --tl-danger-soft: #341e1e;
+  --tl-danger-border: #cd5c58;
+  --tl-danger-ink: #f29692;
+  --tl-info: #8eb6e6;
+  --tl-info-soft: #1f324d;
+  --tl-info-border: #4682d5;
+
+  --tl-shadow-composer: 0 2px 10px rgb(0 0 0 / 0.38);
+  --tl-shadow-float: 0 4px 16px rgb(0 0 0 / 0.45);
+  --tl-shadow-modal: 0 12px 32px rgb(0 0 0 / 0.62);
+  --tl-backdrop: rgb(0 0 0 / 0.62);
+
+  --tl-code-bg: #1a1918;
+  --tl-code-fg: #e8e6dc;
+  --tl-code-dim: #a09e96;
+  --tl-code-add: #8bc75b;
+  --tl-code-del: #f29692;
+  --tl-code-key: #e89477;
+}
+
+@theme inline {
+  --color-hair: var(--tl-hair);
+  --color-hair-mid: var(--tl-hair-mid);
+  --color-hair-strong: var(--tl-hair-strong);
+  --color-ink-2: var(--tl-ink-2);
+  --color-ink-3: var(--tl-ink-3);
+  --color-linen: var(--tl-linen);
+  --color-parchment: var(--tl-parchment);
+  --color-stone: var(--tl-stone);
+  --color-wash: var(--tl-wash);
+  --color-wash-ink: var(--tl-wash-ink);
+  --color-wash-line: var(--tl-wash-line);
+  --color-brand: var(--tl-brand);
+  --color-spark: var(--tl-spark);
+  --color-success: var(--tl-success);
+  --color-warning: var(--tl-warning);
+  --color-info: var(--tl-info);
+  --font-tl-sans: var(--tl-sans);
+  --font-tl-mono: var(--tl-mono);
+  --shadow-tl-composer: var(--tl-shadow-composer);
+  --shadow-tl-float: var(--tl-shadow-float);
+  --shadow-tl-modal: var(--tl-shadow-modal);
+  --ease-tl: var(--tl-ease);
+}
+
+/* Body type: 16px / 1.4 Source Sans 3 (14px / 1.4 inside dense controls). Headings use weight 600 with clean 1.1–1.25 leading. */
+@layer base {
+  body {
+    font-family: var(--tl-sans);
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--foreground);
+    background-color: var(--background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+}

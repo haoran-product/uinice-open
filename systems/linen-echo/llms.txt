@@ -1,0 +1,106 @@
+# Linen Echo
+
+> UINice Open Design System (MIT): crisp linen-white voice & curation workbench (素白声学工作台), 81 component files (Tailwind v4, Base UI, shadcn/ui-compatible), 4 museum audio-guide studio templates. Read `README.md` first; the method is `../../SKILL.md`.
+
+## Start here
+
+- [README.md](README.md): the look, the five rules you never break, the component folder name (`linen`).
+- [STYLE.md](STYLE.md): install steps, "Measured, not shadcn" dimensions table, the full rule list, and the 81-file component table.
+- [choose.md](choose.md): when to pick Linen Echo, when not to, and situation → component rows.
+- [../../references/patterns.md](../../references/patterns.md): sign-in, empty state, filtered table, settings form, confirm delete — with code.
+
+## Templates
+
+- [templates/dashboard/page.tsx](templates/dashboard/page.tsx): museum audio-guide script desk — 256px `#FAFAFA` gallery stop rail, 52px Cmd+K top bar, central narration script editor with 40px quick-tool tiles and 32px curation prompt chips, floating capsule playback bar, and 360px right Voice & Pacing / Revisions inspector.
+- [templates/assistant/page.tsx](templates/assistant/page.tsx): AI curatorial planner dialogue — 256px route directory sidebar, Schibsted Grotesk 28px/36px greeting, 40px quick-start tiles, collapsible reasoning trace and tool call blocks, archive citations, and 52px 26px-radius floating capsule prompt composer.
+- [templates/settings/page.tsx](templates/settings/page.tsx): institutional account & guide settings — 42px ink-underlined tabs, 16px optical-ring `CellGroup` cards, chevron selectors, 36×20 switches, loudness slider, wayfinding swatch picker, distribution `RadioCards`, curator access table, and `SlideToConfirm` handset sync.
+- [templates/landing/page.tsx](templates/landing/page.tsx): Marrow Audio Desk marketing page — 52px hairline `Navbar`, editorial hero with live capsule preview, 40px capability tile strip, live interactive pacing desk, 24px exhibition carousel with pure-CSS gradient covers, institutional KPIs, and licensing cards.
+
+## Styles
+
+- [styles/linen/tokens.css](styles/linen/tokens.css): pure white `#FFFFFF` + `#FAFAFA` rail + `#0F0F10` monochrome studio tokens, measured `--le-*` geometry & 3/6-layer `6%` optical ring shadows, Schibsted Grotesk / Inter / Fragment Mono (SIL OFL 1.1), light + dark.
+- [styles/linen/signature.css](styles/linen/signature.css): `.le-display` `.le-display-hero` `.le-display-page` `.le-display-sub` `.le-figure` `.le-kicker` `.le-rail` `.le-nav-item` `.le-topbar` `.le-search-pill` `.le-outline-btn` `.le-ring-card` `.le-banner-card` `.le-capsule` `.le-orb-btn` `.le-tile-40` `.le-chevron-row` `.le-tab-ink` `.le-seg-track` `.le-seg-pill` `.le-float-6` `.le-float-glass` `.le-slider-track` `.le-slider-dot` `.le-chip-row` `.le-swatch-sq` `.le-press` `.le-focus` `.le-shimmer-text` `.le-eq-bar`.
+
+## Components
+
+- [ActionBar](docs/action-bar.md): Floating 16px-radius studio selection dock elevated by the 6-layer shadow stack (.le-float-6), with tabular Fragment Mono count pill, hairline dividers, and com
+- [Agenda](docs/agenda.md): Clean daily exhibition recording schedule framed in 16px optical-ring cards (.le-ring-card) with Fragment Mono time ranges and full-perimeter hairline event row
+- [Alert](docs/alert.md): 14px-radius studio notice card framed by a full-perimeter 1px hairline or 3-layer ring shadow with restrained semantic tint fills and inline action slot; never 
+- [AppLayout](docs/app-layout.md): Pure white studio workbench shell pairing the flush 256px #FAFAFA sidebar rail with a 52px hairline-divided header bar and spacious editorial main canvas.
+- [AreaChart](docs/area-chart.md): Studio area visualization built on LineChart with subtle 7% ink wash fill and optional 16px optical-ring card frame (.le-ring-card).
+- [Avatar](docs/avatar.md): Circular or 10px-rounded square studio narrator portrait with CSS atmospheric gradient fallbacks and a crisp 1px black-alpha inner ring; zero external placehold
+- [Badge](docs/badge.md): Compact 20px full-pill and 6px micro-label studio tags (11px/16px medium, 0.03px tracking) using translucent wash fills and 1px hairline rings; communicates sta
+- [BarChart](docs/bar-chart.md): Clean vertical bar chart with 6px-radius top corners, 7.5% hairline gridlines, Fragment Mono axis ticks, and near-black (#0F0F10) highlight bar contrast over so
+- [Breadcrumb](docs/breadcrumb.md): Minimal 13px/20px Inter medium gallery trail with 6px-radius wash hover pills and quiet chevron dividers matching the studio top-bar hierarchy.
+- [Button](docs/button.md): Crisp 36px near-black (#0F0F10) 10px-radius studio primary action paired with 32px 10px-radius hairline-outlined white utility buttons, 36px full-circle playbac
+- [Card](docs/card.md): 16px workbench surface framed by a 3-layer 6% optical ring shadow (.le-ring-card), plus a 24px editorial showcase banner tone (.le-banner-card) and #FAFAFA rail
+- [Carousel](docs/carousel.md): 24px showcase banner rail (.le-banner-card) with snap-aligned slides, 32px 10px-radius bordered arrow triggers (.le-outline-btn), and 6px hairline progress-bar 
+- [Cell](docs/cell.md): 16px optical-ring preference group (.le-ring-card) dividing 40px+ studio settings rows with 7.5% black hairlines, 36x20 switches, 40px chevron selectors, and 4p
+- [ChainOfThought](docs/chain-of-thought.md): 14px optical-ring collapsible curatorial reasoning trace and Accordion list/card disclosure using 10px chevron triggers and text/icon step markers with zero lef
+- [ChartTooltip](docs/chart-tooltip.md): 12px-radius floating telemetry readout card elevated by the 6-layer shadow stack (.le-float-6), pairing 8px 2px-radius square legend swatches (.le-swatch-sq) wi
+- [ChatAttachment](docs/chat-attachment.md): 10px-radius bordered media/script attachment chips and 14px optical-ring cards with 4px progress track and Fragment Mono file-size readouts.
+- [ChatConversation](docs/chat-conversation.md): Scrollable pure-white editorial conversation stream with automatic bottom pinning and a floating 32px bordered capsule scroll-to-latest button.
+- [ChatList](docs/chat-list.md): #FAFAFA studio thread directory with a 36px 10px-radius search bar, date-grouped sections, and 34px 8px-radius thread rows highlighting via 4.3% wash fill (zero
+- [ChatLoader](docs/chat-loader.md): Acoustic equalizer-bar waveform loader (.le-eq-bar), ink text-sweep shimmer, and clean step progression inside a 14px optical-ring card; zero colored status dot
+- [ChatMessage](docs/chat-message.md): Asymmetric studio dialogue layout: user turns sit in subtle #FAFAFA 16px hairline-bordered capsules while assistant turns render on clean optical-ring cards (.l
+- [ChatSource](docs/chat-source.md): 28px 8px-radius hairline-outlined archive citation chips with Fragment Mono reference indices and a 16px 6-layer floating source preview card (.le-float-6).
+- [CheckboxButtonGroup](docs/checkbox-button-group.md): Multi-select 32px 8px-radius chip strip (.le-chip-row) and 12px hairline studio option cards backed by Base UI CheckboxGroup; checked cards use a crisp near-bla
+- [Checkbox](docs/checkbox.md): 18x18px 6px-radius studio checkbox with 1px 10% black border on white canvas and near-black (#0F0F10) checked fill with crisp white checkmark.
+- [CodeBlock](docs/code-block.md): 14px optical-ring studio code frame (.le-ring-card) over #F5F5F6 surface with Fragment Mono syntax registers, 7.5% hairline filename header, and a 28px bordered
+- [Command](docs/command.md): Measured 18px-radius Cmd+K studio command palette (.le-float-6) with a 54px hairline-divided search input, 48px 12px-radius rows highlighting on 4.3% black wash
+- [ComposedChart](docs/composed-chart.md): Dual-mode studio chart layering 5px-rounded neutral/ink bars under crisp line trajectories with 7.5% hairline gridlines, square/line legend keys, and 6-layer in
+- [ContextMenu](docs/context-menu.md): Right-click 14px-radius studio context sheet elevated by the 6-layer shadow stack (.le-float-6) with 34px 10px-radius nested rows and 75ms black-wash hover feed
+- [DataGrid](docs/data-grid.md): Sortable, selectable, paginated studio ledger built on Table with 18px hairline checkboxes, Fragment Mono counters, and 32px 8px-radius bordered pagination trig
+- [Table](docs/data-table.md): 16px optical-ring table surface (.le-ring-card) with 7.5% hairline row dividers, #FAFAFA 12px medium header bar, 4.3% black-wash row hover, and Fragment Mono nu
+- [Dialog](docs/dialog.md): 18px-radius studio modal dialog elevated by the 6-layer 6% optical shadow stack (.le-float-6), with Schibsted Grotesk display title, 32px ghost close trigger, a
+- [DonutChart](docs/donut-chart.md): Pure-SVG studio ring chart with monochrome-plus-signal-blue palette, Schibsted Grotesk centered readout, and 8px 2px-radius square legend markers (.le-swatch-sq
+- [DropZone](docs/drop-zone.md): 16px-radius dashed-hairline media drop target over #FAFAFA surface with centered 40x40px 12px-radius optical-ring upload tile (.le-tile-40) and crisp drag-activ
+- [DropdownMenu](docs/dropdown-menu.md): 14px-radius floating menu elevated by the 6-layer 6% optical shadow stack (.le-float-6), housing 36px 10px-radius action rows that highlight on 4.3% black wash 
+- [EmojiPicker](docs/emoji-picker.md): 16px 6-layer floating glyph palette (.le-float-6) with a 36px hairline search field and 32px 8px-radius wash-hover reaction cells for exhibition review notes.
+- [EmojiReaction](docs/emoji-reaction.md): 28px 8px-radius bordered review reaction chips with Fragment Mono counters and near-black pressed outline contrast.
+- [EmptyState](docs/empty-state.md): Quiet 20px-radius studio empty placeholder framed by 10% black dashed/hairline perimeter, centered 40px rounded-square icon tile (.le-tile-40), and Schibsted Gr
+- [FileTree](docs/file-tree.md): Clean nested archive directory tree using 30px 8px-radius rows, 4.3% black wash active highlight, and crisp indentation spacing with zero vertical left guide ba
+- [FloatingToc](docs/floating-toc.md): Minimal section outline nav using 30px 8px-radius rows that highlight via 4.3% black wash and ink weight (strictly zero left vertical bars).
+- [HoloCard](docs/holo-card.md): Subtle 24px showcase banner card (.le-banner-card) with restrained pointer-tracked specular linen light sheen for featured narrator collections and exhibition s
+- [HoverCard](docs/hover-card.md): 16px-radius floating narrator/exhibit preview panel elevated by the 6-layer shadow stack (.le-float-glass) with 90% translucent white backdrop and 13px/18px Int
+- [InlineSelect](docs/inline-select.md): Compact 32px 8px-radius bordered inline filter dropdown (.le-outline-btn) opening a 14px 6-layer shadow menu; resolves human-readable option labels automaticall
+- [Input](docs/input.md): Crisp 40px 12px-radius hairline-bordered field on pure white canvas, 16px studio script textarea, and a 52px 26px-radius floating capsule LayeredSearch bar with
+- [ItemCard](docs/item-card.md): 16px optical-ring media/tool card (.le-ring-card) featuring the signature 40x40px 12px-radius icon tile (.le-tile-40) for icon mode and 10px nested concentric m
+- [Kanban](docs/kanban.md): Horizontal studio production board grouping 12px optical-ring script cards inside soft #FAFAFA 16px columns with Fragment Mono stop counts and zero left accent 
+- [Kbd](docs/kbd.md): 20px 6px-radius Fragment Mono keycap badge framed by 10% black border over #FAFAFA linen fill, matching the top-bar Cmd+K search trigger and command shortcuts.
+- [Kpi](docs/kpi.md): 16px optical-ring studio metric card (.le-ring-card) pairing Schibsted Grotesk 28px/36px regular tabular figures (-0.21px tracking) with 12px Inter labels and d
+- [LineChart](docs/line-chart.md): Minimalist studio line/area telemetry chart over 7.5% black horizontal hairlines with Fragment Mono tick labels, crisp interactive hover guideline, and 6-layer 
+- [ListView](docs/list-view.md): Clean vertical stack of 44px 10px-radius studio rows over pure white canvas, shifting to 4.3% black wash on hover or active selection with zero left accent bars
+- [Map](docs/map.md): Minimal dotted geographic listener distribution matrix framed in a 16px optical-ring card (.le-ring-card) with square coordinate markers and Fragment Mono telem
+- [Markdown](docs/markdown.md): Editorial Inter and Schibsted Grotesk prose renderer with hairline-framed 12px quote boxes (zero left vertical bars), Fragment Mono inline code chips, and clean
+- [NativeSelect](docs/native-select.md): 40px 10px-radius native studio dropdown bordered by 10% black hairlines with a crisp trailing chevron matching the inspector selector rows.
+- [Navbar](docs/navbar.md): 52px studio header bar over pure white canvas with a 7.5% hairline bottom divider, 32px 8px-radius navigation items, 10px-radius outline utility controls, and a
+- [NumberStepper](docs/number-stepper.md): 36px 10px-radius hairline-bordered numeric stepper with 28px 8px-radius wash-hover step buttons and tabular Fragment Mono readout for studio tempo and gain adju
+- [NumberValue](docs/number-value.md): Tabular studio numeric formatter (.le-figure) switching between Fragment Mono telemetry readouts and Schibsted Grotesk editorial display numerals (-0.15px / -0.
+- [Pagination](docs/pagination.md): 32px 10px-radius bordered studio pagination controls with Fragment Mono tabular page numbers and a near-black (#0F0F10) active page badge.
+- [PressableFeedback](docs/pressable-feedback.md): Tactile 75ms micro-press wrapper (.le-press) and subtle top hairline PageSweep transition bar calibrated to Linen Echo's cubic-bezier(0.4, 0, 0.2, 1) studio tim
+- [Progress](docs/progress.md): 4px full-pill acoustic progress track (10% black rail) with solid near-black (#0F0F10) fill and Fragment Mono tabular percentage readout matching the slider rai
+- [PromptInput](docs/prompt-input.md): Signature 52px 26px-radius floating capsule composer (.le-capsule) framed by the 3-layer 6% optical ring shadow, paired with 32px outline utility buttons and a 
+- [PromptSuggestion](docs/prompt-suggestion.md): Measured 32px 8px-radius bordered quick-prompt chips (.le-chip-row) and 16px optical-ring starter cards featuring the 40x40px 12px-radius studio icon tile (.le-
+- [RadarChart](docs/radar-chart.md): Minimal spider/polar studio chart over 7.5% hairline web rings with Fragment Mono axis labels, subtle 10% polygon fills, and square legend swatches.
+- [RadialChart](docs/radial-chart.md): Concentric acoustic studio rings and 270-degree dial gauge with round caps, Schibsted Grotesk centered figure, and 8px square legend keys (.le-swatch-sq).
+- [RadioCards](docs/radio-cards.md): 18px circular studio radio control and 12px hairline choice cards; selected cards highlight via full-perimeter near-black border and 4.3% wash fill with zero le
+- [Rating](docs/rating.md): Minimal monochrome star rating built on Base UI RadioGroup with crisp near-black (#0F0F10) filled stars, 75ms hover preview, and clean 6px focus pads.
+- [Resizable](docs/resizable.md): Split-pane studio workbench container pairing 12px hairline-framed panes with a quiet 10px drag seam and compact rounded grip capsule matching the editor-plus-i
+- [RichTextEditor](docs/rich-text-editor.md): 16px optical-ring narration script editor (.le-ring-card) with a compact 38px hairline toolbar, 28px 8px-radius formatting triggers, and Fragment Mono character
+- [Segment](docs/segment.md): Measured 32px segmented studio track (4.3% black wash, 9px outer radius) housing 28px 7px-radius crisp white active pills (.le-seg-pill) matching the workbench 
+- [Select](docs/select.md): Measured 40px 10px-radius bordered selector row (.le-chevron-row) with trailing chevron and a 16px 6-layer shadow dropdown popup (.le-float-6); resolves visible
+- [Sheet](docs/sheet.md): 420px side inspector drawer matching the studio right-hand configuration rail, framed by a 6-layer elevation shadow and hairline header/footer seams.
+- [Sidebar](docs/sidebar.md): 256px soft linen-gray (#FAFAFA) navigation rail with a 7.5% hairline right seam; 32px 8px-radius icon-and-label rows switch via a 4.3% black wash active surface
+- [Slider](docs/slider.md): Signature 4px full-pill acoustic track (10% black rail) paired with a solid 12px charcoal circle thumb (#2E2E2E, zero border/shadow), plus a 40px capsule SlideT
+- [Sparkline](docs/sparkline.md): Minimal crisp inline SVG studio trend line with restrained 6% area tint and solid end cap.
+- [Stepper](docs/stepper.md): Numbered production stage sequence using 24px 8px-radius Fragment Mono step badges (near-black complete, crisp hairline current, subtle wash upcoming) and 1px h
+- [Switch](docs/switch.md): Measured 36x20px full-pill toggle track (#0F0F10 checked, 10% black unchecked) with a 2px inset and 16x16px pure-white floating thumb with soft studio drop shad
+- [Tabs](docs/tabs.md): Signature 42px ink-underlined text tabs (1.5px near-black active underline over a 7.5% hairline rail) matching the inspector Settings / History switcher, plus a
+- [TextShimmer](docs/text-shimmer.md): Quiet near-black ink gradient sweep (.le-shimmer-text) for active synthesis status labels paired with soft 10px-radius black-wash Skeleton placeholders.
+- [Timeline](docs/timeline.md): Vertical studio revision history using 24px 7px-radius square node tiles over a centered 1px hairline track and Fragment Mono timestamps (zero colored status do
+- [Toast](docs/toast.md): 16px-radius translucent glass notification panel (.le-float-glass) elevated by the 6-layer studio shadow stack with 32px outline action triggers and crisp monoc
+- [ToolCall](docs/tool-call.md): 14px optical-ring collapsible tool inspection row with Fragment Mono input/output blocks and text-led status badges (zero colored status dots or left accent bar
+- [Tooltip](docs/tooltip.md): Compact 8px-radius near-black (#0F0F10) studio tooltip with crisp 12px/16px 0.03px-tracked white copy and fast 120ms hover delay.
+- [TrendChip](docs/trend-chip.md): 20px full-pill tabular directional chip using crisp arrow glyphs and restrained tint washes (zero colored status dots).
+- [Widget](docs/widget.md): 16px studio module container (.le-ring-card) with Schibsted Grotesk header typography, optional 7.5% hairline header/footer dividers, and clean 4px-grid interna

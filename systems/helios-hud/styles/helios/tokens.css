@@ -1,0 +1,396 @@
+/*
+ * Helios HUD · tokens
+ * UINice Open Design System (MIT) 41 · cybernetic brutalist tactical HUD & telemetry console.
+ *
+ * Dark mode (signature): warm obsidian void (#0b0708) scored by a 24px crimson wireframe grid,
+ * 1px garnet-slate rules (#3a1923), electric tactical gold (#f5cc1b) primary actions with obsidian ink (12.8:1 AAA),
+ * and telemetry cyan (#22e2ee) / emerald (#24e38c) / crimson (#f43f5e) signal channels.
+ * Light mode (drafting console): cool instrumentation paper (#edf2f6) scored by a 24px slate blueprint grid,
+ * 1px steel rules (#b6c6d4), burnished tactical gold (#8c6d00, 5.15:1 AA+ white ink) primary actions,
+ * and telemetry cyan (#0284a8) / emerald (#0d8a55) / crimson (#c8233a) indicators.
+ *
+ * Geometry: 0px sharp instrument frame + 45-degree chamfered panels and double-chamfered override actions,
+ * segmented LED progress meters, framed square icon chips, and full-frame gold active locks.
+ * Type: upright Chakra Petch display headings · Archivo UI copy · Azeret Mono telemetry readouts.
+ *
+ * How it plugs in:
+ * - Maps every standard UI variable (--background, --primary, --sidebar…) via html:root / html.dark so base
+ *   headless primitives adopt the HUD palette cleanly.
+ * - Extra variables are prefixed --hh-. Tailwind v4 exposes bg-surface-2, bg-canvas, bg-soft, text-cyan, text-brand…
+ */
+
+@font-face {
+  font-family: "Chakra Petch";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/ChakraPetch-500-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Chakra Petch";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/ChakraPetch-600-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Chakra Petch";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/ChakraPetch-700-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Archivo Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/Archivo-Variable-latin.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Azeret Mono Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/AzeretMono-Variable-latin.woff2") format("woff2-variations");
+}
+
+html:root {
+  color-scheme: light;
+
+  /* ── Core semantic variables (light: drafting telemetry console) ── */
+  --background: #edf2f6;
+  --foreground: #0f1720;
+  --card: #f9fbfd;
+  --card-foreground: #0f1720;
+  --popover: #ffffff;
+  --popover-foreground: #0f1720;
+  --primary: #8c6d00;
+  --primary-foreground: #ffffff;
+  --secondary: #e2eaf0;
+  --secondary-foreground: #0f1720;
+  --muted: #e5edf3;
+  --muted-foreground: #4c5d6e;
+  --accent: #f6eed4;
+  --accent-foreground: #5e4800;
+  --destructive: #c8233a;
+  --border: #b6c6d4;
+  --input: #8fa5b8;
+  --ring: #8c6d00;
+  --chart-1: #9a7700;
+  --chart-2: #0284a8;
+  --chart-3: #0d8a55;
+  --chart-4: #c8233a;
+  --chart-5: #475569;
+  --radius: 0px;
+  --sidebar: #f4f8fb;
+  --sidebar-foreground: #0f1720;
+  --sidebar-primary: #8c6d00;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f6eed4;
+  --sidebar-accent-foreground: #5e4800;
+  --sidebar-border: #b6c6d4;
+  --sidebar-ring: #8c6d00;
+  --font-sans: var(--hh-sans);
+
+  /* ── Helios HUD tactical tokens ── */
+  --hh-display: "Chakra Petch", "Archivo Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --hh-sans: "Archivo Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --hh-mono: "Azeret Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --hh-brand: #8c6d00;
+  --hh-brand-text: #725800;
+  --hh-gold-bright: #d4a117;
+  --hh-spark: #9a7700;
+  --hh-spark-text: #725800;
+  --hh-cyan: #0284a8;
+  --hh-cyan-soft: #dff4fa;
+  --hh-pink: #0284a8;
+  --hh-soft: #f6eed4;
+  --hh-soft-hover: #efe1b3;
+  --hh-soft-foreground: #5e4800;
+  --hh-faint: #677a8c;
+  --hh-canvas: #edf2f6;
+  --hh-surface-2: #e3ebf1;
+  --hh-surface-3: #d4e0e9;
+  --hh-success: #0d8a55;
+  --hh-success-soft: #dbf4e8;
+  --hh-warning: #8c6d00;
+  --hh-warning-soft: #f6eed4;
+  --hh-danger-soft: #fde2e6;
+  --hh-danger-fill: #c8233a;
+
+  /* primary override action: burnished tactical brass-gold with white ink (5.15:1 AA+) */
+  --hh-em-bg: #8c6d00;
+  --hh-em-hover: #745a00;
+  --hh-em-border: #5e4800;
+  --hh-em-glow: none;
+  --hh-em-drop: none;
+
+  /* raised instrument surface: chamfered console key */
+  --hh-raise-bg: #f9fbfd;
+  --hh-raise-line: #8fa5b8;
+  --hh-raise-hover: #e5edf3;
+  --hh-raise-foreground: #0f1720;
+  --hh-etch: inset 0 0 0 1px #8c6d00;
+
+  /* featured telemetry readout tile */
+  --hh-clay-bg: #fbf6e6;
+  --hh-clay-line: #a88300;
+  --hh-on-clay: #0f1720;
+  --hh-on-clay-muted: #574919;
+  --hh-on-clay-success: #0a7346;
+  --hh-on-clay-danger: #a81b30;
+
+  /* illuminated rocker switch */
+  --hh-switch-on: #8c6d00;
+  --hh-switch-thumb: #ffffff;
+  --hh-switch-track: #d4e0e9;
+
+  /* channel selector track */
+  --hh-track: #e3ebf1;
+
+  /* zero-blur technical offset shadows (overlays only) */
+  --hh-shadow-sm: none;
+  --hh-shadow-md: 2px 2px 0 0 #0f17201c;
+  --hh-shadow-pop: 3px 3px 0 0 #0f172026;
+  --hh-overlay-shadow: 4px 4px 0 0 #0f172030;
+  --hh-backdrop: rgb(15 23 32 / 0.44);
+
+  /* chamfered instrument panel */
+  --hh-sheet-radius: 0px;
+  --hh-sheet-line: #a9bccd;
+  --hh-corner: #8c6d00;
+  --hh-corner-alt: #0284a8;
+  --hh-grid-line: rgb(138 162 182 / 0.24);
+  --hh-grid-major: rgb(138 162 182 / 0.42);
+  --hh-chamfer-sm: var(--hh-cut-sm);
+  --hh-chamfer-md: var(--hh-cut);
+  --hh-chamfer-lg: var(--hh-cut-lg);
+
+  /* ── Geometry, measured from the Relic Interface System v2.8.0 .fig (not shadcn defaults) ──
+   * Frames: panels and controls 1.5px, dividers 1px, active tab rails and panel top rails 3px.
+   * Chamfer cuts follow the corner-bracket ticks in the file: 4 / 6 / 9 / 12px.
+   * Control heights: LIVE pill 20, toggle knob 26, cover buttons 34, chamfer button 36, chip 38, hero CTA 52.
+   * Padding: buffer panel 436 wide with 372 content = 32px; metric tile 270x140 = 20px; specimen sheet 40px.
+   * Gaps: LED cells 36x8 with 6px gaps; chip row 14px; CTA pair 16px. */
+  --hh-frame: 1.5px;
+  --hh-hair: 1px;
+  --hh-rail: 3px;
+  --hh-cut-xs: 4px;
+  --hh-cut-sm: 6px;
+  --hh-cut: 9px;
+  --hh-cut-lg: 12px;
+  --hh-ctl-xs: 20px;
+  --hh-ctl-sm: 26px;
+  --hh-ctl: 34px;
+  --hh-ctl-md: 36px;
+  --hh-ctl-chip: 38px;
+  --hh-ctl-lg: 52px;
+  --hh-pad-chip: 14px;
+  --hh-pad-ctl: 20px;
+  --hh-pad-tile: 20px;
+  --hh-pad-panel: 32px;
+  --hh-pad-page: 40px;
+  --hh-gap-led: 6px;
+  --hh-gap-chip: 14px;
+  --hh-gap-btn: 16px;
+  --hh-led-h: 8px;
+  --hh-led-w: 36px;
+  --hh-dot: 7px;
+  --hh-tick: 9px;
+  --hh-grid: 24px;
+  --hh-rail-w: 248px;
+  --hh-readout-w: 320px;
+
+  /* code blocks remain tactical obsidian in both modes */
+  --hh-code-bg: #0e090b;
+  --hh-code-fg: #f1eef0;
+  --hh-code-dim: #8b7b82;
+  --hh-code-add: #24e38c;
+  --hh-code-del: #fb7185;
+  --hh-code-key: #f5cc1b;
+
+  /* motion: razor-sharp 75ms tactical lock */
+  --hh-ease: cubic-bezier(0.2, 0, 0, 1);
+  --hh-ease-move: cubic-bezier(0.2, 0, 0, 1);
+  --hh-quick: 0.075s;
+  --hh-hover: 0.13s;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  /* ── Core semantic variables (dark: signature crimson-grid tactical HUD) ── */
+  --background: #0b0708;
+  --foreground: #f2eef0;
+  --card: #120c0e;
+  --card-foreground: #f2eef0;
+  --popover: #170f12;
+  --popover-foreground: #f2eef0;
+  --primary: #f5cc1b;
+  --primary-foreground: #0b0708;
+  --secondary: #1b1115;
+  --secondary-foreground: #f2eef0;
+  --muted: #180f13;
+  --muted-foreground: #9b8990;
+  --accent: #29200a;
+  --accent-foreground: #fae06b;
+  --destructive: #f43f5e;
+  --border: #3b1923;
+  --input: #542433;
+  --ring: #f5cc1b;
+  --chart-1: #f5cc1b;
+  --chart-2: #22e2ee;
+  --chart-3: #24e38c;
+  --chart-4: #f43f5e;
+  --chart-5: #a78bfa;
+  --sidebar: #0e090b;
+  --sidebar-foreground: #f2eef0;
+  --sidebar-primary: #f5cc1b;
+  --sidebar-primary-foreground: #0b0708;
+  --sidebar-accent: #29200a;
+  --sidebar-accent-foreground: #fae06b;
+  --sidebar-border: #3b1923;
+  --sidebar-ring: #f5cc1b;
+
+  --hh-brand: #f5cc1b;
+  --hh-brand-text: #fae06b;
+  --hh-gold-bright: #f5cc1b;
+  --hh-spark: #f5cc1b;
+  --hh-spark-text: #fae06b;
+  --hh-cyan: #22e2ee;
+  --hh-cyan-soft: #0a262b;
+  --hh-pink: #22e2ee;
+  --hh-soft: #29200a;
+  --hh-soft-hover: #382c0d;
+  --hh-soft-foreground: #fae06b;
+  --hh-faint: #78646c;
+  --hh-canvas: #0b0708;
+  --hh-surface-2: #191014;
+  --hh-surface-3: #24161c;
+  --hh-success: #24e38c;
+  --hh-success-soft: #0a2419;
+  --hh-warning: #f5cc1b;
+  --hh-warning-soft: #2c2208;
+  --hh-danger-soft: #310e17;
+  --hh-danger-fill: #e11d48;
+
+  /* primary override action: electric solar gold with obsidian ink (12.8:1 AAA) */
+  --hh-em-bg: #f5cc1b;
+  --hh-em-hover: #ffda40;
+  --hh-em-border: #ffe675;
+  --hh-em-glow: 0 0 18px -4px rgb(245 204 27 / 0.42);
+  --hh-em-drop: none;
+
+  --hh-raise-bg: #150e11;
+  --hh-raise-line: #4d212f;
+  --hh-raise-hover: #211419;
+  --hh-raise-foreground: #f2eef0;
+  --hh-etch: inset 0 0 0 1px #f5cc1b;
+
+  --hh-clay-bg: #1c1509;
+  --hh-clay-line: #f5cc1b;
+  --hh-on-clay: #f9f6ee;
+  --hh-on-clay-muted: #d4bd74;
+  --hh-on-clay-success: #34f59d;
+  --hh-on-clay-danger: #fb7185;
+
+  --hh-switch-on: #f5cc1b;
+  --hh-switch-thumb: #0b0708;
+  --hh-switch-track: #24161c;
+
+  --hh-track: #100a0c;
+
+  --hh-shadow-sm: none;
+  --hh-shadow-md: 2px 2px 0 0 #000000d9;
+  --hh-shadow-pop: 3px 3px 0 0 #000000e6;
+  --hh-overlay-shadow: 4px 4px 0 0 #000000f2;
+  --hh-backdrop: rgb(6 3 4 / 0.78);
+
+  --hh-sheet-line: #451d2a;
+  --hh-corner: #f5cc1b;
+  --hh-corner-alt: #22e2ee;
+  --hh-grid-line: rgb(192 42 72 / 0.14);
+  --hh-grid-major: rgb(192 42 72 / 0.28);
+
+  --hh-code-bg: #080506;
+  --hh-code-fg: #f2eef0;
+  --hh-code-dim: #8b7b82;
+  --hh-code-add: #24e38c;
+  --hh-code-del: #fb7185;
+  --hh-code-key: #f5cc1b;
+}
+
+@theme inline {
+  /* type ramp measured from the .fig: 8.5 tag · 9.5 meta · 10.5 label · 11 control · 13 body/panel title ·
+   * 16 readout · 17 lead · 22 section (34px line, +4%) · 28 h2 · 36 metric · 44 h1 · 82 display */
+  --text-hh-micro: 8.5px;
+  --text-hh-micro--line-height: 1;
+  --text-hh-meta: 9.5px;
+  --text-hh-meta--line-height: 1.35;
+  --text-hh-label: 10.5px;
+  --text-hh-label--line-height: 1;
+  --text-hh-ctl: 11px;
+  --text-hh-ctl--line-height: 1;
+  --text-hh-body: 13px;
+  --text-hh-body--line-height: 1.55;
+  --text-hh-read: 16px;
+  --text-hh-read--line-height: 1.15;
+  --text-hh-lead: 17px;
+  --text-hh-lead--line-height: 1.5;
+  --text-hh-section: 22px;
+  --text-hh-section--line-height: 34px;
+  --text-hh-section--letter-spacing: 0.04em;
+  --text-hh-h2: 28px;
+  --text-hh-h2--line-height: 1.05;
+  --text-hh-metric: 36px;
+  --text-hh-metric--line-height: 1;
+  --text-hh-h1: 44px;
+  --text-hh-h1--line-height: 1;
+  --text-hh-display: 82px;
+  --text-hh-display--line-height: 0.92;
+  --color-faint: var(--hh-faint);
+  --color-canvas: var(--hh-canvas);
+  --color-surface-2: var(--hh-surface-2);
+  --color-surface-3: var(--hh-surface-3);
+  --color-brand: var(--hh-brand);
+  --color-spark: var(--hh-spark);
+  --color-cyan: var(--hh-cyan);
+  --color-cyan-soft: var(--hh-cyan-soft);
+  --color-pink: var(--hh-pink);
+  --color-soft: var(--hh-soft);
+  --color-soft-foreground: var(--hh-soft-foreground);
+  --color-success: var(--hh-success);
+  --color-warning: var(--hh-warning);
+  --font-hh-display: var(--hh-display);
+  --font-hh-sans: var(--hh-sans);
+  --font-hh-mono: var(--hh-mono);
+  --shadow-hh-sm: var(--hh-shadow-sm);
+  --shadow-hh-md: var(--hh-shadow-md);
+  --shadow-hh-pop: var(--hh-shadow-pop);
+  --shadow-hh-overlay: var(--hh-overlay-shadow);
+  --ease-hh: var(--hh-ease);
+  --ease-hh-move: var(--hh-ease-move);
+}
+
+@layer base {
+  body {
+    font-family: var(--hh-sans);
+    font-size: 13px;
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 400;
+    font-synthesis: none;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--hh-display);
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: -0.01em;
+  }
+}

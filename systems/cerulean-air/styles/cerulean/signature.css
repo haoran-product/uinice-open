@@ -1,0 +1,331 @@
+/*
+ * Cerulean Air · signature
+ * Visual primitives calibrated to Cerulean Air SaaS & AI Flows and cast in Cerulean Air's sky-cloud palette.
+ *
+ *   .ca-primary         cerulean full-pill action: flat #0277b5 sky fill with crisp white ink (dark: #38bdf8 + deep navy ink).
+ *   .ca-ink             deep ocean-slate solid pill (#0c2438 / white; dark: #eef7ff / deep navy) for active nav pills & Ask AI.
+ *   .ca-capsule         outlined full-pill control: 1px --ca-line-strong border on pure white card fill.
+ *   .ca-orb             44px circular chrome icon button: 1px border, full circle, 20px lightweight icon.
+ *   .ca-tile-btn        32px card-corner quiet icon button: 10px radius, 18px lightweight icon, sunken hover.
+ *   .ca-card            borderless pure white 24px floating card on sky-mist canvas (pad 20px 22px).
+ *   .ca-atmos           luminous cerulean-to-teal 28px atmospheric gradient panel with crisp white Outfit Light readouts.
+ *   .ca-atmos-banner    24px atmospheric AI Answer gradient banner (pad 22px 24px).
+ *   .ca-atmos-dot       circular cerulean-to-teal atmospheric gradient avatar/mark fill.
+ *   .ca-sunken-row      14px rounded sunken sky-mist inner row (pad 10px, gap 10px) for sources, list items & attachments.
+ *   .ca-active-row      14px rounded sky-tint selected sidebar/list row (--ca-tint + --ca-tint-ink).
+ *   .ca-nav-rail        52px white floating capsule navigation rail (p 5px, gap 4px, 1px border).
+ *   .ca-dock            floating frosted bottom dock pill (p 6px, blur 24px, Elevation/Dock).
+ *   .ca-float           floating 24px overlay surface with Cerulean Air Elevation/Float shadow.
+ *   .ca-index-dot       22px solid ocean-ink numbered citation circle.
+ *   .ca-pill-tag        26px sunken full-pill metadata tag (px 10px, 12px text).
+ *   .ca-callout-pill    26px ocean-ink callout pill for map pins and live telemetry tags.
+ *   .ca-num-xl/lg/md/sm Outfit ExtraLight/Light tabular numerals (88 / 56 / 36 / 24px).
+ *   .ca-display / .ca-h1 / .ca-micro  Outfit Light 64px display, 44px page H1, and 10px +6% micro label.
+ *   .ca-confidence-track  6px rounded-[3px] sunken confidence/progress track.
+ *
+ * Every utility sits in @layer components so Tailwind utilities on the same element override cleanly.
+ */
+
+@layer components {
+  .ca-primary {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+    border-radius: 9999px;
+  }
+  .ca-primary:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--ca-primary-hover);
+  }
+
+  .ca-ink {
+    color: var(--background);
+    background-color: var(--foreground);
+    border-radius: 9999px;
+  }
+  .ca-ink:hover:not(:disabled):not([data-disabled]) {
+    opacity: 0.9;
+  }
+
+  .ca-capsule {
+    color: var(--foreground);
+    background-color: var(--card);
+    border: 1px solid var(--ca-line-strong);
+    border-radius: 9999px;
+  }
+  .ca-capsule:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--ca-capsule-hover);
+  }
+
+  .ca-orb {
+    display: inline-grid;
+    place-items: center;
+    width: var(--ca-orb-size);
+    height: var(--ca-orb-size);
+    flex-shrink: 0;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--foreground);
+  }
+  .ca-orb:hover:not(:disabled):not([data-disabled]) {
+    border-color: var(--ca-line-strong);
+    background-color: var(--ca-capsule-hover);
+  }
+
+  .ca-tile-btn {
+    display: inline-grid;
+    place-items: center;
+    width: var(--ca-tile-btn);
+    height: var(--ca-tile-btn);
+    flex-shrink: 0;
+    border-radius: 10px;
+    background-color: transparent;
+    color: var(--muted-foreground);
+  }
+  .ca-tile-btn:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--ca-sunken);
+    color: var(--foreground);
+  }
+
+  .ca-card {
+    border-radius: var(--ca-card-r);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    padding: 20px 22px;
+  }
+
+  .ca-atmos {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--ca-atmos-r);
+    color: var(--ca-atmos-ink);
+    background-image: linear-gradient(158deg, var(--ca-atmos-from) 0%, var(--ca-atmos-mid) 54%, var(--ca-atmos-to) 100%);
+  }
+
+  .ca-atmos-banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--ca-card-r);
+    padding: 22px 24px;
+    color: var(--ca-atmos-ink);
+    background-image: linear-gradient(124deg, var(--ca-atmos-to) 0%, var(--ca-atmos-mid) 55%, var(--ca-atmos-from) 100%);
+  }
+
+  .ca-atmos-dot {
+    background-image: linear-gradient(135deg, var(--ca-atmos-to) 0%, var(--ca-atmos-mid) 58%, var(--ca-atmos-from) 100%);
+    color: var(--ca-atmos-ink);
+  }
+
+  .ca-sunken-row {
+    border-radius: var(--ca-row-r);
+    background-color: var(--ca-sunken);
+    color: var(--foreground);
+    padding: 10px;
+  }
+
+  .ca-active-row {
+    border-radius: var(--ca-row-r);
+    background-color: var(--ca-tint);
+    color: var(--ca-tint-ink);
+  }
+
+  .ca-nav-rail {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ca-dock {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px;
+    border-radius: 9999px;
+    background-color: color-mix(in oklab, var(--card) 86%, transparent);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+    box-shadow: var(--ca-elev-dock);
+  }
+
+  .ca-float {
+    border-radius: var(--ca-card-r);
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: var(--ca-elev-float);
+  }
+
+  .ca-index-dot {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background-color: var(--foreground);
+    color: var(--background);
+    font-family: var(--ca-display);
+    font-size: 12px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ca-pill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 9999px;
+    background-color: var(--ca-sunken);
+    color: var(--foreground);
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .ca-callout-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 9999px;
+    background-color: var(--foreground);
+    color: var(--background);
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .ca-display {
+    font-family: var(--ca-display);
+    font-size: 64px;
+    line-height: 1.05;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+  }
+
+  .ca-h1 {
+    font-family: var(--ca-display);
+    font-size: 44px;
+    line-height: 1.1;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+
+  .ca-num-xl {
+    font-family: var(--ca-display);
+    font-size: 88px;
+    line-height: 1;
+    font-weight: 200;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ca-num-lg {
+    font-family: var(--ca-display);
+    font-size: 56px;
+    line-height: 1.05;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ca-num-md {
+    font-family: var(--ca-display);
+    font-size: 36px;
+    line-height: 1.1;
+    font-weight: 300;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ca-num-sm {
+    font-family: var(--ca-display);
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ca-micro {
+    font-family: var(--ca-display);
+    font-size: 10px;
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--ca-muted-2);
+  }
+
+  .ca-confidence-track {
+    height: 6px;
+    border-radius: 3px;
+    background-color: var(--ca-well);
+    overflow: hidden;
+  }
+
+  .ca-press {
+    transition:
+      scale 0.12s var(--ca-ease),
+      background-color var(--ca-quick) var(--ca-ease),
+      border-color var(--ca-quick) var(--ca-ease),
+      color var(--ca-quick) var(--ca-ease),
+      opacity var(--ca-quick) var(--ca-ease);
+  }
+  .ca-press:active:not(:disabled):not([data-disabled]) {
+    scale: 0.985;
+  }
+
+  .ca-ping {
+    animation: ca-ping 2.4s var(--ca-ease) infinite;
+  }
+
+  .ca-shimmer {
+    background: linear-gradient(90deg, var(--ca-sunken), var(--ca-well), var(--ca-sunken));
+    background-size: 200% 100%;
+    animation: ca-shimmer 1.4s linear infinite;
+  }
+
+  .ca-shimmer-text {
+    color: transparent;
+    background: linear-gradient(90deg, var(--muted-foreground) 0%, var(--foreground) 50%, var(--muted-foreground) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: ca-shimmer 1.6s linear infinite;
+  }
+}
+
+@keyframes ca-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes ca-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70%,
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-shimmer,
+  .ca-shimmer-text,
+  .ca-ping {
+    animation: none;
+  }
+  .ca-press:active {
+    scale: none;
+  }
+}

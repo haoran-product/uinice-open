@@ -1,0 +1,529 @@
+/*
+ * Helios HUD · signature primitives
+ * Cybernetic brutalist tactical HUD vocabulary — built from chamfered vectors, crimson/slate wireframe grids,
+ * segmented LED meters, double-chamfered override triggers, and dual amber/cyan telemetry channels.
+ *
+ *   .hh-primary        double-chamfered (top-left + bottom-right) primary override button with crisp rim
+ *   .hh-raised         single-chamfered instrument button with crimson/slate hairline border
+ *   .hh-chamfer-panel  45-degree top-right chamfered HUD container with drawn diagonal bevel edge
+ *   .hh-sheet          tactical instrument panel with 1px rule and dual-color corner reticle ticks
+ *   .hh-hud-grid       24px crimson (dark) / blueprint slate (light) technical coordinate wireframe grid
+ *   .hh-viewport-frame outer tactical frame with 4 corner crosshairs and dashed telemetry rails
+ *   .hh-gold           featured chamfered telemetry hero box with gold top rule and corner ticks
+ *   .hh-badge-hex      angled double-bevel telemetry badge (WARN / CRITICAL / LIVE / NOMINAL)
+ *   .hh-meter-led      segmented LED block gauge bar (6px crisp blocks + 2px dark gaps)
+ *   .hh-icon-chip      framed square 26px telemetry icon tile used in KPI card headers
+ *   .hh-field          console input housing with 1px rule and full-perimeter primary gold lock on focus
+ *   .hh-selected       warm amber wash + full 1.5px tactical gold frame + bold type for active navigation rows
+ *   .hh-track          segmented channel rail (1M / 5M / 15M) with sharp 0px cells
+ *   .hh-kicker         Azeret Mono uppercase double-slash (//) channel label
+ *   .hh-meta           Azeret Mono 11px uppercase telemetry metadata label
+ *   .hh-display        upright bold Chakra Petch command headline
+ *   .hh-radar-sweep    subtle rotating orbital radar sector for HUD command heroes
+ *   .hh-cents          dims fractional units after big telemetry values
+ *
+ * Relic geometry layer (11-28, measured from the .fig; components build on these):
+ *   .hh-cut / .hh-cut-2 / .hh-cut-tl   45-degree clip: TR+BL / TL+BR / TL only. Size = --hh-c (default --hh-cut 9px)
+ *   .hh-brackets       four corner bracket ticks (--hh-tick long, --hh-frame thick, --hh-corner colour), no border
+ *   .hh-rail-top       3px accent rule across the top, inset 8px from each side (buffer panel header)
+ *   .hh-led            segmented meter background: 36x8 cells with 6px gaps (--hh-led-w / --hh-gap-led)
+ *   .hh-dot            7px square status dot (currentColor)
+ *   .hh-glow           16px foreground glow on accent marks (text-shadow), dark mode only
+ *   .hh-bracket-label  wraps text in [ ] glyphs: [LIVE] [ON] [VALIDATED]
+ *   .hh-scan           1px horizontal scanlines for viewports (radar, map, hero)
+ *   .hh-cell           readout cell: mono micro label over a readout value, separated by 1px hair rules
+ *
+ * Everything sits in @layer components so Tailwind utilities on the same node remain composable.
+ */
+
+@layer components {
+  /* Double-chamfered (TL + BR 45-degree) primary tactical override button */
+  .hh-primary {
+    position: relative;
+    color: var(--primary-foreground);
+    background-color: var(--hh-em-bg);
+    font-family: var(--hh-display);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    box-shadow: inset 0 0 0 1px var(--hh-em-border);
+    clip-path: polygon(
+      var(--hh-chamfer-sm) 0,
+      100% 0,
+      100% calc(100% - var(--hh-chamfer-sm)),
+      calc(100% - var(--hh-chamfer-sm)) 100%,
+      0 100%,
+      0 var(--hh-chamfer-sm)
+    );
+  }
+  .hh-primary:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--hh-em-hover);
+    filter: brightness(1.04);
+  }
+  .hh-primary:active:not(:disabled):not([data-disabled]) {
+    filter: brightness(0.95);
+    transform: translateY(1px);
+  }
+
+  /* Single-chamfered (BR 45-degree) secondary instrument button */
+  .hh-raised {
+    position: relative;
+    color: var(--hh-raise-foreground);
+    background-color: var(--hh-raise-bg);
+    font-family: var(--hh-mono);
+    letter-spacing: 0.02em;
+    border: var(--hh-frame) solid var(--hh-raise-line);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - var(--hh-chamfer-sm)),
+      calc(100% - var(--hh-chamfer-sm)) 100%,
+      0 100%
+    );
+    background-image: linear-gradient(
+      -45deg,
+      var(--hh-raise-line) 0,
+      var(--hh-raise-line) 5px,
+      transparent 5px
+    );
+  }
+  .hh-raised:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--hh-raise-hover);
+    border-color: var(--primary);
+    color: var(--hh-brand-text);
+    background-image: linear-gradient(
+      -45deg,
+      var(--primary) 0,
+      var(--primary) 5px,
+      transparent 5px
+    );
+  }
+  .hh-raised.is-on,
+  .hh-raised[aria-pressed="true"],
+  .hh-raised[data-pressed]:not([data-popup-open]) {
+    color: var(--primary-foreground);
+    background-color: var(--hh-em-bg);
+    border-color: var(--hh-em-border);
+    background-image: none;
+  }
+
+  /* 45-degree top-right chamfered HUD container with crisp diagonal bevel stroke */
+  .hh-chamfer-panel {
+    position: relative;
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: var(--hh-frame) solid var(--hh-sheet-line);
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--hh-chamfer-md)) 0,
+      100% var(--hh-chamfer-md),
+      100% 100%,
+      0 100%
+    );
+    background-image:
+      linear-gradient(
+        -135deg,
+        var(--hh-sheet-line) 0,
+        var(--hh-sheet-line) 9px,
+        transparent 9px
+      ),
+      linear-gradient(var(--hh-corner), var(--hh-corner)),
+      linear-gradient(var(--hh-corner), var(--hh-corner));
+    background-position:
+      top right,
+      top left,
+      top left;
+    background-size:
+      14px 14px,
+      var(--hh-tick) var(--hh-frame),
+      var(--hh-frame) var(--hh-tick);
+    background-repeat: no-repeat;
+  }
+
+  /* Non-clipped tactical instrument panel (safe for dropdowns/popovers) with dual-corner reticle ticks */
+  .hh-sheet {
+    position: relative;
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border-radius: 0;
+    border: var(--hh-frame) solid var(--hh-sheet-line);
+    background-image:
+      linear-gradient(var(--hh-corner), var(--hh-corner)),
+      linear-gradient(var(--hh-corner), var(--hh-corner)),
+      linear-gradient(var(--hh-corner-alt), var(--hh-corner-alt)),
+      linear-gradient(var(--hh-corner-alt), var(--hh-corner-alt));
+    background-position:
+      top left, top left,
+      bottom right, bottom right;
+    background-size:
+      var(--hh-tick) var(--hh-frame), var(--hh-frame) var(--hh-tick),
+      var(--hh-tick) var(--hh-frame), var(--hh-frame) var(--hh-tick);
+    background-repeat: no-repeat;
+    box-shadow: none;
+  }
+
+  /* Featured chamfered hero telemetry box */
+  .hh-gold {
+    position: relative;
+    color: var(--hh-on-clay);
+    background-color: var(--hh-clay-bg);
+    border: 1px solid var(--hh-clay-line);
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--hh-chamfer-md)) 0,
+      100% var(--hh-chamfer-md),
+      100% 100%,
+      0 100%
+    );
+    background-image:
+      linear-gradient(
+        -135deg,
+        var(--hh-clay-line) 0,
+        var(--hh-clay-line) 9px,
+        transparent 9px
+      ),
+      linear-gradient(var(--hh-corner), var(--hh-corner));
+    background-position:
+      top right,
+      top left;
+    background-size:
+      14px 14px,
+      100% 2px;
+    background-repeat: no-repeat;
+    --muted-foreground: var(--hh-on-clay-muted);
+    --hh-success: var(--hh-on-clay-success);
+    --destructive: var(--hh-on-clay-danger);
+  }
+
+  /* 24px crimson (dark) / drafting slate (light) technical coordinate grid */
+  .hh-hud-grid,
+  .hh-grain {
+    position: relative;
+    background-color: var(--background);
+    background-image:
+      linear-gradient(to right, var(--hh-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--hh-grid-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Outer tactical HUD viewport brackets (4 corners + dashed telemetry margin) */
+  .hh-viewport-frame {
+    position: relative;
+    border: 1px dashed var(--border);
+    background-image:
+      linear-gradient(var(--hh-corner), var(--hh-corner)),
+      linear-gradient(var(--hh-corner), var(--hh-corner)),
+      linear-gradient(var(--hh-corner-alt), var(--hh-corner-alt)),
+      linear-gradient(var(--hh-corner-alt), var(--hh-corner-alt)),
+      linear-gradient(var(--hh-corner-alt), var(--hh-corner-alt)),
+      linear-gradient(var(--hh-corner-alt), var(--hh-corner-alt)),
+      linear-gradient(var(--hh-corner), var(--hh-corner)),
+      linear-gradient(var(--hh-corner), var(--hh-corner));
+    background-position:
+      top left, top left,
+      top right, top right,
+      bottom left, bottom left,
+      bottom right, bottom right;
+    background-size:
+      var(--hh-tick) var(--hh-frame), var(--hh-frame) var(--hh-tick),
+      var(--hh-tick) var(--hh-frame), var(--hh-frame) var(--hh-tick),
+      var(--hh-tick) var(--hh-frame), var(--hh-frame) var(--hh-tick),
+      var(--hh-tick) var(--hh-frame), var(--hh-frame) var(--hh-tick);
+    background-repeat: no-repeat;
+  }
+
+  /* Angled hexagonal/chamfered status badge (WARN / CRITICAL / LIVE) */
+  .hh-badge-hex {
+    font-family: var(--hh-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    clip-path: polygon(
+      5px 0,
+      calc(100% - 5px) 0,
+      100% 50%,
+      calc(100% - 5px) 100%,
+      5px 100%,
+      0 50%
+    );
+  }
+
+  /* Framed square telemetry icon tile (KPI card top-right badge) */
+  .hh-icon-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: var(--hh-frame) solid var(--hh-sheet-line);
+    background-color: var(--hh-surface-2);
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+
+  /* Segmented LED block gauge fill */
+  .hh-meter-led {
+    background-image: repeating-linear-gradient(
+      90deg,
+      currentColor 0,
+      currentColor 5px,
+      transparent 5px,
+      transparent 7px
+    );
+  }
+
+  /* Console input housing with full-perimeter gold frame lock on focus */
+  .hh-field {
+    border-radius: 0;
+    background-color: var(--card);
+    color: var(--foreground);
+    border: 1px solid var(--input);
+    font-family: var(--hh-mono);
+    transition:
+      border-color var(--hh-hover) var(--hh-ease),
+      box-shadow var(--hh-hover) var(--hh-ease),
+      background-color var(--hh-hover) var(--hh-ease);
+  }
+  .hh-field:focus-visible,
+  .hh-field:focus-within {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+
+  /* Illuminated hardware rocker switch housing */
+  .hh-switch-rail {
+    border-radius: 0;
+    border: 1px solid var(--input);
+    background-color: var(--hh-switch-track);
+  }
+  .hh-switch-rail[data-checked] {
+    border-color: var(--primary);
+    background-color: var(--hh-soft);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+
+  /* Monospace telemetry kickers and metadata */
+  .hh-meta {
+    font-family: var(--hh-mono);
+    font-size: 10.5px;
+    line-height: 15px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .hh-kicker {
+    font-family: var(--hh-mono);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hh-brand-text);
+  }
+
+  .hh-display {
+    font-family: var(--hh-display);
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+  }
+
+  /* Active sidebar / list row: warm amber wash + full 1.5px tactical gold perimeter frame + bold weight */
+  .hh-selected {
+    color: var(--sidebar-accent-foreground);
+    background-color: var(--sidebar-accent);
+    box-shadow: inset 0 0 0 var(--hh-frame) var(--primary);
+    font-weight: 700;
+  }
+  .hh-selected svg {
+    color: var(--primary);
+  }
+
+  /* Segmented channel selector rail (1M / 5M / 15M) */
+  .hh-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 0;
+    background: var(--hh-track);
+    border: 1px solid var(--border);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .hh-cents {
+    color: var(--muted-foreground);
+    font-weight: inherit;
+  }
+
+  /* Hairline tactical rule with gold end-tick */
+  .hh-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      var(--primary) 0,
+      var(--primary) 28px,
+      var(--border) 28px,
+      var(--border) 100%
+    );
+  }
+
+  /* Tactical press & hover feedback */
+  .hh-press {
+    transition:
+      background-color var(--hh-hover) var(--hh-ease),
+      color var(--hh-hover) var(--hh-ease),
+      box-shadow var(--hh-hover) var(--hh-ease),
+      border-color var(--hh-hover) var(--hh-ease),
+      filter var(--hh-quick) var(--hh-ease),
+      transform var(--hh-quick) var(--hh-ease);
+  }
+
+  /* Orbital radar sweep */
+  .hh-radar-sweep {
+    animation: hh-radar-spin 9s linear infinite;
+    transform-origin: center;
+  }
+
+  /* Telemetry beacon pulse */
+  .hh-ping {
+    animation: hh-ping 1.5s steps(2, end) infinite;
+  }
+
+  /* Tactical scan shimmer */
+  .hh-shimmer {
+    background: linear-gradient(90deg, var(--hh-surface-2), var(--hh-surface-3), var(--hh-surface-2));
+    background-size: 200% 100%;
+    animation: hh-shimmer 1.3s linear infinite;
+  }
+  .hh-shimmer-text {
+    color: transparent;
+    background: linear-gradient(90deg, var(--muted-foreground) 0%, var(--hh-cyan) 45%, var(--primary) 60%, var(--muted-foreground) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: hh-shimmer 1.6s linear infinite;
+  }
+}
+
+@keyframes hh-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes hh-ping {
+  0%, 100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes hh-radar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-shimmer,
+  .hh-shimmer-text,
+  .hh-ping,
+  .hh-radar-sweep {
+    animation: none;
+  }
+}
+
+/* ── Relic geometry layer (11-28) ─────────────────────────────────────────────── */
+@layer components {
+  .hh-cut {
+    clip-path: polygon(0 0, calc(100% - var(--hh-c, var(--hh-cut))) 0, 100% var(--hh-c, var(--hh-cut)), 100% 100%, var(--hh-c, var(--hh-cut)) 100%, 0 calc(100% - var(--hh-c, var(--hh-cut))));
+  }
+  .hh-cut-2 {
+    clip-path: polygon(var(--hh-c, var(--hh-cut)) 0, 100% 0, 100% calc(100% - var(--hh-c, var(--hh-cut))), calc(100% - var(--hh-c, var(--hh-cut))) 100%, 0 100%, 0 var(--hh-c, var(--hh-cut)));
+  }
+  .hh-cut-tl {
+    clip-path: polygon(var(--hh-c, var(--hh-cut)) 0, 100% 0, 100% 100%, 0 100%, 0 var(--hh-c, var(--hh-cut)));
+  }
+  .hh-brackets {
+    position: relative;
+    background-image:
+      linear-gradient(var(--hh-corner), var(--hh-corner)), linear-gradient(var(--hh-corner), var(--hh-corner)),
+      linear-gradient(var(--hh-corner), var(--hh-corner)), linear-gradient(var(--hh-corner), var(--hh-corner)),
+      linear-gradient(var(--hh-corner-alt), var(--hh-corner-alt)), linear-gradient(var(--hh-corner-alt), var(--hh-corner-alt)),
+      linear-gradient(var(--hh-corner-alt), var(--hh-corner-alt)), linear-gradient(var(--hh-corner-alt), var(--hh-corner-alt));
+    background-repeat: no-repeat;
+    background-size:
+      var(--hh-tick) var(--hh-frame), var(--hh-frame) var(--hh-tick),
+      var(--hh-tick) var(--hh-frame), var(--hh-frame) var(--hh-tick),
+      var(--hh-tick) var(--hh-frame), var(--hh-frame) var(--hh-tick),
+      var(--hh-tick) var(--hh-frame), var(--hh-frame) var(--hh-tick);
+    background-position:
+      top left, top left, top right, top right,
+      bottom left, bottom left, bottom right, bottom right;
+  }
+  .hh-rail-top {
+    position: relative;
+  }
+  .hh-rail-top::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8px;
+    right: 8px;
+    height: var(--hh-rail);
+    background: var(--hh-rail-c, var(--primary));
+    pointer-events: none;
+  }
+  .hh-led {
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--hh-led-c, var(--primary)) 0 var(--hh-led-w),
+      transparent var(--hh-led-w) calc(var(--hh-led-w) + var(--hh-gap-led))
+    );
+  }
+  .hh-dot {
+    display: inline-block;
+    width: var(--hh-dot);
+    height: var(--hh-dot);
+    flex: none;
+    background: currentColor;
+  }
+  html.dark .hh-glow {
+    text-shadow: 0 0 16px color-mix(in srgb, currentColor 55%, transparent);
+  }
+  .hh-bracket-label::before {
+    content: "[";
+    margin-right: 0.25em;
+    opacity: 0.7;
+  }
+  .hh-bracket-label::after {
+    content: "]";
+    margin-left: 0.25em;
+    opacity: 0.7;
+  }
+  .hh-scan {
+    background-image: repeating-linear-gradient(0deg, var(--hh-grid-line) 0 1px, transparent 1px 4px);
+  }
+  .hh-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px var(--hh-pad-chip);
+    border-left: var(--hh-hair) solid var(--border);
+  }
+  .hh-cell > :first-child {
+    font-family: var(--hh-mono);
+    font-size: 9.5px;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+}

@@ -1,0 +1,106 @@
+# Helve Foundry
+
+> UINice Open Design System (MIT): Modern Flat Swiss Type Foundry Specimen (瑞士铸字样本), 81 component files / 85 React components (Tailwind v4, Base UI, shadcn/ui-compatible), 4 contemporary Swiss independent type foundry templates. Read `README.md` first; the method is `../../SKILL.md`.
+
+## Start here
+
+- [README.md](README.md): the look, the five rules you never break, the component folder name (`helve`).
+- [STYLE.md](STYLE.md): install steps, five-tier flat button hierarchy, calibrated dimensions table, anti-slop rules, and the 81-file component table.
+- [choose.md](choose.md): when to pick Helve Foundry, when not to, and situation → component rows.
+- [../../references/patterns.md](../../references/patterns.md): sign-in, empty state, filtered table, settings form, confirm delete — with code.
+
+## Templates
+
+- [templates/dashboard/page.tsx](templates/dashboard/page.tsx): Helve Foundry Release & Licensing Workbench — flush `244px` hairline rail, `48px` foundry header strip, five-tier flat button hierarchy, 4 flat pure-card KPIs, live variable-axis specimen preview bar, monochrome revenue area & license mix donut charts, `42px` commercial licenses ledger, CSV export, and Issue License dialog.
+- [templates/assistant/page.tsx](templates/assistant/page.tsx): OpenType & Kerning QA Reviewer — `244px` audit thread rail, `48px` hairline header, GPOS/GSUB `inspect_opentype_tables` tool output, `ChainOfThought` proof steps, UFO/OTF attachments, and flat `.ha-composer` input.
+- [templates/settings/page.tsx](templates/settings/page.tsx): Foundry Packaging & Distribution Settings — hairline-divided two-column sections for CDN host & domain allowlist, OpenType WOFF2/OTF/OEM output radio cards, unicode-range subsetting switches, signing key revocation danger alert, confirm dialog, and toast.
+- [templates/landing/page.tsx](templates/landing/page.tsx): Helve Foundry Flagship Specimen Website — `58px` hairline navbar, modern Swiss display hero with disciplined CTA hierarchy, interactive live Type Specimen Tester (size/weight/tracking sliders + `tnum`/`liga` toggles), typeface catalogue matrix, CLI pull block, 3-tier commercial licensing comparison, and hairline footer.
+
+## Styles
+
+- [styles/helve/tokens.css](styles/helve/tokens.css): crisp archival white & pitch-black specimen palette, refined `1px` neutral hairlines, restrained cadmium cobalt-yellow focal anchor (`#e5b800` / `#f5c816`), five-tier flat button tonal ladder, monochrome Swiss chart scale, calibrated `--ha-*` dimensions, Archivo / Inter / IBM Plex Mono fonts, light + dark.
+- [styles/helve/signature.css](styles/helve/signature.css): `.ha-btn-primary` `.ha-btn-cadmium` `.ha-btn-secondary` `.ha-btn-outline` `.ha-btn-ghost` `.ha-btn-destructive` `.ha-specimen` `.ha-card-sheet` `.ha-rule-field` `.ha-window-bar` `.ha-specimen-head` `.ha-foundry-rule` `.ha-overlay` `.ha-index` `.ha-index-focal` `.ha-split-head` `.ha-index-bar` `.ha-active-row` `.ha-pill` `.ha-orb` `.ha-ruler` `.ha-grid-cells` `.ha-meta` `.ha-display` `.ha-metric-value` `.ha-tnum` `.ha-cents` `.ha-press`.
+
+## Components
+
+- [ActionBar](docs/action-bar.md): Floating 2px .ha-menu-panel bulk-action dock crowned by a 2px cadmium yellow rule and --ha-float shadow: square-cut .ha-btn-cadmium count stamp, hairline separa
+- [Agenda](docs/agenda.md): Framed Swiss schedule sheets (.ha-callout-plate): 1px hairline day header rules with Archivo bold dates, clean cadmium Today tags, right-ruled IBM Plex Mono
+- [Alert](docs/alert.md): Flat 4px Swiss specimen notice card (.ha-specimen) framed by a 1px hairline perimeter (zero left vertical bars, zero thick 2px borders, zero colored dots).
+- [AppLayout](docs/app-layout.md): Flush architectural Swiss foundry shell: 244px (--ha-rail-w) hairline-bounded Sidebar beside an archival newsprint workspace (zero floating gutter boxes).
+- [Area Chart](docs/area-chart.md): Single-series Swiss specimen area plot crowned by a 1px hairline rule: 1.75px chart-1 mitered curve over a vertical wash, IBM Plex Mono ticks, square-cut crossh
+- [Avatar](docs/avatar.md): Circular 1px ink-bordered monogram disc (.ha-monogram: sm 28px, default 35px, lg 44px) with bold IBM Plex Mono initials.
+- [Badge](docs/badge.md): Flat 22px Swiss specimen tag (.ha-pill) in crisp 11.5px IBM Plex Mono with 2px precision corners, 1px hairline border, and restrained typographic status tones —
+- [Bar Chart](docs/bar-chart.md): Square-cut (0px radius) Swiss specimen bars anchored on a 1px hairline baseline beneath --ha-hair horizontal guides.
+- [Breadcrumb](docs/breadcrumb.md): Hairline-bounded IBM Plex Mono specimen path (.ha-meta) separated by `/` hairlines; the active folio entry prints in bold carbon ink wrapped in Foundry brackets
+- [Button](docs/button.md): Modern flat Swiss precision action control (2px micro-radius, zero drop shadows, 1.5px stroke icons) with an unmistakable five-tier hierarchy: 1.
+- [Card](docs/card.md): Flat Swiss specimen sheet (.ha-specimen): 4px precision corner, 1px neutral hairline border (--ha-hair), zero drop shadow, 20px padding (14px when size="sm").
+- [Carousel](docs/carousel.md): Native CSS scroll-snap specimen strip: 2px hairline viewport with 16px slide gutter, 39px circular .ha-orb navigation controls, and flat 0px slide rules paired 
+- [Cell](docs/cell.md): Settings ledger inside a 2px carbon-crowned .ha-callout-plate divided by 1px --ha-hair rules: 54px rows (--ha-win-h), 32px square icon tiles on --ha-tray, IBM P
+- [ChainOfThought](docs/chain-of-thought.md): Collapsible Swiss specimen trace framed inside a hairline .ha-specimen strip: --ha-tray header bar with .ha-meta trigger and 8px square-cut markers down a 1px h
+- [Chart Tooltip](docs/chart-tooltip.md): Floating Swiss specimen readout (.ha-overlay) crowned by a 1px hairline rule:  IBM Plex Mono title, square-cut 8px swatch keys (or 2px line/dashed keys), muted 
+- [ChatAttachment](docs/chat-attachment.md): Flat 2px .ha-specimen file chip (46px tall) or 64px square thumbnail with 0px icon tray, 11px .ha-meta size line, 3px cadmium upload bar, and crisp square remov
+- [ChatConversation](docs/chat-conversation.md): Auto-sticking Swiss transcript ledger closed by a 2px carbon foot rule: 18px turn cadence with 20px margins; scrolling up reveals a 39px circular .ha-orb jump b
+- [ChatList](docs/chat-list.md): Hairline-divided Swiss conversation index: baseline .ha-rule-field search, IBM Plex Mono date headings, and 38px square-cut rows reversing solid carbon with cad
+- [ChatLoader](docs/chat-loader.md): Foundry status indicator in three modes: `dots` (three square-cut ink registration blocks), `shimmer` (IBM Plex Mono kicker over hairline-framed Skeleton proof 
+- [ChatMessage](docs/chat-message.md): Flat 2px Swiss transcript plates capped at 88% width (zero bubble tails, zero left bars): user turns sit on cadmium wash (--ha-wash) framed in 1px carbon ink wi
+- [ChatSource](docs/chat-source.md): Swiss specimen citations beneath or inline within assistant replies: 28px .ha-pill chips with circular monogram/favicon and IBM Plex Mono index, square-cut inli
+- [CheckboxButtonGroup](docs/checkbox-button-group.md): Multi-select set as 35px square-cut ink-framed specimen buttons (`variant="button"`) or 2px .ha-specimen cards (`variant="card"`) with 34px .ha-badge-cell icon 
+- [Checkbox](docs/checkbox.md): Flat 17px Swiss specimen checkbox (.ha-checkbox): 2px micro-corner, 1px refined stone border (--ha-ink-line), zero shadow; checked and indeterminate states fill
+- [CodeBlock](docs/code-block.md): Flat 2px specimen code sheet (.ha-code-plate) crowned by a 1px hairline rule: --ha-tray header bar with hairline header, filename, bracketed language code, squa
+- [Command](docs/command.md): Keyboard specimen index palette inside a 1px hairline .ha-menu-panel topped by a compact .ha-window-bar strip (hairline header + Cmd tag), 54px hairline sea
+- [Composed Chart](docs/composed-chart.md): Combined square-cut (0px) bars and 1.75px mitered lines anchored on a 1px hairline baseline with --ha-hair horizontal rules, IBM Plex Mono axes, and baseline x-
+- [ContextMenu](docs/context-menu.md): Right-click 2px carbon-crowned Swiss specimen menu (.ha-menu-panel, 1px carbon frame, --ha-float shadow): 35px square-cut rows reversing solid carbon with cadmi
+- [DataGrid](docs/data-grid.md): 2px carbon-crowned .ha-callout-plate ledger wrapping Table: sticky --ha-tray header bar with mono sort triggers, square-cut checkbox selection on cadmium wash r
+- [Table](docs/data-table.md): Framed Swiss specimen ledger (.ha-callout-plate): 1px hairline rule, --ha-tray header bar with IBM Plex Mono column heads, 42px (--ha-row-h) rows split by 1px -
+- [Dialog](docs/dialog.md): 2px-radius .ha-overlay modal crowned by a 1px hairline rule and compact specimen window strip; 24px margin, Archivo 22px bold heading over a hairline header rul
+- [Donut Chart](docs/donut-chart.md): Monochrome Swiss specimen ring chart with 4 cardinal hairline calibration ticks (N/E/S/W), butt-cut carbon-to-stone chart-1…5 arcs (plus single cadmium highligh
+- [DropZone](docs/drop-zone.md): Hairline-ruled .ha-ruler upload bay framed by a dashed carbon ink border and 2px solid carbon crown rule, hairline header header bar, 39px circular .ha-orb uplo
+- [DropdownMenu](docs/dropdown-menu.md): 2px carbon-crowned Swiss specimen popup (.ha-menu-panel, 1px carbon frame, --ha-float shadow): 35px square-cut rows reversing solid carbon with cadmium yellow i
+- [Emoji Picker](docs/emoji-picker.md): 316px Swiss specimen glyph matrix inside a 2px carbon-crowned .ha-menu-panel bg-popover popup: compact .ha-window-bar header with hairline header, baseline .ha-
+- [Emoji Reaction](docs/emoji-reaction.md): 30px rounded-full specimen pills (.ha-pill) pairing emoji glyphs with IBM Plex Mono tabular counts: off = 1px --ha-hair outline on archival paper; pressed = cad
+- [Empty State](docs/empty-state.md): Flat Swiss archival placeholder framed by a dashed hairline and 2px solid carbon crown rule, 39px circular .ha-orb icon badge, Archivo bold heading, 14px Inter 
+- [File Tree](docs/file-tree.md): 34px hairline-divided IBM Plex Mono specimen tree framed inside an .ha-specimen ledger with bracketed [+] / [-] folder markers.
+- [FloatingToc](docs/floating-toc.md): Sticky 1px hairline .ha-callout-plate specimen index rail: --ha-tray header with Index label over 34px hairline-divided links reversing solid carbon on ac
+- [HoloCard](docs/holo-card.md): Crisp flat .ha-callout-plate specimen sheet with 1px hairline border that tilts tautly toward the pointer with carbon and cadmium perimeter highlights.
+- [HoverCard](docs/hover-card.md): 2px carbon-crowned .ha-menu-panel preview sheet (304px wide, 18px padding) with crisp hairline frame and --ha-float elevation.
+- [InlineSelect](docs/inline-select.md): Sentence-embedded Swiss picker anchored by a crisp 1px ink underline that shifts cadmium yellow on hover or open, using .ha-focus outline and the standard .ha-m
+- [Input](docs/input.md): Flat 36px precision Swiss hairline field (.ha-rule-field): 2px micro-corner, pure card ground, refined 1px stone perimeter (--ha-ink-line) stepping to crisp car
+- [ItemCard](docs/item-card.md): Flat 2px carbon-crowned .ha-callout-plate specimen tile: 0px .ha-badge-cell media box, Archivo bold display title, 13px Inter description, and hairline-topped .
+- [Kanban](docs/kanban.md): Archival specimen lanes (.ha-callout-plate on --ha-tray stock) crowned by a 2px carbon top rule, hairline header strip with .ha-meta lane name and bracketed .ha
+- [Kbd](docs/kbd.md): Flat 20px Swiss specimen keycap (.ha-keycap): 2px micro-corner, 1px hairline frame, neutral stone surface, and crisp 11px IBM Plex Mono label.
+- [KPI](docs/kpi.md): Flat pure-card Swiss specimen metric tile (.ha-callout-plate): 1px neutral hairline border, calm mono label, 30px Archivo bold tabular numeral, and text-only mo
+- [Line Chart](docs/line-chart.md): Hand-written SVG Swiss technical plot anchored on a 1px hairline baseline with --ha-hair guides, 1.75px mitered series strokes, IBM Plex Mono tick numerals + ba
+- [List View](docs/list-view.md): Hairline-divided 42px specimen rows inside a 2px carbon-crowned .ha-callout-plate ledger.
+- [Map](docs/map.md): Swiss cartographic specimen plate: 72 × 32 land grid in --ha-well ink crossed by hairline equator and prime meridian guides, square-cut data markers (chart-1…5 
+- [Markdown](docs/markdown.md): Zero-dependency React renderer for assistant replies formatted in Swiss editorial specimen typography: 15px Inter body copy, tight Archivo bold headings, square
+- [NativeSelect](docs/native-select.md): Native browser <select> styled as a flat 1px hairline .ha-rule-field control (34px sm / 38px default, 2px micro-corner, 14px Inter copy) with a clean trailing c
+- [Navbar](docs/navbar.md): Flat 58px Swiss foundry header (--ha-nav-h) with crisp 1px neutral bottom hairline (--ha-hair), cadmium foundry square monogram + upright Archivo wordmark, 28px
+- [NumberStepper](docs/number-stepper.md): Square-cut 44px (sm 35px) 1px carbon-framed foundry counter crowned by a 1px hairline rule: --ha-tray −/+ actuator cells invert solid carbon on hover around a t
+- [Number Value](docs/number-value.md): Swiss ledger figure formatted with Intl.NumberFormat.formatToParts: integer digits align in .ha-num tabular columns, fractional digits drop into .ha-cents muted
+- [Pagination](docs/pagination.md): 1px hairline specimen folio bar prefixed by a clean Pg IBM Plex Mono marker and 35px square-cut hairline cells.
+- [Pressable Feedback](docs/pressable-feedback.md): Mechanical foundry detent (.ha-pressable): 1px vertical press shift + taut 0.985 scale on 120ms timing, paired with a square-cut cadmium wash expanding from the
+- [Progress](docs/progress.md): Flat 6px Swiss specimen gauge track (.ha-ruler subtle tick scale) with solid carbon indicator, calm sentence-case label, and tabular IBM Plex Mono readout.
+- [PromptInput](docs/prompt-input.md): Flat 2px .ha-composer specimen box (1px carbon ink border, 2px cadmium bottom focus rule): auto-growing 15px Inter textarea, hairline-divided toolbar with xs to
+- [PromptSuggestions](docs/prompt-suggestion.md): Starter prompts above an empty composer in Swiss specimen geometry: chips = 35px square-cut .ha-btn-outline buttons reversing carbon on hover; cards = two-colum
+- [Radar Chart](docs/radar-chart.md): Technical Swiss polygon web framed by a 1.25px carbon outer boundary, --ha-hair concentric guides, mitered chart-1…5 series polygons, square-cut vertex markers,
+- [Radial Chart](docs/radial-chart.md): Flat butt-capped Swiss calibration rings on --ha-well tracks framed by 1px hairline guide circles, with tight Archivo bold center readouts (.ha-display) and  IB
+- [Radio](docs/radio-cards.md): RadioGroupItem: 18px circular 1px ink ring; checked fills a 5px cadmium border around a carbon core.
+- [Rating](docs/rating.md): Crisp foundry rating strip: filled marks flood cadmium yellow (--primary) framed in a 1.5px carbon stroke for AAA legibility on archival paper; empty marks show
+- [Resizable](docs/resizable.md): Hairline-divided .ha-specimen split panes crowned by a 1px hairline rule; drag separators flash solid cadmium yellow on keyboard focus and active drag, with an 
+- [RichTextEditor](docs/rich-text-editor.md): Swiss specimen rich-text frame (.ha-specimen with crisp carbon border) topped by a hairline tray toolbar of square-cut 32px formatting buttons that reverse to c
+- [Segment](docs/segment.md): Flat 2px hairline segmented bar (.ha-index-bar) with calm 12px mono/sans cells; active cell flips to solid carbon ink.
+- [Select](docs/select.md): Flat 1px hairline .ha-rule-field trigger (34px sm / 38px default, 2px micro-corner, 14px copy) opening a crisp .ha-menu-panel with clean mono group labels, quie
+- [Sheet](docs/sheet.md): Square-cut edge specimen drawer (.ha-overlay, 0px corners, 1px ink frame) sliding from any screen edge.
+- [Sidebar](docs/sidebar.md): Flush 244px (--ha-rail-w) Swiss foundry index column bounded by a 1px neutral right hairline: 48px (--ha-win-h) header with flat cadmium monogram stamp, clean m
+- [Slider](docs/slider.md): 8px square-cut foundry gauge over .ha-ruler baseline ticks with solid carbon progress bar and 18px square cadmium thumb framed in 1px carbon ink.
+- [Sparkline](docs/sparkline.md): Axis-free Swiss trend hairline (1.5px mitered polyline, 35px height) seated on a 1px carbon baseline with a dashed ceiling hairline and a crisp square terminal 
+- [Stepper](docs/stepper.md): Horizontal Swiss foundry sequence framed on a 2px carbon-crowned hairline rail: 26px square-cut mono cells (01, 02, …) joined by 1px rules.
+- [Switch](docs/switch.md): Flat 40×22px Swiss precision toggle (sm 34×18px): 2px micro-corner, 1px hairline track (.ha-switch-track), zero shadow.
+- [Tabs](docs/tabs.md): default/line = calm 14px Swiss running tabs over a 1px neutral hairline rule with a crisp 1px solid carbon active bar (zero bottom 2px colored stripes; vertical
+- [TextShimmer / Skeleton](docs/text-shimmer.md): TextShimmer sweeps carbon contrast across  IBM Plex Mono status copy (.ha-meta); Skeleton prints a square-cut hairline-framed archival proof bar (.ha-shimmer) o
+- [Timeline](docs/timeline.md): Hairline-ruled foundry sequence log anchored by 8px square-cut markers: hollow 1px carbon squares for standard entries, solid cadmium yellow framed in carbon in
+- [Toast](docs/toast.md): 2px-radius .ha-menu-panel notification slip framed by a 1px horizontal semantic top rule (zero left bar), 28px square .ha-badge-cell icon tile, Archivo bold tit
+- [ToolCall](docs/tool-call.md): Collapsible 2px carbon-crowned .ha-callout-plate audit slip: 26px square .ha-badge-cell icon tile, bracketed IBM Plex Mono tool name, .ha-pill status badge, and
+- [Tooltip](docs/tooltip.md): Square-cut reversed carbon placard (.ha-plate, 0px corners, 11px IBM Plex Mono +0.04em) with a 6px carbon pointer diamond and compact inline Kbd badges.
+- [TrendChip](docs/trend-chip.md): 24px rounded-full .ha-pill tabular delta marker in IBM Plex Mono with crisp 1px semantic borders and archival status tints (--ha-ok-bg / --ha-err-bg / --ha-tray
+- [Widget](docs/widget.md): Flat 2px .ha-callout-plate specimen module crowned by a 2px carbon top rule, 54px (--ha-win-h) header strip with subtle window indicator dots on bordered header

@@ -1,0 +1,106 @@
+# Carbon Edge
+
+> UINice Open Design System (MIT): Swiss-industrial IBM Carbon v11 precision (锐蓝钢尺), 81 component files / 85 React components (Tailwind v4, Base UI, shadcn/ui-compatible), 4 templates. Read `README.md` first; the method is `../../SKILL.md`.
+
+## Start here
+
+- [README.md](README.md): the look, the five rules you never break, the component folder name (`carbon`).
+- [STYLE.md](STYLE.md): install steps, "Measured, not shadcn" IBM Carbon v11 table, full rule list, and 81-file component table.
+- [choose.md](choose.md): when to pick Carbon Edge, when not to, and situation → component rows.
+- [../../references/patterns.md](../../references/patterns.md): sign-in, empty state, filtered table, settings form, confirm delete — with code.
+
+## Templates
+
+- [templates/dashboard/page.tsx](templates/dashboard/page.tsx): Carbon UI Shell orders workbench — 48px Gray 100 global header, flush 256px left panel with 3px IBM Blue active rail, 3px-top-bar `.ce-tile-accent` KPI row, Content Switcher chart controls, and 48px-header Carbon Data Table with 64px split-footer New Order modal.
+- [templates/assistant/page.tsx](templates/assistant/page.tsx): Carbon AI workspace — 48px global shell header, flush 256px conversation index with 3px blue selection rail, hairline-separated user/assistant log, structured `ToolCall` and `ChainOfThought` disclosures, and bottom-bordered `.ce-field` prompt composer.
+- [templates/settings/page.tsx](templates/settings/page.tsx): Carbon configuration sheet — UI Shell frame, 1px-ruled two-column form sections, 40px `.ce-field` bottom-bordered inputs, selectable `.ce-tile` RadioCards, 48×24px Carbon Toggles, 3px-red-bar danger Alert, and 64px split-footer confirmation Dialog.
+- [templates/landing/page.tsx](templates/landing/page.tsx): IBM Carbon product showcase — 48px Gray 100 global Navbar, 54px IBM Plex Sans Light expressive hero with 48px primary/secondary CTAs, hairline 1px-divided architectural grid of live Data Table, Progress Timeline, KPI Sparkline, AI Assistant, and Gray 100 CodeBlock.
+
+## Styles
+
+- [styles/carbon/tokens.css](styles/carbon/tokens.css): IBM Carbon v11 layered neutrals (`--ce-layer-01/02/03`), measured `--ce-ctl-*` / `--ce-row-*` / `--ce-shell-h` / `--ce-rail-w`, IBM Blue `#0f62fe`, Gray 80 `#393939`, bundled IBM Plex Sans + IBM Plex Mono fonts, light + dark.
+- [styles/carbon/signature.css](styles/carbon/signature.css): `.ce-primary` `.ce-secondary` `.ce-tertiary` `.ce-danger` `.ce-ghost` `.ce-focus` `.ce-field` `.ce-check-box` `.ce-switcher` `.ce-switcher-item` `.ce-tile` `.ce-tile-raised` `.ce-tile-accent` `.ce-tile-click` `.ce-shell-header` `.ce-shell-link` `.ce-shell-nav` `.ce-nav-active` `.ce-tree-active` `.ce-tab-line` `.ce-tab-contained` `.ce-table-head` `.ce-table-batch` `.ce-tag` `.ce-notice` `.ce-notice-hc` `.ce-float` `.ce-modal-footer` `.ce-step-rail` `.ce-display` `.ce-heading` `.ce-label` `.ce-meta` `.ce-num` `.ce-cents` `.ce-motion`.
+
+## Components
+
+- [ActionBar](docs/action-bar.md): Measured IBM Carbon v11 solid IBM Blue batch-action toolbar (.ce-table-batch): 48px tall, 0px sharp corners, white ink with measured 0 2px 6px rgba(0,0,0,0.3) d
+- [Agenda](docs/agenda.md): Measured IBM Carbon v11 chronological schedule: 1px rule-divided day sections with 16px SemiBold headers, Carbon Blue pill "Today" tag, monospace tabular time r
+- [Alert](docs/alert.md): Measured IBM Carbon v11 Inline Notification (.ce-notice): 0px sharp corners, 48px minimum height, 3px solid semantic top accent bar with 1px structural border, 
+- [AppLayout](docs/app-layout.md): Measured IBM Carbon v11 UI Shell layout: flush 256px left panel (.ce-shell-nav) docked edge-to-edge against the main workspace with 1px structural rules and zer
+- [Area Chart](docs/area-chart.md): Single-series IBM Carbon area plot: crisp 2px mitered IBM Blue (--chart-1) line over a flat-to-transparent tint fill, 1px structural gridlines, and 12px IBM Ple
+- [Avatar](docs/avatar.md): Circular 24/32/40px identity badge on Carbon Gray 80 (#393939) or IBM Blue (`ink`) surface with crisp 12px mono-aligned initials and zero drop shadow.
+- [Badge](docs/badge.md): Sharp 0px IBM Carbon status tag (.ce-tag): 24px height, 8px horizontal padding, 12px/16px Regular +0.32px tracking.
+- [Bar Chart](docs/bar-chart.md): Swiss-industrial IBM Carbon bar chart: strictly 0px razor-sharp rectangular columns, 1px horizontal --ce-rule gridlines above a 1px --ce-rule-strong baseline, C
+- [Breadcrumb](docs/breadcrumb.md): Measured IBM Carbon v11 breadcrumb trail: 18px line height, 14px Regular +0.16px links in IBM Blue (--ce-brand-text) with 8px gap `/` separators and foreground 
+- [Button](docs/button.md): 0px razor-sharp Carbon v11 button on the measured 24/32/40/48px scale (default 40px, 16px horizontal padding, 14px/18px Regular +0.16px tracking).
+- [Card](docs/card.md): Carbon v11 flat 0px architectural Tile (.ce-tile-raised) with zero drop shadows, 1px structural border, and 16px measured internal padding (sm 12px).
+- [Carousel](docs/carousel.md): Native CSS scroll-snap carousel in IBM Carbon v11 geometry: 0px sharp viewport with 2px solid focus outline, 32px/40px square Carbon Gray 80 arrow keys, and fla
+- [Cell](docs/cell.md): Measured IBM Carbon v11 Contained List settings group: 0px sharp .ce-tile container bordered by 1px rules, 56px minimum row height with 16px side padding, 48x24
+- [ChainOfThought](docs/chain-of-thought.md): Collapsible IBM Carbon reasoning trace under a 32px sharp trigger (`h-(--ce-ctl-sm)` with `.ce-focus` 2px inset outline).
+- [Chart Tooltip](docs/chart-tooltip.md): Measured IBM Carbon v11 floating data readout (.ce-float): 0px sharp card crowned with a 2px IBM Blue top border, 0 2px 6px rgba(0,0,0,0.3) drop shadow, sharp s
+- [ChatAttachment](docs/chat-attachment.md): Sharp 0px Carbon file attachment tile (`48px` height `.ce-tile-raised` chip with 1px `--ce-rule` border, or `64px` square image tile).
+- [ChatConversation](docs/chat-conversation.md): Scrolling message log with `.ce-focus` keyboard focus outline and auto-stick to the latest message while streaming.
+- [ChatList](docs/chat-list.md): IBM Carbon side-nav conversation history.
+- [ChatLoader](docs/chat-loader.md): Live-region assistant progress indicator built with sharp 0px Carbon geometry: dots    three 6px square IBM Blue blocks pulsing in sequence shimmer sparkle + sh
+- [ChatMessage](docs/chat-message.md): Sharp 0px Carbon conversation blocks (zero corner tucking, zero bubble radius): `from="user"` aligns right on `--ce-brand-tint` with a 3px right IBM Blue rail (
+- [ChatSource](docs/chat-source.md): Citations in Carbon Edge grammar: `chip` uses Carbon's 24px pill Tag shape (`.ce-tag`, one of the few rounded-full forms in Carbon) with a crisp domain monogram
+- [CheckboxButtonGroup](docs/checkbox-button-group.md): Multi-select rendered as 0px Carbon selectable tiles (.ce-tile-click) or 40px flush-bordered filter buttons.
+- [Checkbox](docs/checkbox.md): Measured IBM Carbon v11 16x16px razor-sharp 0px square checkbox (.ce-check-box): 1px foreground ink border when unchecked, solid foreground ink fill with invers
+- [CodeBlock](docs/code-block.md): IBM Carbon Gray 100 (`--ce-code-bg` #161616) sharp 0px code snippet container in both light and dark modes, crowned with a 2px IBM Blue top rail (`border-t-2 bo
+- [Command](docs/command.md): Measured IBM Carbon v11 command palette (.ce-float): 0px sharp container with 48px bottom-bordered .ce-field search bar, flush 40px action rows (16px padding), 
+- [Composed Chart](docs/composed-chart.md): Dual-axis IBM Carbon bar-and-line plot: 0px sharp rectangular bars, 2px mitered strokes, square point markers, 1px --ce-rule gridlines, 12px IBM Plex Mono axes,
+- [ContextMenu](docs/context-menu.md): Right-click IBM Carbon v11 floating menu (.ce-float): 0px sharp corners, measured 0 2px 6px rgba(0,0,0,0.3) drop shadow, flush 40px rows with 16px side padding,
+- [DataGrid](docs/data-grid.md): Measured IBM Carbon v11 structured Data Table with sortable 48px #e0e0e0 headers, sharp 16px ink row checkboxes, Carbon's solid IBM Blue 48px batch-action bar (
+- [Table](docs/data-table.md): Measured IBM Carbon v11 Data Table: 48px solid #e0e0e0 / #393939 header band (.ce-table-head, 14px/18px SemiBold), 48px layer-01 data rows with 16px horizontal 
+- [Dialog](docs/dialog.md): Measured IBM Carbon v11 Modal (.ce-float): 0px sharp corners, 640px default width (sm 480px, lg 768px), layer-01 body with 16px padding, 48px top-right close ke
+- [Donut Chart](docs/donut-chart.md): Flat IBM Carbon categorical ring in --chart-1…5 order over a --ce-rule base ring, IBM Plex Light center total (.ce-display .ce-num), and 0px square-key ChartLeg
+- [DropZone](docs/drop-zone.md): Measured IBM Carbon v11 File Uploader Drop Container: 96px minimum height, 0px sharp corners, 1px dashed Gray 50 border (--ce-field-line), 16px internal padding
+- [DropdownMenu](docs/dropdown-menu.md): Measured IBM Carbon v11 Menu (.ce-float): 0px sharp floating list with 0 2px 6px rgba(0,0,0,0.3) shadow, flush 40px rows (16px horizontal padding, 14px/18px +0.
+- [Emoji Picker](docs/emoji-picker.md): Sharp 0px Carbon floating picker (`.ce-float` with `shadow-ce-float` and 2px IBM Blue top accent): 32px bottom-bordered `.ce-field` search bar, 32px category st
+- [Emoji Reaction](docs/emoji-reaction.md): Pill Tag reaction chips (`.ce-tag` geometry, `24px`/`28px` height) with tabular count (`ce-meta`) and `aria-pressed` toggle state.
+- [Empty State](docs/empty-state.md): Flat 0px IBM Carbon layer-01 empty panel (.ce-tile) with 1px structural border, 48px square icon tile, 20px/28px Carbon heading-03 title, 14px secondary line, a
+- [File Tree](docs/file-tree.md): Measured IBM Carbon v11 Tree View: 32px rows (14px/18px +0.16px, 16px per depth indent), 0px sharp corners, layer-hover highlight, and Blue 10 tinted fill + 1px
+- [FloatingToc](docs/floating-toc.md): Sticky IBM Carbon v11 section outline: 32px flush rows where the active section takes Blue 10 tinted fill + 1px perimeter frame + semibold IBM Blue ink (.ce-nav
+- [HoloCard](docs/holo-card.md): 0px razor-sharp Carbon Tile (.ce-tile-raised) crowned with a 3px IBM Blue top rail that tilts subtly toward the pointer with a machined neutral specular sheen.
+- [HoverCard](docs/hover-card.md): Measured IBM Carbon v11 Popover preview (.ce-float): 0px sharp 288px floating sheet with 16px internal padding, 1px structural border, and measured 0 2px 6px rg
+- [InlineSelect](docs/inline-select.md): Inline IBM Carbon sentence-flow select: 0px sharp trigger with 1px solid bottom rule, IBM Blue ink on hover/open, 2px solid inset focus outline, opening the sha
+- [Input](docs/input.md): Measured IBM Carbon v11 bottom-bordered layer field (.ce-field): 40px tall, 0px sharp corners, 16px horizontal padding, Gray 10 (#f4f4f4 / #262626) fill with 1p
+- [ItemCard](docs/item-card.md): Measured IBM Carbon v11 Tile / Contained List item: 0px sharp .ce-tile surface with 16px internal padding, 1px structural rules, 16px SemiBold title, 12px mono 
+- [Kanban](docs/kanban.md): 0px sharp IBM Carbon status lanes (.ce-tile with 2px top structural rule, 16px gutter) holding layer-02 .ce-tile-raised cards accented with a 2px IBM Blue top r
+- [Kbd](docs/kbd.md): Carbon Edge · 0px sharp Carbon monospace key cap (12px/16px +0.32px) with 1px subtle border on layer-02.
+- [KPI](docs/kpi.md): Measured IBM Carbon v11 metric Tile: 0px sharp neutral layer surface with 1px structural border, 16px internal padding, 12px mono code-01 label, 32px/40px IBM P
+- [Line Chart](docs/line-chart.md): Swiss-industrial IBM Carbon line plot: crisp 2px mitered SVG polylines in --chart-1…5 order, 1px --ce-rule gridlines over a --ce-rule-strong baseline, 12px IBM 
+- [List View](docs/list-view.md): Measured IBM Carbon v11 Contained List: flush 40px minimum-height rows (16px side padding) separated by 1px bottom structural hairlines (--ce-rule); active row 
+- [Map](docs/map.md): 72 × 32 dot-matrix world map rendered as a single SVG path on a flat Carbon surface (`--ce-rule-subtle` landmass dots).
+- [Markdown](docs/markdown.md): Zero-dependency React Markdown renderer formatted to IBM Carbon productive typography: 14px/20px IBM Plex Sans body (`tracking-[0.16px]`), `20px`/`16px`/`14px` 
+- [NativeSelect](docs/native-select.md): Native browser <select> styled as a measured IBM Carbon v11 bottom-bordered layer field (.ce-field): 40px default / 32px sm height, 0px corners, 16px left paddi
+- [Navbar](docs/navbar.md): Measured 48px IBM Carbon v11 UI Shell Header (.ce-shell-header) in Carbon Gray 100 (#161616) with 1px Gray 80 bottom divider, full-height 48px navigation links 
+- [NumberStepper](docs/number-stepper.md): Measured IBM Carbon v11 Number Input (.ce-field): 40px default / 32px sm bottom-bordered layer field with left-aligned tabular value and right-docked square − /
+- [Number Value](docs/number-value.md): Tabular IBM Carbon numeric readout (.ce-num) formatted via Intl.NumberFormat (number, currency, percent, compact, unit) with optional IBM Plex Mono lock (`mono`
+- [Pagination](docs/pagination.md): Measured IBM Carbon v11 Pagination strip: 0px razor-sharp 40px page cells separated by 1px vertical rules with tabular mono figures; active page locks to select
+- [Pressable Feedback](docs/pressable-feedback.md): Crisp IBM Carbon tactile feedback wrapper: productive-motion (`110ms`) subtle mechanical detent (`scale` defaults to `0.99`) and a fast neutral ink flash (`--ce
+- [Progress](docs/progress.md): Measured IBM Carbon v11 Progress Bar: 8px razor-sharp 0px track (--ce-rule), flat IBM Blue (#0f62fe) fill bar, 8px vertical gap, 14px/18px label, and 12px mono 
+- [PromptInput](docs/prompt-input.md): IBM Carbon bottom-bordered `.ce-field` chat composer (`p-4`, `border-b border-(--ce-field-line)`, crisp 2px inset `--ce-focus` outline) with an auto-growing 14p
+- [PromptSuggestions](docs/prompt-suggestion.md): Starter prompts above an empty composer in sharp 0px Carbon geometry: `chips` renders 32px sharp 0px bordered prompt buttons (`h-(--ce-ctl-sm) px-4`, flat `--ce
+- [Radar Chart](docs/radar-chart.md): Multi-axis IBM Carbon radar plot: 1px --ce-rule polygon rings and radial spokes, 2px mitered series overlays in --chart-1…5, sharp square vertex markers, 12px I
+- [Radial Chart](docs/radial-chart.md): Square-cut IBM Carbon concentric progress rings and half-gauge: flat butt-ended arcs over --ce-rule tracks in --chart-1…5 order, IBM Plex Light center figure (.
+- [Radio](docs/radio-cards.md): Measured IBM Carbon v11 Radio & Selectable Tile: 18px foreground-bordered circle whose checked state draws a centered solid ink dot; RadioCardItem renders a 0px
+- [Rating](docs/rating.md): Five crisp rating cells: filled stars lock to IBM Blue (--ce-brand), unselected stars rest in Carbon Gray 30 (--ce-rule-subtle), each focusable star uses Carbon
+- [Resizable](docs/resizable.md): Sharp 0px architectural split panes separated by a 1px `--ce-rule` hairline that highlights in IBM Blue (`--ce-brand`) on hover, keyboard focus, or drag.
+- [RichTextEditor](docs/rich-text-editor.md): Sharp 0px IBM Carbon bottom-bordered `.ce-field` rich-text surface (`border border-(--ce-rule) border-b-(--ce-field-line)`) with a 40px `--ce-layer-02` formatti
+- [Segment](docs/segment.md): Measured IBM Carbon v11 Content Switcher (.ce-switcher): 0px sharp 1px inverse-ink frame (#161616 light / #f4f4f4 dark), 40px default / 32px sm height, 16px sid
+- [Select](docs/select.md): Measured IBM Carbon v11 Dropdown (.ce-field + .ce-float): 40px default / 32px sm bottom-bordered filled trigger (16px padding, 0px corners, 2px solid focus outl
+- [Sheet](docs/sheet.md): Measured IBM Carbon v11 edge-docked slide-over panel (.ce-float): strictly 0px razor-sharp corners on every edge, 1px structural border, 48px square top-right c
+- [Sidebar](docs/sidebar.md): Measured IBM Carbon v11 UI Shell Left Panel (.ce-shell-nav): flush 256px column with 1px right rule, 32px full-bleed navigation rows (16px horizontal padding), 
+- [Slider](docs/slider.md): Measured IBM Carbon v11 Slider: razor-thin 2px sharp track (--ce-rule-subtle), 2px solid foreground ink active bar, 14px solid ink circular thumb with 2px IBM B
+- [Sparkline](docs/sparkline.md): Inline IBM Carbon trend line: crisp 1.5px mitered polyline with a square terminal endpoint marker in Carbon Green (--ce-success), Carbon Red (--ce-danger), or n
+- [Stepper](docs/stepper.md): Measured IBM Carbon v11 Progress Indicator (.ce-step-rail): equal-width steps topped by a continuous 2px horizontal rail (IBM Blue for completed/current, Gray 3
+- [Switch](docs/switch.md): Measured IBM Carbon v11 Toggle: 48x24px pill (sm 32x16px) with exact 3px inner padding, 18px (sm 10px) white circular thumb, Gray 50 (#8d8d8d) off track, Carbon
+- [Tabs](docs/tabs.md): Measured IBM Carbon v11 Tabs: default/line = 40px flush tabs with 2px bottom baseline and sliding 2px IBM Blue indicator; well = Carbon Contained Tabs (48px tal
+- [TextShimmer / Skeleton](docs/text-shimmer.md): TextShimmer sweeps Carbon ink over live status copy (`.ce-shimmer-text`, 12px/14px IBM Plex Sans); Skeleton renders a razor-sharp 0px Carbon placeholder block (
+- [Timeline](docs/timeline.md): Structured IBM Carbon chronological audit log: 1px `--ce-rule` horizontal row dividers, zero status dots, zero vertical left bars.
+- [Toast](docs/toast.md): Measured IBM Carbon v11 High-Contrast Toast Notification (.ce-notice-hc): 0px sharp 360px charcoal sheet (#393939 light / #f4f4f4 dark), 3px semantic top bar (B
+- [ToolCall](docs/tool-call.md): Collapsible IBM Carbon tool-execution tile crowned with a 2px top status rail (`--ce-brand` when running/done, `destructive` on error) and a 40px header (`h-(--
+- [Tooltip](docs/tooltip.md): Measured IBM Carbon v11 high-contrast tooltip: inverted Gray 80 (#393939 light / #f4f4f4 dark), 2px crisp micro-corner, 16px horizontal padding, 12px/16px +0.32
+- [TrendChip](docs/trend-chip.md): Measured IBM Carbon v11 24px pill delta tag (.ce-tag): Carbon Green tag for positive trends, Carbon Red tag for negative, Cool Gray for flat, paired with tabula
+- [Widget](docs/widget.md): Architectural IBM Carbon dashboard panel (`.ce-tile`, 0px sharp corners, 1px `--ce-rule` hairline, zero drop shadow) with a 48px (`min-h-(--ce-ctl-lg)`) header 

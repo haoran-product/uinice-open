@@ -1,0 +1,344 @@
+/*
+ * Helve Foundry · tokens (v3 · Modern Flat Swiss Type Specimen)
+ *
+ * Archival crisp white canvas (#f8f8f6), pure white specimen sheets (#ffffff),
+ * refined 1px neutral Swiss hairlines (#e0e0d8 / #c2c2b8), stark carbon ink (#0d0d0d),
+ * and flat cadmium cobalt-yellow focal anchor (#e5b800) with AAA carbon ink (#0d0d0d, 10.6:1).
+ * Dark mode flips to a pitch-black type bench (#0b0b0a / #141412) with bright
+ * cadmium yellow (#f5c816) and deep carbon text (12.4:1 AAA).
+ *
+ * Calibrated flat Swiss specimen scale: 28/34/40/46/54px control ladder, 58px navbar,
+ * 48px specimen bar, 244px flush rail, 42px ledger rows, 2px micro-cut controls, 4px sheets,
+ * monochrome carbon-to-stone charts with single cadmium focal highlight, zero heavy shadows.
+ */
+
+@font-face {
+  font-family: "Archivo Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/Archivo-Variable-latin.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/Inter-Variable-latin.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/IBMPlexMono-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/IBMPlexMono-500-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/IBMPlexMono-600-latin.woff2") format("woff2");
+}
+
+html:root {
+  color-scheme: light;
+
+  /* ── core semantic variables (shadcn/ui compatible) ── */
+  --background: #f8f8f6;
+  --foreground: #0d0d0d;
+  --card: #ffffff;
+  --card-foreground: #0d0d0d;
+  --popover: #ffffff;
+  --popover-foreground: #0d0d0d;
+  --primary: #e5b800;
+  --primary-foreground: #0d0d0d;
+  --secondary: #f0f0ea;
+  --secondary-foreground: #0d0d0d;
+  --muted: #f0f0ea;
+  --muted-foreground: #555550;
+  --accent: #fcf5d4;
+  --accent-foreground: #473700;
+  --destructive: #c81e1e;
+  --border: #e0e0d8;
+  --input: #c2c2b8;
+  --ring: #e5b800;
+  --chart-1: #0d0d0d;
+  --chart-2: #e5b800;
+  --chart-3: #555550;
+  --chart-4: #8c8c84;
+  --chart-5: #c8c8be;
+  --radius: 0.125rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0d0d0d;
+  --sidebar-primary: #e5b800;
+  --sidebar-primary-foreground: #0d0d0d;
+  --sidebar-accent: #fcf5d4;
+  --sidebar-accent-foreground: #0d0d0d;
+  --sidebar-border: #e0e0d8;
+  --sidebar-ring: #e5b800;
+  --font-sans: var(--ha-sans);
+
+  /* ── calibrated modern Swiss specimen dimensions ── */
+  --ha-ctl-xs: 28px;
+  --ha-ctl-sm: 34px;
+  --ha-ctl-md: 40px;
+  --ha-ctl-lg: 46px;
+  --ha-ctl-xl: 54px;
+  --ha-icon-orb: 36px;
+  --ha-nav-h: 58px;
+  --ha-win-h: 48px;
+  --ha-row-h: 42px;
+  --ha-rail-w: 244px;
+  --ha-card-r: 4px;
+  --ha-ctl-r: 2px;
+
+  /* ── typography stacks ── */
+  --ha-display: "Archivo Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --ha-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --ha-mono: "IBM Plex Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ── foundry ink, paper & cadmium tokens ── */
+  --ha-brand: #e5b800;
+  --ha-brand-text: #6b5400;
+  --ha-cadmium-hover: #d4aa00;
+  --ha-cadmium-active: #c29b00;
+  --ha-cadmium-line: #e5b800;
+  --ha-spark: #e5b800;
+  --ha-spark-text: #6b5400;
+
+  /* ── flat button tonal ladder ── */
+  --ha-ink-hover: #242421;
+  --ha-ink-active: #000000;
+  --ha-sec-border: #dcdcd4;
+  --ha-sec-hover: #e6e6de;
+  --ha-sec-active: #dcdcd3;
+  --ha-outline-hover: #8f8f86;
+
+  --ha-wash: #fcf5d4;
+  --ha-wash-hover: #f6e7a2;
+  --ha-wash-ink: #473700;
+
+  --ha-paper: #ffffff;
+  --ha-tray: #f0f0ea;
+  --ha-well: #e8e8e0;
+  --ha-dim: #707069;
+  --ha-hair: #e0e0d8;
+  --ha-ink-line: #c2c2b8;
+
+  /* ── inverted carbon plate (tooltips / code badges) ── */
+  --ha-plate-bg: #141412;
+  --ha-plate-ink: #ffffff;
+  --ha-plate-dim: #b8b8b0;
+
+  /* ── semantic inks & restrained archival tints ── */
+  --ha-success: #166534;
+  --ha-ok-bg: #edf7f0;
+  --ha-warning: #8a5a00;
+  --ha-warn-bg: #fbf4e2;
+  --ha-err-bg: #fcecec;
+  --ha-err-fill: #c81e1e;
+  --ha-err-hover: #ad1919;
+  --ha-err-active: #921414;
+
+  /* ── toggle & restrained overlay elevation ── */
+  --ha-toggle-track: #e0e0d8;
+  --ha-toggle-knob: #ffffff;
+  --ha-float: 0 6px 20px rgb(13 13 13 / 0.08);
+  --ha-backdrop: rgb(13 13 13 / 0.42);
+
+  /* ── code specimen ── */
+  --ha-code-bg: #f3f3ee;
+  --ha-code-fg: #0d0d0d;
+  --ha-code-dim: #555550;
+  --ha-code-add: #166534;
+  --ha-code-del: #c81e1e;
+  --ha-code-key: #6b5400;
+
+  /* ── motion ── */
+  --ha-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ha-quick: 110ms;
+  --ha-medium: 180ms;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --background: #0b0b0a;
+  --foreground: #f5f5f0;
+  --card: #141412;
+  --card-foreground: #f5f5f0;
+  --popover: #161614;
+  --popover-foreground: #f5f5f0;
+  --primary: #f5c816;
+  --primary-foreground: #0b0b0a;
+  --secondary: #1f1f1c;
+  --secondary-foreground: #f5f5f0;
+  --muted: #1f1f1c;
+  --muted-foreground: #9e9e96;
+  --accent: #2b250b;
+  --accent-foreground: #fde047;
+  --destructive: #f87171;
+  --border: #292925;
+  --input: #3f3f39;
+  --ring: #f5c816;
+  --chart-1: #f5f5f0;
+  --chart-2: #f5c816;
+  --chart-3: #9e9e96;
+  --chart-4: #6e6e67;
+  --chart-5: #3f3f39;
+  --sidebar: #121210;
+  --sidebar-foreground: #f5f5f0;
+  --sidebar-primary: #f5c816;
+  --sidebar-primary-foreground: #0b0b0a;
+  --sidebar-accent: #2b250b;
+  --sidebar-accent-foreground: #f5f5f0;
+  --sidebar-border: #292925;
+  --sidebar-ring: #f5c816;
+
+  --ha-brand: #f5c816;
+  --ha-brand-text: #f5c816;
+  --ha-cadmium-hover: #ffd43b;
+  --ha-cadmium-active: #e5b800;
+  --ha-cadmium-line: #f5c816;
+  --ha-spark: #f5c816;
+  --ha-spark-text: #f5c816;
+
+  --ha-ink-hover: #ffffff;
+  --ha-ink-active: #e0e0d8;
+  --ha-sec-border: #30302b;
+  --ha-sec-hover: #2a2a26;
+  --ha-sec-active: #33332e;
+  --ha-outline-hover: #5e5e56;
+
+  --ha-wash: #2b250b;
+  --ha-wash-hover: #3b320f;
+  --ha-wash-ink: #fde047;
+
+  --ha-paper: #141412;
+  --ha-tray: #1f1f1c;
+  --ha-well: #282824;
+  --ha-dim: #7c7c74;
+  --ha-hair: #292925;
+  --ha-ink-line: #3f3f39;
+
+  --ha-plate-bg: #1b1b18;
+  --ha-plate-ink: #f5f5f0;
+  --ha-plate-dim: #a8a8a0;
+
+  --ha-success: #4ade80;
+  --ha-ok-bg: #11291b;
+  --ha-warning: #fbbf24;
+  --ha-warn-bg: #2e240c;
+  --ha-err-bg: #321517;
+  --ha-err-fill: #dc2626;
+  --ha-err-hover: #ef4444;
+  --ha-err-active: #b91c1c;
+
+  --ha-toggle-track: #2b2b27;
+  --ha-toggle-knob: #f5f5f0;
+  --ha-float: 0 8px 24px rgb(0 0 0 / 0.56);
+  --ha-backdrop: rgb(0 0 0 / 0.68);
+
+  --ha-code-bg: #191916;
+  --ha-code-fg: #f5f5f0;
+  --ha-code-dim: #9e9e96;
+  --ha-code-add: #4ade80;
+  --ha-code-del: #fca5a5;
+  --ha-code-key: #f5c816;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-brand: var(--ha-brand);
+  --color-brand-text: var(--ha-brand-text);
+  --color-spark: var(--ha-spark);
+  --color-spark-text: var(--ha-spark-text);
+  --color-wash: var(--ha-wash);
+  --color-wash-hover: var(--ha-wash-hover);
+  --color-wash-ink: var(--ha-wash-ink);
+  --color-paper: var(--ha-paper);
+  --color-tray: var(--ha-tray);
+  --color-well: var(--ha-well);
+  --color-dim: var(--ha-dim);
+  --color-hair: var(--ha-hair);
+  --color-ink-line: var(--ha-ink-line);
+  --color-success: var(--ha-success);
+  --color-warning: var(--ha-warning);
+
+  --font-ha-display: var(--ha-display);
+  --font-ha-sans: var(--ha-sans);
+  --font-ha-mono: var(--ha-mono);
+  --font-sans: var(--ha-sans);
+  --font-display: var(--ha-display);
+  --font-mono: var(--ha-mono);
+
+  --shadow-ha-float: var(--ha-float);
+  --ease-ha: var(--ha-ease);
+
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+}
+
+@layer base {
+  * {
+    border-color: var(--ha-hair);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--ha-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    font-feature-settings: "tnum" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--ha-display);
+    font-style: normal;
+  }
+}

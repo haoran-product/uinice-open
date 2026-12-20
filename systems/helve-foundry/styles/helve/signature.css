@@ -1,0 +1,851 @@
+/*
+ * Helve Foundry · signature classes (v3 · Modern Flat Swiss Type Specimen)
+ *
+ * Contemporary Swiss type foundry craft:
+ * - Completely flat surfaces with refined 1px neutral hairlines (--ha-hair / --ha-ink-line).
+ * - Five-tier flat button hierarchy: Primary (carbon solid / cadmium focal), Secondary (stone solid + 1px hairline),
+ *   Outline (transparent + 1px neutral border), Ghost (typographic), Destructive (flat crimson).
+ * - Zero thick drop shadows, zero left vertical accent bars, zero bottom 2px colored lines,
+ *   zero colored status dots, zero frosted blur, zero gradients, zero bracketed all-caps noise.
+ */
+
+@layer components {
+  /* ── typographic marks ──────────────────────────────────── */
+  .ha-display {
+    font-family: var(--ha-display);
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+  }
+
+  .ha-split-head {
+    font-family: var(--ha-display);
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    line-height: 1.06;
+    color: var(--foreground);
+  }
+  .ha-split-head > [data-tone="muted"] {
+    color: var(--muted-foreground);
+  }
+
+  .ha-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--ha-mono);
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    color: var(--muted-foreground);
+  }
+
+  .ha-index-focal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    min-width: 22px;
+    padding: 0 5px;
+    border-radius: var(--ha-ctl-r);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    font-family: var(--ha-mono);
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ha-meta {
+    font-family: var(--ha-mono);
+    font-size: 11.5px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ha-num,
+  .ha-tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  .ha-hair-b,
+  .ha-foundry-rule {
+    border-bottom: 1px solid var(--ha-hair);
+  }
+
+  .ha-specimen-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--ha-hair);
+    background-color: var(--ha-tray);
+    font-family: var(--ha-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+
+  .ha-metric-value {
+    font-family: var(--ha-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* ── flat Swiss control primitives ─────────────────────── */
+  .ha-switch-track {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    cursor: pointer;
+    border-radius: var(--ha-ctl-r);
+    border: 1px solid var(--ha-ink-line);
+    padding: 2px;
+    background-color: var(--ha-toggle-track);
+    transition: background-color var(--ha-quick) var(--ha-ease), border-color var(--ha-quick) var(--ha-ease);
+  }
+  .ha-switch-track[data-checked] {
+    background-color: var(--primary);
+    border-color: transparent;
+  }
+  .ha-switch-knob {
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    border-radius: 1px;
+    background-color: var(--foreground);
+    transition: translate var(--ha-quick) var(--ha-ease), background-color var(--ha-quick) var(--ha-ease);
+  }
+  .ha-switch-knob[data-checked] {
+    background-color: var(--primary-foreground);
+  }
+
+  .ha-slider-rail {
+    position: relative;
+    flex-grow: 1;
+    border-radius: var(--ha-ctl-r);
+    border: 1px solid var(--ha-hair);
+    background-color: var(--ha-well);
+    user-select: none;
+  }
+  .ha-slider-knob {
+    position: relative;
+    display: grid;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    cursor: grab;
+    place-items: center;
+    border-radius: var(--ha-ctl-r);
+    border: 1px solid var(--ha-ink-line);
+    background-color: var(--card);
+    transition: border-color var(--ha-quick) var(--ha-ease);
+  }
+  .ha-slider-knob:hover {
+    border-color: var(--foreground);
+  }
+
+  .ha-progress-rail {
+    position: relative;
+    display: block;
+    height: 5px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--ha-ctl-r);
+    background-color: var(--ha-well);
+  }
+  .ha-progress-fill {
+    display: block;
+    height: 100%;
+    border-radius: 1px;
+    background-color: var(--foreground);
+    transition: width var(--ha-medium) var(--ha-ease);
+  }
+
+  .ha-tooltip-plate {
+    position: relative;
+    z-index: 50;
+    display: inline-flex;
+    width: fit-content;
+    max-width: 280px;
+    align-items: center;
+    gap: 8px;
+    border-radius: var(--ha-ctl-r);
+    background-color: var(--ha-plate-bg);
+    padding: 5px 10px;
+    font-family: var(--ha-mono);
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 500;
+    color: var(--ha-plate-ink);
+    box-shadow: var(--ha-float);
+  }
+
+  .ha-toast-slip {
+    border-radius: var(--ha-card-r);
+    border: 1px solid var(--ha-ink-line);
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: var(--ha-float);
+  }
+
+  .ha-sheet-frame {
+    position: fixed;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--ha-ink-line);
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    font-family: var(--ha-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    box-shadow: var(--ha-float);
+    outline: none;
+  }
+
+  .ha-card-sheet {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--ha-card-r);
+    border: 1px solid var(--ha-hair);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .ha-select-option {
+    position: relative;
+    display: flex;
+    min-height: 34px;
+    width: 100%;
+    cursor: pointer;
+    align-items: center;
+    gap: 8px;
+    border-radius: var(--ha-ctl-r);
+    padding: 6px 32px 6px 10px;
+    font-size: 13.5px;
+    line-height: 1;
+    color: var(--foreground);
+    outline: none;
+    user-select: none;
+    transition: background-color var(--ha-quick) var(--ha-ease);
+  }
+  .ha-select-option[data-highlighted] {
+    background-color: var(--ha-tray);
+  }
+  .ha-select-option[data-selected] {
+    background-color: var(--ha-wash);
+    font-weight: 600;
+    color: var(--ha-wash-ink);
+  }
+  .ha-select-option[data-selected][data-highlighted] {
+    background-color: var(--ha-wash-hover);
+  }
+
+  .ha-radio-slip {
+    display: flex;
+    cursor: pointer;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--ha-card-r);
+    border: 1px solid var(--ha-hair);
+    background-color: var(--card);
+    font-size: 14px;
+    line-height: 1;
+    user-select: none;
+    transition: border-color var(--ha-quick) var(--ha-ease), background-color var(--ha-quick) var(--ha-ease);
+  }
+  .ha-radio-slip:hover {
+    border-color: var(--ha-ink-line);
+  }
+  .ha-radio-slip:has([data-checked]) {
+    border-color: var(--foreground);
+    background-color: var(--ha-wash);
+    color: var(--ha-wash-ink);
+  }
+
+  .ha-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--ha-hair);
+    background-color: var(--ha-tray);
+  }
+
+  .ha-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--ha-hair);
+    border-radius: var(--ha-ctl-r);
+    background-color: var(--ha-tray);
+    color: var(--foreground);
+    font-family: var(--ha-mono);
+    font-size: 11.5px;
+    line-height: 1;
+    font-weight: 500;
+  }
+
+  .ha-cents {
+    color: var(--muted-foreground);
+    font-weight: inherit;
+  }
+
+  .ha-ticker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--ha-display);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  /* ── surfaces & structural frames ───────────────────────── */
+  .ha-specimen {
+    position: relative;
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--ha-hair);
+    border-radius: var(--ha-card-r);
+    box-shadow: none;
+  }
+
+  .ha-plate {
+    position: relative;
+    background-color: var(--ha-plate-bg);
+    color: var(--ha-plate-ink);
+    border: 1px solid var(--ha-hair);
+    border-radius: var(--ha-card-r);
+    box-shadow: none;
+    --card-foreground: var(--ha-plate-ink);
+    --foreground: var(--ha-plate-ink);
+    --muted-foreground: var(--ha-plate-dim);
+  }
+
+  .ha-window-bar {
+    display: flex;
+    align-items: center;
+    min-height: var(--ha-win-h);
+    gap: 12px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--ha-hair);
+    background-color: var(--card);
+  }
+
+  .ha-overlay {
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    border: 1px solid var(--ha-ink-line);
+    border-radius: var(--ha-card-r);
+    box-shadow: var(--ha-float);
+  }
+
+  .ha-grid-cells {
+    display: grid;
+    gap: 1px;
+    background-color: var(--ha-hair);
+    border: 1px solid var(--ha-hair);
+    border-radius: var(--ha-card-r);
+    overflow: hidden;
+  }
+  .ha-grid-cells > * {
+    background-color: var(--card);
+  }
+
+  .ha-ruler {
+    border-top: 1px dashed color-mix(in srgb, var(--foreground) 22%, transparent);
+  }
+
+  /* ── five-tier flat button hierarchy ────────────────────── */
+  .ha-btn-primary {
+    color: var(--background);
+    background-color: var(--foreground);
+    border: 1px solid transparent;
+    border-radius: var(--ha-ctl-r);
+    box-shadow: none;
+    transition:
+      background-color var(--ha-quick) var(--ha-ease),
+      color var(--ha-quick) var(--ha-ease),
+      translate var(--ha-quick) var(--ha-ease);
+  }
+  .ha-btn-primary:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--ha-ink-hover);
+  }
+  .ha-btn-primary:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--ha-ink-active);
+    translate: 0 0.5px;
+  }
+
+  .ha-btn-cadmium,
+  .ha-cadmium {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+    border: 1px solid transparent;
+    border-radius: var(--ha-ctl-r);
+    box-shadow: none;
+    transition:
+      background-color var(--ha-quick) var(--ha-ease),
+      translate var(--ha-quick) var(--ha-ease);
+  }
+  .ha-btn-cadmium:hover:not(:disabled):not([data-disabled]),
+  .ha-cadmium:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--ha-cadmium-hover);
+  }
+  .ha-btn-cadmium:active:not(:disabled):not([data-disabled]),
+  .ha-cadmium:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--ha-cadmium-active);
+    translate: 0 0.5px;
+  }
+
+  .ha-btn-secondary {
+    color: var(--foreground);
+    background-color: var(--ha-tray);
+    border: 1px solid var(--ha-sec-border);
+    border-radius: var(--ha-ctl-r);
+    box-shadow: none;
+    transition:
+      background-color var(--ha-quick) var(--ha-ease),
+      border-color var(--ha-quick) var(--ha-ease),
+      translate var(--ha-quick) var(--ha-ease);
+  }
+  .ha-btn-secondary:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--ha-sec-hover);
+    border-color: var(--ha-ink-line);
+  }
+  .ha-btn-secondary:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--ha-sec-active);
+    translate: 0 0.5px;
+  }
+  .ha-btn-secondary.is-on,
+  .ha-btn-secondary[aria-pressed="true"],
+  .ha-btn-secondary[data-pressed]:not([data-popup-open]) {
+    color: var(--background);
+    background-color: var(--foreground);
+    border-color: transparent;
+  }
+
+  .ha-btn-outline,
+  .ha-specimen-btn {
+    color: var(--foreground);
+    background-color: transparent;
+    border: 1px solid var(--ha-ink-line);
+    border-radius: var(--ha-ctl-r);
+    box-shadow: none;
+    transition:
+      background-color var(--ha-quick) var(--ha-ease),
+      color var(--ha-quick) var(--ha-ease),
+      border-color var(--ha-quick) var(--ha-ease),
+      translate var(--ha-quick) var(--ha-ease);
+  }
+  .ha-btn-outline:hover:not(:disabled):not([data-disabled]),
+  .ha-specimen-btn:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--ha-tray);
+    border-color: var(--ha-outline-hover);
+  }
+  .ha-btn-outline:active:not(:disabled):not([data-disabled]),
+  .ha-specimen-btn:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--ha-well);
+    translate: 0 0.5px;
+  }
+  .ha-btn-outline.is-on,
+  .ha-btn-outline[aria-pressed="true"],
+  .ha-btn-outline[data-pressed]:not([data-popup-open]),
+  .ha-specimen-btn.is-on,
+  .ha-specimen-btn[aria-pressed="true"],
+  .ha-specimen-btn[data-pressed]:not([data-popup-open]) {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+    border-color: transparent;
+  }
+
+  .ha-btn-ghost {
+    color: var(--muted-foreground);
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--ha-ctl-r);
+    box-shadow: none;
+    transition:
+      background-color var(--ha-quick) var(--ha-ease),
+      color var(--ha-quick) var(--ha-ease),
+      translate var(--ha-quick) var(--ha-ease);
+  }
+  .ha-btn-ghost:hover:not(:disabled):not([data-disabled]) {
+    color: var(--foreground);
+    background-color: var(--ha-tray);
+  }
+  .ha-btn-ghost:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--ha-well);
+    translate: 0 0.5px;
+  }
+
+  .ha-btn-destructive {
+    color: #ffffff;
+    background-color: var(--ha-err-fill);
+    border: 1px solid transparent;
+    border-radius: var(--ha-ctl-r);
+    box-shadow: none;
+    transition:
+      background-color var(--ha-quick) var(--ha-ease),
+      translate var(--ha-quick) var(--ha-ease);
+  }
+  .ha-btn-destructive:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--ha-err-hover);
+  }
+  .ha-btn-destructive:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--ha-err-active);
+    translate: 0 0.5px;
+  }
+
+  /* ── flat hairline fields & index bar ───────────────────── */
+  .ha-rule-field {
+    background-color: var(--card);
+    border: 1px solid var(--ha-ink-line);
+    border-radius: var(--ha-ctl-r);
+    box-shadow: none;
+    transition:
+      border-color var(--ha-quick) var(--ha-ease),
+      background-color var(--ha-quick) var(--ha-ease);
+  }
+  .ha-rule-field:hover:not(:disabled):not([data-disabled]) {
+    border-color: var(--ha-outline-hover);
+  }
+  .ha-rule-field:focus-visible,
+  .ha-rule-field:focus-within {
+    border-color: var(--foreground);
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+  .ha-rule-field[aria-invalid="true"],
+  .ha-rule-field:has([aria-invalid="true"]) {
+    border-color: var(--destructive);
+    outline: 2px solid color-mix(in srgb, var(--destructive) 35%, transparent);
+    outline-offset: 1px;
+  }
+
+  .ha-index-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--ha-hair);
+    border-radius: var(--ha-ctl-r);
+    background-color: var(--ha-tray);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ha-active-row {
+    color: var(--background);
+    background-color: var(--foreground);
+  }
+  .ha-active-row svg {
+    color: var(--primary);
+  }
+
+  .ha-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: var(--ha-ctl-r);
+    border: 1px solid var(--ha-hair);
+    font-family: var(--ha-mono);
+    font-size: 11.5px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .ha-orb {
+    display: inline-grid;
+    place-items: center;
+    width: var(--ha-icon-orb);
+    height: var(--ha-icon-orb);
+    flex: none;
+    border-radius: var(--ha-ctl-r);
+    border: 1px solid var(--ha-ink-line);
+    background-color: var(--card);
+    color: var(--foreground);
+    transition:
+      background-color var(--ha-quick) var(--ha-ease),
+      color var(--ha-quick) var(--ha-ease),
+      border-color var(--ha-quick) var(--ha-ease);
+  }
+  .ha-orb:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--ha-tray);
+    border-color: var(--ha-outline-hover);
+  }
+
+  /* ── reusable specimen structural primitives ────────────── */
+  .ha-callout-plate {
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--ha-hair);
+    border-radius: var(--ha-card-r);
+  }
+
+  .ha-menu-panel {
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    border: 1px solid var(--ha-ink-line);
+    border-radius: var(--ha-card-r);
+    box-shadow: var(--ha-float);
+    padding: 4px;
+  }
+
+  .ha-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 34px;
+    padding: 0 10px;
+    border-radius: var(--ha-ctl-r);
+    font-size: 13.5px;
+    line-height: 1.3;
+    color: var(--foreground);
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    transition:
+      background-color var(--ha-quick) var(--ha-ease),
+      color var(--ha-quick) var(--ha-ease);
+  }
+  .ha-menu-item[data-highlighted],
+  .ha-menu-item:focus-visible {
+    background-color: var(--ha-tray);
+    color: var(--foreground);
+  }
+  .ha-menu-item[data-disabled] {
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  .ha-ledger-row {
+    display: flex;
+    align-items: center;
+    min-height: var(--ha-row-h);
+    border-bottom: 1px solid var(--ha-hair);
+    transition: background-color var(--ha-quick) var(--ha-ease);
+  }
+  .ha-ledger-row:last-child {
+    border-bottom-width: 0;
+  }
+
+  .ha-badge-cell {
+    display: inline-grid;
+    place-items: center;
+    border-radius: var(--ha-ctl-r);
+    border: 1px solid var(--ha-hair);
+    background-color: var(--ha-tray);
+    color: var(--foreground);
+  }
+
+  .ha-focus:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .ha-pressable {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    user-select: none;
+    transition:
+      translate var(--ha-quick) var(--ha-ease),
+      border-color var(--ha-quick) var(--ha-ease);
+  }
+  .ha-pressable[data-pressing] {
+    translate: 0 0.5px;
+  }
+
+  .ha-unit-tag {
+    padding: 0 2px;
+    font-family: var(--ha-mono);
+    font-size: 0.7em;
+    font-weight: 500;
+    color: var(--ha-dim);
+  }
+
+  .ha-checkbox {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    flex: none;
+    border-radius: var(--ha-ctl-r);
+    border: 1px solid var(--ha-ink-line);
+    background-color: var(--card);
+    color: var(--primary-foreground);
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color var(--ha-quick) var(--ha-ease),
+      border-color var(--ha-quick) var(--ha-ease);
+  }
+  .ha-checkbox[data-checked],
+  .ha-checkbox[data-indeterminate] {
+    border-color: var(--primary);
+    background-color: var(--primary);
+  }
+  .ha-checkbox[aria-invalid="true"] {
+    border-color: var(--destructive);
+  }
+  .ha-checkbox[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  .ha-keycap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    min-width: 20px;
+    padding: 0 5px;
+    border-radius: var(--ha-ctl-r);
+    border: 1px solid var(--ha-hair);
+    background-color: var(--ha-tray);
+    color: var(--muted-foreground);
+    font-family: var(--ha-mono);
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 500;
+    user-select: none;
+  }
+
+  .ha-monogram {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    overflow: hidden;
+    border-radius: var(--ha-ctl-r);
+    border: 1px solid var(--ha-hair);
+    background-color: var(--ha-tray);
+    color: var(--foreground);
+    font-family: var(--ha-mono);
+    font-weight: 600;
+    user-select: none;
+  }
+  .ha-monogram[data-ink] {
+    border-color: transparent;
+    background-color: var(--foreground);
+    color: var(--background);
+  }
+
+  .ha-code-plate {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--ha-card-r);
+    border: 1px solid var(--ha-hair);
+    background-color: var(--ha-code-bg);
+    color: var(--ha-code-fg);
+  }
+
+  .ha-composer {
+    display: grid;
+    width: 100%;
+    gap: 10px;
+    padding: 14px;
+    border-radius: var(--ha-card-r);
+    border: 1px solid var(--ha-ink-line);
+    background-color: var(--card);
+    transition: border-color var(--ha-quick) var(--ha-ease);
+  }
+  .ha-composer:has(textarea:focus-visible) {
+    border-color: var(--foreground);
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+
+  /* ── flat motion & loaders (zero gradients) ─────────────── */
+  .ha-press {
+    transition:
+      translate var(--ha-quick) var(--ha-ease),
+      background-color var(--ha-quick) var(--ha-ease),
+      color var(--ha-quick) var(--ha-ease),
+      border-color var(--ha-quick) var(--ha-ease);
+  }
+  .ha-press:active:not(:disabled):not([data-disabled]) {
+    translate: 0 0.5px;
+  }
+
+  .ha-ping {
+    animation: ha-ping 2s var(--ha-ease) infinite;
+  }
+
+  .ha-shimmer {
+    background-color: var(--ha-well);
+    animation: ha-pulse 1.5s ease-in-out infinite;
+  }
+
+  .ha-shimmer-text {
+    color: var(--muted-foreground);
+    animation: ha-pulse 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes ha-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ha-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ha-shimmer,
+  .ha-shimmer-text,
+  .ha-ping {
+    animation: none;
+  }
+  .ha-press:active,
+  .ha-btn-primary:active,
+  .ha-btn-cadmium:active,
+  .ha-btn-secondary:active,
+  .ha-btn-outline:active,
+  .ha-btn-ghost:active,
+  .ha-btn-destructive:active,
+  .ha-cadmium:active,
+  .ha-specimen-btn:active {
+    translate: none;
+  }
+}

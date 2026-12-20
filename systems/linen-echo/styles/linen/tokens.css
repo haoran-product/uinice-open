@@ -1,0 +1,313 @@
+/*
+ * Linen Echo · tokens
+ * UINice Open Design System (MIT): crisp white canvas (#FFFFFF) paired with soft linen-gray sidebar rail
+ * (#FAFAFA), near-black ink (#0F0F10), translucent black hairline borders (0.075 / 0.10),
+ * multi-layer 6% optical ring shadows, 26px capsule composers, 40px rounded-square launch tiles,
+ * 4px-track solid-dot sliders, 42px ink-underlined tabs, and 40px chevron selector rows.
+ *
+ * Fonts (SIL OFL 1.1): Schibsted Grotesk (editorial neo-grotesque display), Inter (UI & copy),
+ * Fragment Mono (timecodes, counters, and tabular figures).
+ * Prefix: --le-*
+ */
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/SchibstedGrotesk-Variable-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/Inter-Variable-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fragment Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/FragmentMono-Regular-latin.woff2") format("woff2");
+}
+
+html:root {
+  color-scheme: light;
+
+  /* ── core semantic tokens (light · pure linen canvas + near-black studio ink) ── */
+  --background: #ffffff;
+  --foreground: #0f0f10;
+  --card: #ffffff;
+  --card-foreground: #0f0f10;
+  --popover: #ffffff;
+  --popover-foreground: #0f0f10;
+  --primary: #0f0f10;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #0f0f10;
+  --muted: #f5f5f6;
+  --muted-foreground: #777779;
+  --accent: #f4f4f5;
+  --accent-foreground: #0f0f10;
+  --destructive: #d93f32;
+  --border: rgba(0, 0, 0, 0.075);
+  --input: rgba(0, 0, 0, 0.1);
+  --ring: #007aff;
+  --chart-1: #0f0f10;
+  --chart-2: #6e6e73;
+  --chart-3: #007aff;
+  --chart-4: #a1a1a6;
+  --chart-5: #d95b4a;
+  --radius: 0.75rem;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #0f0f10;
+  --sidebar-primary: #0f0f10;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(0, 0, 0, 0.043);
+  --sidebar-accent-foreground: #0f0f10;
+  --sidebar-border: rgba(0, 0, 0, 0.075);
+  --sidebar-ring: #007aff;
+  --font-sans: var(--le-sans);
+
+  /* ── typography stacks ── */
+  --le-display: "Schibsted Grotesk", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --le-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --le-mono: "Fragment Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* ── neutral studio registers & measured opacity ramps ── */
+  --le-canvas: #ffffff;
+  --le-rail: #fafafa;
+  --le-surface: #ffffff;
+  --le-surface-tint: #f6f6f7;
+  --le-code: #f5f5f6;
+  --le-ink: #0f0f10;
+  --le-ink-soft: rgba(0, 0, 0, 0.804);
+  --le-muted: rgba(0, 0, 0, 0.53);
+  --le-faint: rgba(0, 0, 0, 0.44);
+  --le-wash: rgba(0, 0, 0, 0.043);
+  --le-wash-strong: rgba(0, 0, 0, 0.075);
+  --le-hair: rgba(0, 0, 0, 0.075);
+  --le-edge: rgba(0, 0, 0, 0.1);
+  --le-edge-strong: rgba(0, 0, 0, 0.16);
+  --le-thumb: #2e2e2e;
+  --le-tab-ink: rgba(0, 0, 0, 0.804);
+  --le-glass: rgba(255, 255, 255, 0.9);
+  --le-focus-blue: #007aff;
+  --le-focus-ring: rgba(0, 122, 255, 0.22);
+  --le-selection: rgba(0, 122, 255, 0.14);
+
+  /* ── restrained semantic accents (only for alerts, charts & media badges) ── */
+  --le-ok: #15803d;
+  --le-ok-tint: rgba(21, 128, 61, 0.09);
+  --le-info: #007aff;
+  --le-info-tint: rgba(0, 122, 255, 0.09);
+  --le-warn: #a16207;
+  --le-warn-tint: rgba(161, 98, 7, 0.1);
+  --le-bad: #d93f32;
+  --le-bad-tint: rgba(217, 63, 50, 0.09);
+
+  /* ── measured layout & control geometry (4px grid + concentric radii) ── */
+  --le-sidebar-w: 256px;
+  --le-topbar-h: 52px;
+  --le-inspector-w: 380px;
+  --le-ctl-xs: 24px;
+  --le-ctl-sm: 32px;
+  --le-ctl-md: 36px;
+  --le-ctl-row: 40px;
+  --le-ctl-tab: 42px;
+  --le-capsule-h: 52px;
+  --le-r-xs: 6px;
+  --le-r-sm: 8px;
+  --le-r-ctl: 10px;
+  --le-r-tile: 12px;
+  --le-r-menu: 14px;
+  --le-r-card: 16px;
+  --le-r-cmd: 18px;
+  --le-r-banner: 24px;
+  --le-r-capsule: 26px;
+
+  /* ── measured optical ring & multi-layer elevation shadows ── */
+  --le-shadow-ring:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 1px 1px -0.5px rgba(0, 0, 0, 0.06),
+    0 3px 3px -1.5px rgba(0, 0, 0, 0.06);
+  --le-shadow-tile:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 1px 1px -0.5px rgba(0, 0, 0, 0.05),
+    0 2px 4px -1px rgba(0, 0, 0, 0.05);
+  --le-shadow-banner:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 2px 2px -0.5px rgba(0, 0, 0, 0.04),
+    0 4px 10px -3px rgba(0, 0, 0, 0.05);
+  --le-shadow-float:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 1px 1px -0.5px rgba(0, 0, 0, 0.06),
+    0 3px 3px -1.5px rgba(0, 0, 0, 0.06),
+    0 6px 6px -3px rgba(0, 0, 0, 0.06),
+    0 12px 12px -6px rgba(0, 0, 0, 0.04),
+    0 24px 24px -12px rgba(0, 0, 0, 0.04);
+  --le-shadow-switch:
+    0 2px 4px -1px rgba(16, 24, 40, 0.06),
+    0 6px 10px -2px rgba(16, 24, 40, 0.1);
+  --le-shadow-focus:
+    0 0 0 1px var(--le-focus-blue),
+    0 0 0 3px var(--le-focus-ring);
+  --le-scrim: rgba(15, 15, 16, 0.34);
+
+  /* ── studio cover gradients (pure CSS, zero external images) ── */
+  --le-cover-amber: linear-gradient(135deg, #f3d9b1 0%, #d49a6a 52%, #5c3a21 100%);
+  --le-cover-slate: linear-gradient(135deg, #dbe4ee 0%, #7d98b3 54%, #253447 100%);
+  --le-cover-sage: linear-gradient(135deg, #dce8dd 0%, #7aa384 52%, #24402d 100%);
+  --le-cover-rose: linear-gradient(135deg, #f2dce2 0%, #c47d90 54%, #4f2533 100%);
+  --le-cover-ink: linear-gradient(135deg, #e5e5e7 0%, #7c7c82 52%, #18181b 100%);
+
+  /* ── calibrated studio motion timing ── */
+  --le-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --le-dur-fast: 75ms;
+  --le-dur-icon: 100ms;
+  --le-dur-panel: 150ms;
+}
+
+html.dark,
+html[data-theme="dark"],
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0f0f10;
+  --foreground: #ffffff;
+  --card: #171719;
+  --card-foreground: #ffffff;
+  --popover: #1b1b1e;
+  --popover-foreground: #ffffff;
+  --primary: #f8fafc;
+  --primary-foreground: #0f0f10;
+  --secondary: #222225;
+  --secondary-foreground: #ffffff;
+  --muted: #1c1c1f;
+  --muted-foreground: #9b9ba0;
+  --accent: #222226;
+  --accent-foreground: #ffffff;
+  --destructive: #f06458;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #3b9aff;
+  --chart-1: #f8fafc;
+  --chart-2: #9b9ba0;
+  --chart-3: #3b9aff;
+  --chart-4: #636369;
+  --chart-5: #f06458;
+  --sidebar: #171717;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #f8fafc;
+  --sidebar-primary-foreground: #0f0f10;
+  --sidebar-accent: rgba(255, 255, 255, 0.06);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.075);
+  --sidebar-ring: #3b9aff;
+
+  --le-canvas: #0f0f10;
+  --le-rail: #171717;
+  --le-surface: #171719;
+  --le-surface-tint: #1f1f23;
+  --le-code: #161618;
+  --le-ink: #ffffff;
+  --le-ink-soft: rgba(255, 255, 255, 0.88);
+  --le-muted: rgba(255, 255, 255, 0.56);
+  --le-faint: rgba(255, 255, 255, 0.42);
+  --le-wash: rgba(255, 255, 255, 0.055);
+  --le-wash-strong: rgba(255, 255, 255, 0.1);
+  --le-hair: rgba(255, 255, 255, 0.075);
+  --le-edge: rgba(255, 255, 255, 0.12);
+  --le-edge-strong: rgba(255, 255, 255, 0.2);
+  --le-thumb: #e5e5e7;
+  --le-tab-ink: rgba(255, 255, 255, 0.9);
+  --le-glass: rgba(27, 27, 30, 0.92);
+  --le-focus-blue: #3b9aff;
+  --le-focus-ring: rgba(59, 154, 255, 0.28);
+  --le-selection: rgba(59, 154, 255, 0.24);
+
+  --le-ok: #4ade80;
+  --le-ok-tint: rgba(74, 222, 128, 0.14);
+  --le-info: #60a5fa;
+  --le-info-tint: rgba(96, 165, 250, 0.16);
+  --le-warn: #fbbf24;
+  --le-warn-tint: rgba(251, 191, 36, 0.15);
+  --le-bad: #f06458;
+  --le-bad-tint: rgba(240, 100, 88, 0.16);
+
+  --le-shadow-ring:
+    0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 1px 1px -0.5px rgba(0, 0, 0, 0.45),
+    0 3px 4px -1.5px rgba(0, 0, 0, 0.5);
+  --le-shadow-tile:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.48);
+  --le-shadow-banner:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 4px 12px -3px rgba(0, 0, 0, 0.52);
+  --le-shadow-float:
+    0 0 0 1px rgba(255, 255, 255, 0.11),
+    0 2px 4px -1px rgba(0, 0, 0, 0.5),
+    0 8px 14px -4px rgba(0, 0, 0, 0.56),
+    0 20px 36px -10px rgba(0, 0, 0, 0.64);
+  --le-shadow-switch:
+    0 2px 4px -1px rgba(0, 0, 0, 0.55),
+    0 4px 8px -2px rgba(0, 0, 0, 0.45);
+  --le-scrim: rgba(0, 0, 0, 0.62);
+}
+
+@theme inline {
+  --font-le-display: var(--le-display);
+  --font-le-sans: var(--le-sans);
+  --font-le-mono: var(--le-mono);
+
+  --color-le-canvas: var(--le-canvas);
+  --color-le-rail: var(--le-rail);
+  --color-le-surface: var(--le-surface);
+  --color-le-surface-tint: var(--le-surface-tint);
+  --color-le-code: var(--le-code);
+  --color-le-ink: var(--le-ink);
+  --color-le-ink-soft: var(--le-ink-soft);
+  --color-le-muted: var(--le-muted);
+  --color-le-faint: var(--le-faint);
+  --color-le-wash: var(--le-wash);
+  --color-le-wash-strong: var(--le-wash-strong);
+  --color-le-hair: var(--le-hair);
+  --color-le-edge: var(--le-edge);
+  --color-le-edge-strong: var(--le-edge-strong);
+  --color-le-thumb: var(--le-thumb);
+  --color-le-tab-ink: var(--le-tab-ink);
+  --color-le-focus-blue: var(--le-focus-blue);
+  --color-le-ok: var(--le-ok);
+  --color-le-ok-tint: var(--le-ok-tint);
+  --color-le-info: var(--le-info);
+  --color-le-info-tint: var(--le-info-tint);
+  --color-le-warn: var(--le-warn);
+  --color-le-warn-tint: var(--le-warn-tint);
+  --color-le-bad: var(--le-bad);
+  --color-le-bad-tint: var(--le-bad-tint);
+
+  --shadow-le-ring: var(--le-shadow-ring);
+  --shadow-le-tile: var(--le-shadow-tile);
+  --shadow-le-banner: var(--le-shadow-banner);
+  --shadow-le-float: var(--le-shadow-float);
+  --shadow-le-switch: var(--le-shadow-switch);
+  --shadow-le-focus: var(--le-shadow-focus);
+}
+
+@layer base {
+  body {
+    font-family: var(--le-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--le-selection);
+    color: inherit;
+  }
+}

@@ -1,0 +1,106 @@
+# Cyanotype Plan
+
+> UINice Open Design System (MIT): dark-first flat precision architectural cyanotype blueprint & structural drawing review workbench (深蓝工程蓝图), 81 component files / 85 React components (Tailwind v4, Base UI, shadcn/ui-compatible), 4 architectural studio templates. Read `README.md` first; the method is `../../SKILL.md`.
+
+## Start here
+
+- [README.md](README.md): the look, five-tier flat button hierarchy, five rules you never break, and component folder name (`cyanotype`).
+- [STYLE.md](STYLE.md): install steps, flat precision blueprint specification, five-tier button matrix, full rules, and the 81-file component index.
+- [choose.md](choose.md): when to pick Cyanotype Plan, when not to, and situation → component rows.
+- [../../references/patterns.md](../../references/patterns.md): sign-in, empty state, filtered table, settings form, confirm delete — with code.
+
+## Templates
+
+- [templates/dashboard/page.tsx](templates/dashboard/page.tsx): architectural & structural drawing control workbench — 244px rail, flat `.hb-board` workspace with `.hb-chrome` title block, five-tier flat button toolbar, datum clearance KPI plates (`98.4%`, `+18.40m`, `±1.5mm`), monochrome revision velocity area & discipline donut charts, searchable sheet transmittal register, new-sheet & void dialogs.
+- [templates/assistant/page.tsx](templates/assistant/page.tsx): code compliance & drawing diff AI workbench — 244px review thread rail, flat `.hb-board` thread sheet with `.hb-chrome` bar, `diff_drawing_rev` tool trace, dashed IBC 1011 chain-of-thought verification, DWG/PDF attachments, `.hb-board` prompt composer.
+- [templates/settings/page.tsx](templates/settings/page.tsx): studio drawing standards — 244px rail, flat `.hb-board` specification sheets with `1px` `.hb-rule` headers, `38px` `.hb-field` inputs, `.hb-node` ISO A1/A0/ARCH D radio cards, QA switches, full-perimeter destructive archive alert + confirm dialog.
+- [templates/landing/page.tsx](templates/landing/page.tsx): blueprint control product sheet — opaque `68px` `.hb-rule` navbar, `.hb-grid-major` hero with Space Grotesk display type and flat Primary + Outline CTAs, engineering practice strip, 6-column workbench bento, ruled colophon footer.
+
+## Styles
+
+- [styles/cyanotype/tokens.css](styles/cyanotype/tokens.css): deep Prussian navy (`#08172b`) & archival diazo paper (`#eef5fc`) palette, five-tier flat button tokens, flat `--hb-*` geometry (`--hb-grid`, `--hb-h-ctl: 38px`, `--hb-r-ctl: 3px`, `--hb-r-board: 6px`), monochrome blueprint chart scale, Space Grotesk / IBM Plex Sans / IBM Plex Mono fonts, light + dark.
+- [styles/cyanotype/signature.css](styles/cyanotype/signature.css): `.hb-grid` `.hb-grid-major` `.hb-board` `.hb-chrome` `.hb-node` `.hb-zone` `.hb-rule` `.hb-action` `.hb-tool` `.hb-outline` `.hb-ghost` `.hb-destructive` `.hb-plate` `.hb-indicator` `.hb-pill` `.hb-key-chip` `.hb-coord` `.hb-display` `.hb-selected` `.hb-tray` `.hb-overlay` `.hb-field` `.hb-connector` `.hb-num` `.hb-cents` `.hb-press` `.hb-shimmer` `.hb-shimmer-text`.
+
+## Components
+
+- [ActionBar](docs/action-bar.md): Floating blueprint selection console (.hb-overlay + 2px primary top channel bar): circular primary count disc, uppercase .hb-coord label, 0.5px hairlines, reces
+- [Agenda](docs/agenda.md): Blueprint schedule sheet: 0.5px ruled day headers (.hb-rule) with 23px Today key chips, tabular mono time column, 6px-radius flow-node rows (.hb-node) spaced 10
+- [Alert](docs/alert.md): Blueprint notice sheet: full 1px perimeter border, 2px top channel rule (never a left vertical bar), 6px flow-node radius, 20px horizontal / 14px vertical paddi
+- [AppLayout](docs/app-layout.md): Blueprint drafting shell on the 28px coordinate grid (.hb-grid): a 244px (--hb-side-w) Sidebar artboard beside a main .hb-board workspace with a 24px .hb-chrome
+- [Area Chart](docs/area-chart.md): Single-series cyanotype blueprint elevation plot: 2px technical stroke over translucent blueprint wash, dashed 0.5px coordinate frame (.hb-grid), 10px IBM Plex 
+- [Avatar](docs/avatar.md): Circular blueprint badge (.hb-indicator, 1px --hb-rule perimeter, sizes: sm 26px, default 36px matching .fig Indicator, lg 48px) with IBM Plex Mono uppercase in
+- [Badge](docs/badge.md): Measured 26px flow-diagram status label pill (.hb-pill: 30px radius, 16px horizontal padding, 12px/18px caption)
+- [Bar Chart](docs/bar-chart.md): Blueprint column diagram over a 28px drafting grid (.hb-grid) and solid baseline rule: 4px top-radius columns, 0.5px dashed horizontal guide rails, primary char
+- [Breadcrumb](docs/breadcrumb.md): Blueprint coordinate path inside a subtle .hb-tray strip: uppercase 11px IBM Plex Mono links separated by `/` sheet ticks, ending in a full-perimeter primary-bo
+- [Button](docs/button.md): Blueprint drafting control: 4px measured corner radius (--hb-r-ctl), 1.5px icon stroke, crisp 1.5px primary focus outline (no blurred ring).
+- [Card](docs/card.md): Blueprint artboard surface (.hb-board): 8px radius (--hb-r-board), 1px schematic rule, four-corner 7px registration ticks, subtle 0 2px 6px lift, and 20px measu
+- [Carousel](docs/carousel.md): Blueprint scroll-snap viewport (.hb-board frame + 16px slide spacing), circular 36px .hb-indicator previous/next discs, and a recessed .hb-tray pagination bar w
+- [Cell](docs/cell.md): Blueprint specification rows inside an 8px .hb-board container split by 0.5px architectural hairlines: optional 24px .hb-chrome title bar, 34px blueprint icon w
+- [ChainOfThought](docs/chain-of-thought.md): Collapsible blueprint reasoning flow inside a dashed .hb-zone container: circular 10px step beacons linked by a centered dashed connector rail (10px from left e
+- [Chart Tooltip](docs/chart-tooltip.md): Blueprint coordinate telemetry readout (.hb-overlay + 2px primary top channel bar): uppercase 10px mono title over a 0.5px hairline, bordered colour markers + t
+- [ChatAttachment](docs/chat-attachment.md): Blueprint file specimen node: chip = 42px .hb-node with 30px well icon badge, extension tag, and mono size readout; image = 72px .hb-grid framed blueprint thumb
+- [ChatConversation](docs/chat-conversation.md): Blueprint auto-sticking transcript sheet (.hb-grid viewport, 20px margins, 16px node rhythm, crisp 1.5px focus outline) with a floating 36px circular .hb-indica
+- [ChatList](docs/chat-list.md): Blueprint conversation index: 36px search field (.hb-field), uppercase 10px mono group headers (.hb-coord), 38px rows with full-perimeter .hb-selected active lo
+- [ChatLoader](docs/chat-loader.md): Blueprint telemetry loader: dots = three 2px-radius drafting micro-ticks pulsing in cyan; shimmer = dashed .hb-zone status header with blueprint skeleton bars; 
+- [ChatMessage](docs/chat-message.md): Blueprint flow-node transcript cards: user = full-perimeter primary-bordered .hb-selected drafting block aligned right; assistant = 8px .hb-board response sheet
+- [ChatSource](docs/chat-source.md): Blueprint reference tags: chip = 26px .hb-pill with circular domain mark and mono index; inline = 18px square-4px coordinate callout.
+- [CheckboxButtonGroup](docs/checkbox-button-group.md): Blueprint multi-select: variant="button" renders 36px 4px-radius tool keys (--hb-h-ind); variant="card" renders 6px-radius flow nodes (.hb-node, 16px pad).
+- [Checkbox](docs/checkbox.md): Cyanotype Plan precision drafting checkbox: 16×16px square with 2px architectural radius (--hb-r-check), 1px solid rule border (--hb-rule), dashed b
+- [CodeBlock](docs/code-block.md): Blueprint specification code plate (.hb-board frame + .hb-grid subtle drafting paper wash): optional 28px .hb-chrome titlebar with three 5px dots, filename, and
+- [Command](docs/command.md): Blueprint command artboard (.hb-overlay, 8px radius, 2px primary top channel bar, 24px .hb-chrome titlebar): 48px 0.5px-ruled search field, uppercase .hb-coord 
+- [Composed Chart](docs/composed-chart.md): Blueprint dual-axis bar + line drafting diagram: 4px top-radius columns, 2px technical lines with hollow active rings, 0.5px dashed horizontal guide rails over 
+- [ContextMenu](docs/context-menu.md): Blueprint context overlay (.hb-overlay + 2px primary top channel bar) with 36px rows (--hb-h-ind) locking full-perimeter .hb-selected cyan on highlight, upperca
+- [DataGrid](docs/data-grid.md): Blueprint specification ledger (.hb-board): sticky mono .hb-coord headers, sortable buttons, 2px-radius checkboxes, dashed .hb-zone empty state, and a 0.5px-rul
+- [Table](docs/data-table.md): Blueprint engineering ledger: 0.5px architectural row hairlines (--hb-hair), recessed .hb-well header band with 10px uppercase IBM Plex Mono .hb-coord column la
+- [Dialog](docs/dialog.md): Floating blueprint modal artboard (.hb-board + .hb-overlay, 8px radius, 2px primary top channel bar, 4-corner 7px ticks, 20px measured padding) with 0.5px ruled
+- [Donut Chart](docs/donut-chart.md): Blueprint calibration ring chart: flat-cut chart-1…5 slices over recessed --hb-well-deep track, framed by 0.5px outer/inner engineering rule circles, Space Grot
+- [DropZone](docs/drop-zone.md): Blueprint dashed intake schematic (.hb-zone + 28px .hb-grid coordinate backdrop, 5px radius, 28px padding matching .fig Image placeholder) with a 36px circular 
+- [DropdownMenu](docs/dropdown-menu.md): Blueprint overlay command slip (.hb-overlay + 2px primary top channel bar): 36px rows (--hb-h-ind) locking full-perimeter .hb-selected cyan on highlight, upperc
+- [Emoji Picker](docs/emoji-picker.md): Blueprint symbol palette (.hb-overlay) with a 24px .hb-chrome top bar, 36px .hb-field search, recessed .hb-tray category switcher, 8-column drafting grid with s
+- [Emoji Reaction](docs/emoji-reaction.md): Blueprint toggle reaction chip: 26px tall (.hb-h-pill, 23px when sm), 30px pill radius, 1px blueprint rule, tabular mono counter; pressed state locks full-perim
+- [Empty State](docs/empty-state.md): Blueprint dashed schematic enclosure (.hb-zone + 28px .hb-grid, upgrading to dual-tier .hb-grid-major when `dots` is enabled), 42px circular .hb-indicator icon 
+- [File Tree](docs/file-tree.md): Blueprint specification index tree: 34px 0.5px-ruled IBM Plex Mono rows under a 1.5px top rule, uppercase bold folder entries, and full-perimeter .hb-selected c
+- [FloatingToc](docs/floating-toc.md): Sticky blueprint index panel (.hb-board on desktop): uppercase 10px mono header (.hb-coord) over 0.5px rule, 32px rows locking full-perimeter border-primary + .
+- [HoloCard](docs/holo-card.md): Interactive tilting cyanotype specification plate (.hb-board + dual-tier .hb-grid-major) with an inner dashed drafting calibration hairline and blueprint-cyan o
+- [HoverCard](docs/hover-card.md): Blueprint reference callout on Base UI PreviewCard: dashed blueprint underline trigger opening a floating 8px .hb-overlay artboard card (20px padding, 2px top p
+- [InlineSelect](docs/inline-select.md): Inline drafting selector embedded in prose: blueprint dashed underline (1.5px --hb-dash) with subtle .hb-select highlight on hover/open and a 1.5px stroke chevr
+- [Input](docs/input.md): Cyanotype Plan drafting field (.hb-field): 42px height (--hb-h-ctl), 4px radius (--hb-r-ctl), 1px solid rule border (--hb-rule), 14px horizontal padding,
+- [ItemCard](docs/item-card.md): Blueprint specification item card: 8px .hb-board artboards in grid layout (20px pad, 4-corner ticks) or 0.5px-ruled rows inside one .hb-board list.
+- [Kanban](docs/kanban.md): Blueprint dashed schematic columns (.hb-zone, 5px radius, 1px dashed --hb-dash) containing 6px-radius .hb-node flow cards.
+- [Kbd](docs/kbd.md): Cyanotype Plan · 23px blueprint key chip (.hb-key-chip, 6px radius, 1px rule) in IBM Plex Mono.
+- [KPI](docs/kpi.md): Architectural telemetry readout on an 8px .hb-board artboard: uppercase IBM Plex Mono .hb-coord label, bold Space Grotesk tabular figure (.hb-num), and semantic
+- [Line Chart](docs/line-chart.md): Blueprint SVG coordinate plot with 28px drafting grid backdrop (.hb-grid), 0.5px dashed horizontal guide rails, 2px technical strokes, hollow-center active ring
+- [List View](docs/list-view.md): 42px blueprint engineering rows with leading avatar/icon (1.5px stroke), title + optional caption, and a right-aligned IBM Plex Mono tabular readout.
+- [Map](docs/map.md): Blueprint cartographic dot-matrix projection (72 × 32 mask, 80°N–60°S) framed inside a dashed schematic plate with 0.5px latitude/meridian graticule hairlines, 
+- [Markdown](docs/markdown.md): Zero-dependency React renderer for assistant replies and technical notes (never uses innerHTML).
+- [NativeSelect](docs/native-select.md): Browser-native <select> styled as a Cyanotype Plan .hb-field (42px default / 30px sm, 4px radius, 1px solid rule border) with a recessed blueprint chevro
+- [Navbar](docs/navbar.md): Cyanotype Plan top navigation bar: 64px height (--hb-h-nav, 74px on wide viewports), 25px horizontal inset (--hb-pad-nav), 0.5px architectural hairline r
+- [NumberStepper](docs/number-stepper.md): Cyanotype Plan numeric stepper (.hb-field): 42px default (--hb-h-ctl) / 30px sm (--hb-h-sm), 4px radius (--hb-r-ctl), recessed --hb-well step buttons sep
+- [Number Value](docs/number-value.md): Architectural blueprint telemetry readout formatted via Intl.NumberFormat: integer figures set in tabular Space Grotesk (.hb-num), fractional decimals dimmed vi
+- [Pagination](docs/pagination.md): Blueprint sheet index bar housed inside a recessed .hb-tray: 30px IBM Plex Mono cells (--hb-h-sm, 4px radius) where the current sheet fills solid primary bluepr
+- [Pressable Feedback](docs/pressable-feedback.md): Blueprint tactile drafting detent: subtle 0.5px vertical press step with crisp blueprint cyan pulse ring radiating from pointer coordinates (or center for keybo
+- [Progress](docs/progress.md): Blueprint 8px calibrated scale track (4px radius --hb-r-ctl, 1px hairline border over --hb-well with subtle 20% drafting ruler ticks), primary channel fill, and
+- [PromptInput](docs/prompt-input.md): Blueprint drafting composer on an 8px .hb-board artboard with subtle .hb-grid backdrop, auto-growing textarea, crisp 1.5px primary focus lock, 0.5px-ruled toolb
+- [PromptSuggestions](docs/prompt-suggestion.md): Blueprint starter prompts above an empty composer.
+- [Radar Chart](docs/radar-chart.md): Blueprint polar vector plot framed inside a dashed .hb-zone drafting grid with 0.5px dashed rings and spokes, 10px IBM Plex Mono axis coordinates, hollow vertex
+- [Radial Chart](docs/radial-chart.md): Blueprint concentric telemetry rings or half-arc drafting gauge over recessed --hb-well-deep tracks, framed with 0.5px dashed outer calibration arcs, bold Space
+- [Radio](docs/radio-cards.md): RadioGroupItem: 16px circular blueprint radio (1px --hb-rule border; checked = crisp 5px primary ring around card center).
+- [Rating](docs/rating.md): Blueprint 5-star precision gauge housed in a recessed .hb-tray slot (4px radius, 1px hairline): active stars fill with primary blueprint ink, inactive stars hol
+- [Resizable](docs/resizable.md): Blueprint split drafting panes divided by a dashed engineering seam (--hb-dash) that locks solid primary on focus or drag.
+- [RichTextEditor](docs/rich-text-editor.md): Blueprint specification editor (.hb-board + .hb-field focus lock) with a 24px .hb-chrome top bar, recessed formatting toolbar (30px drafting tools, full-perimet
+- [Segment](docs/segment.md): Recessed blueprint tray (.hb-tray, 4px radius, 1px hairline) holding crisp 30px drafting switches (23px sm).
+- [Select](docs/select.md): Cyanotype Plan dropdown selector: 42px .hb-field trigger (30px sm, 4px radius) with recessed chevron socket, floating 8px .hb-overlay panel with 2px prim
+- [Sheet](docs/sheet.md): Blueprint sliding inspection artboard (.hb-board + .hb-overlay): 8px inner corner radius (--hb-r-board), 2px primary top channel bar (never a left vertical bar)
+- [Sidebar](docs/sidebar.md): 244px (--hb-side-w) architectural blueprint navigation artboard (.hb-board, 8px radius, 1px --hb-rule border).
+- [Slider](docs/slider.md): Cyanotype Plan precision drafting slider: 4px base rail (--hb-well-deep), thicker 6px active primary range highlight, and 20px circular d
+- [Sparkline](docs/sparkline.md): Blueprint 36px telemetry trace over a 0.5px dashed datum midline and solid baseline rule, with optional fading blueprint gradient fill and a vertical dashed ter
+- [Stepper](docs/stepper.md): Horizontal blueprint flow sequence: 28px circular .hb-indicator step discs in IBM Plex Mono connected by 1px dashed blueprint flow connectors (.hb-connector).
+- [Switch](docs/switch.md): Cyanotype Plan precision drafting toggle switch: slim 32×12px rail (--hb-well-deep off, primary/45 on) with an overhanging 18×18px circular knob
+- [Tabs](docs/tabs.md): `default` / `line`: 0.5px architectural divider with uppercase IBM Plex Mono triggers (.hb-coord) and a sliding 2px primary blueprint channel bar.
+- [TextShimmer / Skeleton](docs/text-shimmer.md): TextShimmer sweeps luminous blueprint cyan across uppercase IBM Plex Mono coordinate telemetry (.hb-coord).
+- [Timeline](docs/timeline.md): Vertical blueprint flow sequence with a centered 1px dashed connector (--hb-dash, inset 11px from left edge) and circular 11px nodes (outlined when pending, sol
+- [Toast](docs/toast.md): Floating 8px blueprint alert board (.hb-board + .hb-overlay) with a 2px top channel rule (never a left vertical bar), circular 28px .hb-indicator status disc, 1
+- [ToolCall](docs/tool-call.md): Blueprint 8px .hb-board execution node: 1.5px stroke icon socket, IBM Plex Mono .hb-key-chip tool identifier, status capsule badge, and collapsible 0.5px-ruled 
+- [Tooltip](docs/tooltip.md): High-contrast Prussian blueprint coordinate badge (.hb-plate micro tag: 4px radius --hb-r-ctl, 1px --hb-hero-border, IBM Plex Mono 11px) with directional pointe
+- [TrendChip](docs/trend-chip.md): 23px blueprint telemetry key chip (.hb-key-chip, 6px radius --hb-r-node) in IBM Plex Mono with directional triangle marker: solid semantic border for positive/n
+- [Widget](docs/widget.md): Blueprint dashboard artboard (.hb-board + 2px primary top channel bar): 52px recessed blueprint header band with Space Grotesk title (.hb-display), 0.5px archit

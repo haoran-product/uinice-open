@@ -1,0 +1,106 @@
+# Citron Block
+
+> UINice Open Design System (MIT): Neo-brutalist Citron Blocks (新粗野 · 块面), 81 component files / 85 React components (Tailwind v4, Base UI, shadcn/ui-compatible), 4 full page templates. Read `README.md` first; the method is `../../SKILL.md`.
+
+## Start here
+
+- [README.md](README.md): the look, the five rules you never break, the component folder name (`citron`).
+- [STYLE.md](STYLE.md): install steps, "Measured, not shadcn" dimensions table, the full rule list, and the 81-file component table.
+- [choose.md](choose.md): when to pick Citron Block, when not to, and situation → component rows.
+- [../../references/patterns.md](../../references/patterns.md): sign-in, empty state, filtered table, settings form, confirm delete — with code.
+
+## Templates
+
+- [templates/dashboard/page.tsx](templates/dashboard/page.tsx): Orders back office — 240px bordered sidebar + `.cb-block bg-paper` main panel, live ⌘K search, CSV export, new-order modal, 4 KPIs (two `.cb-slab` citron lead tiles), 2px-ruled revenue area chart, plan donut, filterable square-cut table with 48px citron header.
+- [templates/assistant/page.tsx](templates/assistant/page.tsx): AI chat — 240px conversation sidebar + `.cb-block bg-paper` thread, citron user blocks & white assistant blocks, collapsible tool call, square-node chain of thought, 56px attachments, bordered composer.
+- [templates/settings/page.tsx](templates/settings/page.tsx): Workspace settings — stacked 22px-padded card blocks on `.cb-block bg-paper`, 40px bordered inputs, citron-selected radio cards, 48×24 switches, coral-red danger zone with confirm modal, save toast.
+- [templates/landing/page.tsx](templates/landing/page.tsx): Marketing page — solid 2px-ruled navbar, uppercase `.cb-display` hero, citron `.cb-marquee` customer ticker bar, 6-column live component bento, 2px-ruled footer.
+
+## Styles
+
+- [styles/citron/tokens.css](styles/citron/tokens.css): cream paper & olive-ink dark palettes, `#facc00` citron primary, `#000000` 2px borders, hard offset shadows, spec-calibrated `--cb-*` sizes (`--cb-h`, `--cb-head-h`, `--cb-row-h`, `--cb-pad`, `--cb-sidebar-w`), DM Sans / DM Mono fonts.
+- [styles/citron/signature.css](styles/citron/signature.css): `.cb-block` `.cb-slab` `.cb-frame` `.cb-overlay` `.cb-modal` `.cb-marquee` `.cb-divider` `.cb-action` `.cb-neutral` `.cb-danger` `.cb-pop` `.cb-sink` `.cb-field` `.cb-active` `.cb-inverted` `.cb-badge` `.cb-kicker` `.cb-mono-tag` `.cb-display` `.cb-figure` `.cb-cents` `.cb-press` `.cb-ping` `.cb-shimmer` `.cb-shimmer-text`.
+
+## Components
+
+- [ActionBar](docs/action-bar.md): Floating bulk-action neo-brutal dock (.cb-modal): 2px solid black border, 5px corners, 6px 6px hard shadow, citron count stamp, 2px black dividers, and Esc shor
+- [Agenda](docs/agenda.md): Neo-brutal schedule ledger: 18px bold day heads over a 2px black rule with a citron "Today" badge, tabular DM Mono time column, 10×10px black-bordered square co
+- [Alert](docs/alert.md): Neo-brutal callout block (.cb-block): 66px min-height, 16px/12px padding, 12px column gap, 2px black border, 5px radius, 4px 4px hard shadow.
+- [AppLayout](docs/app-layout.md): Two-block neo-brutal workspace shell: a sticky 248px .cb-block Sidebar and a 2px-bordered .cb-block main paper panel separated by 12px gutters on bg-background.
+- [Area Chart](docs/area-chart.md): Single-series neo-brutal area plot on LineChart: 2px top structural rule, 2.5px crisp stroke in citron (`--chart-1`), bold translucent citron fill, 2px black cr
+- [Avatar](docs/avatar.md): Circular 40px identity medallion (32px sm, 52px lg) measured from the kit: 2px solid black border, hard 2px drop shadow, bold DM Sans initials fallback.
+- [Badge](docs/badge.md): Compact 22px neo-brutal stamp (.cb-badge): 2px solid black border, 5px corners, 10px/2px padding, 12px/16px bold.
+- [Bar Chart](docs/bar-chart.md): Neo-brutal column chart: every bar carries a 2px solid black outline, 3px top radius, and 2px hard shadow.
+- [Breadcrumb](docs/breadcrumb.md): Measured from the kit: 6px gap, 14px/20px DM Sans Medium trail with bold chevron separators and a framed current-page stamp in DM Sans Bold.
+- [Button](docs/button.md): Neo-brutal block button measured from the kit: 40px default height (36px sm, 44px lg, 30px xs), 5px radius, 2px solid black border, and hard 4px 4px shadow that
+- [Card](docs/card.md): Neo-brutal block container (.cb-block): 2px solid black border, 5px corners, hard 4px 4px black shadow, 24px internal padding and 24px vertical section rhythm (
+- [Carousel](docs/carousel.md): Scroll-snap neo-brutal carousel measured from the kit: 24px slide rhythm, square 32×32px 5px-radius black-bordered arrow buttons, and square 2px-bordered indica
+- [Cell](docs/cell.md): Neo-brutal settings ledger (.cb-block) with 2px solid black row dividers, 56px min-height rows, 32px black-framed icon squares, .cb-kicker group heading, and re
+- [ChainOfThought](docs/chain-of-thought.md): Neo-brutal reasoning trail folded under a bordered mono-kicker toggle button.
+- [Chart Tooltip](docs/chart-tooltip.md): Hard-shadowed neo-brutal chart readout (.cb-overlay): 2px solid black border, 5px corners, 4px 4px shadow, DM Mono uppercase title, 10×10px black-bordered squar
+- [ChatAttachment](docs/chat-attachment.md): Calibrated to Citron Block's attachment spec: chip = 56px tall 2px-bordered block (`cb-block`) with a 40×40px bordered media tile, bold title, tabular mono meta line
+- [ChatConversation](docs/chat-conversation.md): Neo-brutal scrolling thread viewport on paper surface with a 2px black focus frame and a floating 5px-radius citron-yellow `cb-action` jump-to-latest block butt
+- [ChatList](docs/chat-list.md): Neo-brutal conversation sidebar: 36px 2px-bordered search field (`cb-field`), mono uppercase date-group kickers (`cb-kicker`), and 40px rows where the active ch
+- [ChatLoader](docs/chat-loader.md): Neo-brutal assistant thinking indicator: dots    three 8×8px black-bordered citron squares pulsing in turn (inside a `cb-block` bubble when `bubble` is set) shi
+- [ChatMessage](docs/chat-message.md): Neo-brutal 5px-radius bordered message blocks with 4px solid black shadow: user bubbles fill citron yellow (`bg-primary text-primary-foreground`) on the right; 
+- [ChatSource](docs/chat-source.md): Neo-brutal citation blocks: chip = 30px 5px-radius bordered block (`cb-frame`) with a 2px offset shadow, square monogram tile, domain, and mono index; inline = 
+- [CheckboxButtonGroup](docs/checkbox-button-group.md): Multi-select neo-brutal blocks with square 16px checkboxes, 2px black borders, 5px corners and 4px sink shadows.
+- [Checkbox](docs/checkbox.md): Square-cut 16×16px neo-brutal box measured from the kit: 0px radius, 2px solid black border, white unchecked fill, solid citron fill with black checkmark when c
+- [CodeBlock](docs/code-block.md): Neo-brutal 2px-bordered code container (`cb-block`) with a 2px-divided paper-alt filename strip and a 28px bordered square copy button that turns citron yellow 
+- [Command](docs/command.md): Neo-brutal command palette (.cb-modal): 2px black border, 5px corners, 6px 6px hard shadow, 48px search header over a 2px black rule, DM Mono uppercase group he
+- [Composed Chart](docs/composed-chart.md): Combined neo-brutal bars (2px black outlines, 3px top radius, paper-deep muted bars lighting citron on active) and crisp 2.5px SVG lines with square black-borde
+- [ContextMenu](docs/context-menu.md): Right-click neo-brutal menu (.cb-overlay): 2px solid black border, 5px corners, 4px 4px hard shadow, 2px section rules, and 36px rows that highlight in solid ci
+- [DataGrid](docs/data-grid.md): Full neo-brutal data ledger (.cb-block) measured from the kit: 2px black outer frame, 4px hard shadow, 48px solid citron sortable header, 50px 2px-ruled rows wi
+- [Table](docs/data-table.md): Square-cut neo-brutal ledger measured from the kit: 48px solid citron header row with bold black headings, 50px data rows with 16px/10px padding and 2px solid b
+- [Dialog](docs/dialog.md): Neo-brutal modal slab (.cb-modal) measured from the kit: 2px solid black border, 5px corners, 6px 6px hard shadow, 24px padding and 16px section rhythm over a d
+- [Donut Chart](docs/donut-chart.md): Neo-brutal ring chart framed inside 2px solid black inner and outer boundaries: up to five slices in chart-1…5 order over a paper-deep track, extra-bold tabular
+- [DropZone](docs/drop-zone.md): Neo-brutal upload slab: 2px dashed black border, 5px corners, 24px padding, 4px hard shadow, framed 40px citron icon tile and bold title.
+- [DropdownMenu](docs/dropdown-menu.md): Neo-brutal action menu (.cb-overlay): 2px black border, 5px radius, 4px 4px hard shadow, 5px section padding, 2px black dividers, and 36px rows that snap into s
+- [Emoji Picker](docs/emoji-picker.md): Neo-brutal 8-column emoji tray (.cb-overlay): 36px .cb-field search bar, 32px black-bordered citron category buttons, DM Mono uppercase sticky headers, and a 2p
+- [Emoji Reaction](docs/emoji-reaction.md): Measured from the kit's Bubble reaction capsule: 26px tall (22px sm), rounded-full, 2px solid black border, 2px hard shadow, bold tabular count.
+- [Empty State](docs/empty-state.md): Dashed 2px black-bordered empty tray on paper-alt with a 48px solid citron hard-shadowed icon slab (.cb-slab), 20px DM Sans Bold heading, 14px medium explanatio
+- [File Tree](docs/file-tree.md): Neo-brutal keyboard-navigable directory tree: 34px rows with 2px-bordered solid citron active state and 2px hard shadow, bold folder names, and DM Mono file lab
+- [FloatingToc](docs/floating-toc.md): Sticky section index led by a .cb-kicker label; the active section snaps into a 2px-bordered solid citron stamp with a 2px hard shadow.
+- [HoloCard](docs/holo-card.md): Neo-brutal tilt card (`.cb-block`): 2px solid black border, 5px corners, 4px hard black shadow that lifts to a 6px modal shadow while active, with a crisp citro
+- [HoverCard](docs/hover-card.md): Floating 16px-padded neo-brutal preview card (.cb-overlay) measured from the kit: 2px black border, 5px corners, 4px 4px hard shadow, 14px/20px medium copy, tri
+- [InlineSelect](docs/inline-select.md): Inline prose selector framed by a solid 2px black underline and citron highlight on hover or open.
+- [Input](docs/input.md): 40px neo-brutal text field (.cb-field): 2px solid black border, 5px corners, 12px/8px padding, 14px/20px DM Sans Medium.
+- [ItemCard](docs/item-card.md): Measured from the kit's Item primitive: 72px min-height horizontal row (16px/14px padding, 14px gap) or vertical 16px-padded .cb-block card.
+- [Kanban](docs/kanban.md): 2px-bordered paper-alt lane frames (.cb-frame, 12px padding) with .cb-kicker headings and citron count chips; task cards are hard-shadowed .cb-block tiles that 
+- [Kbd](docs/kbd.md): Neo-brutal mechanical keycap: 22px tall, 5px corners, 2px solid black border, 2px hard shadow, paper-alt fill and 11px DM Mono bold label.
+- [KPI](docs/kpi.md): Neo-brutal metric block: .cb-kicker label, 30px/36px DM Sans ExtraBold tabular value (.cb-figure), bold semantic delta.
+- [Line Chart](docs/line-chart.md): Hand-written SVG neo-brutal line plot: 2.5px sharp strokes in chart-1…5 order, dashed black gridlines, 2px black hover crosshair, 10×10px black-bordered square 
+- [List View](docs/list-view.md): Stacked 2px-bordered neo-brutal item rows separated by 8px gaps (52px min-height, 14px/10px padding): leading avatar/icon, bold title, medium description, tabul
+- [Map](docs/map.md): Dot-matrix world map rendered in paper-deep ink with black-outlined data markers (chart-1…5 or semantic tones) and a hard-shadowed neo-brutal citron tooltip (.c
+- [Markdown](docs/markdown.md): Zero-dependency React Markdown renderer styled with neo-brutal typography and frames: bold DM Sans headings, 2px underlined links, 2px black-framed paper-alt bl
+- [NativeSelect](docs/native-select.md): Native HTML <select> styled as a 40px neo-brutal field (.cb-field, 36px sm): 2px solid black border, 5px radius, 14px/20px DM Sans Medium, hard offset focus out
+- [Navbar](docs/navbar.md): Neo-brutal top bar: 2px solid black bottom rule on opaque cream/olive paper, 36px square 5px-radius citron stamp logo with hard 2px shadow, bold 14px navigation
+- [NumberStepper](docs/number-stepper.md): 40px (36px sm) segmented neo-brutal counter (.cb-block) divided by 2px solid black vertical bars, matching the kit's ButtonGroup geometry.
+- [Number Value](docs/number-value.md): Neo-brutal tabular figure formatter (`.cb-figure`) with `Intl.NumberFormat` (`number`, `currency`, `percent`, `compact`, `unit`).
+- [Pagination](docs/pagination.md): 40×40px neo-brutal page blocks measured from the kit: 4px gap, 5px radius, 2px black border, 2px hard shadow that sinks on hover.
+- [Pressable Feedback](docs/pressable-feedback.md): Neo-brutal physical press wrapper: translates the element 3px down-right into its shadow while pressed (plus optional citron flash wave) and resets cleanly unde
+- [Progress](docs/progress.md): 16px neo-brutal progress bar measured from the kit: 5px corners, 2px solid black track frame on card fill, solid citron fill capped with a 2px black right edge.
+- [PromptInput](docs/prompt-input.md): Neo-brutal chat composer (.cb-block): 2px solid black border, 5px corners, 4px 4px shadow, 14px padding, auto-growing textarea, paper-alt toolbar strip, and a s
+- [PromptSuggestions](docs/prompt-suggestion.md): Neo-brutal starter prompts above a composer: chips = 36px 5px-radius bordered neutral blocks (`cb-neutral`, not rounded pills) that sink into their shadow on ho
+- [Radar Chart](docs/radar-chart.md): Neo-brutal multi-axis spider chart inside a crisp bordered plot stage: black-ruled polygon/circle web, bold 2.5px mitered series strokes, black-outlined square 
+- [Radial Chart](docs/radial-chart.md): Square-capped neo-brutal concentric rings or half-circle gauge over paper-deep tracks outlined in pure black, with extra-bold tabular centre figures (.cb-figure
+- [Radio](docs/radio-cards.md): RadioGroup / RadioGroupItem: 16×16px black-bordered circle (8px vertical gap measured from the kit); checked shows a solid black core inside a citron ring.
+- [Rating](docs/rating.md): Bold 2px black-outlined neo-brutal star scale echoing the kit's Stars sheet: filled stars carry solid citron fill with crisp black outline; empty stars carry ca
+- [Resizable](docs/resizable.md): Neo-brutal split panes measured from the kit: 2px solid black seam separating panes that highlights in citron on focus/drag, with an optional 2px black-bordered
+- [RichTextEditor](docs/rich-text-editor.md): Neo-brutal rich editor (.cb-block): 2px black frame with 4px hard shadow, paper-alt toolbar with 34px tactile format buttons that highlight in solid citron when
+- [Segment](docs/segment.md): Neo-brutal segmented rail (.cb-frame on paper-alt): 44px outer height (38px sm), 2px black frame, 5px corners, 4px inner gutter.
+- [Select](docs/select.md): 40px neo-brutal trigger (.cb-field, 36px sm) with 2px black border, 5px corners and bold chevron; options pop in a hard-shadowed .cb-overlay with 5px padding an
+- [Sheet](docs/sheet.md): Square-cut edge drawer measured from the kit: 0px outer radius, full 2px solid black frame, 24px padding, 16px section rhythm, 20px bold title, and a 2px-ruled 
+- [Sidebar](docs/sidebar.md): Neo-brutal 248px navigation block (.cb-block): 2px solid black frame, 5px corners, 4px 4px shadow, 36px citron square stamp header, .cb-kicker section headings,
+- [Slider](docs/slider.md): 12px tall neo-brutal track measured from the kit: 2px solid black border, 5px corners, card background, solid citron filled range with a 2px black divider, and 
+- [Sparkline](docs/sparkline.md): Sharp-cornered neo-brutal trend polyline (2.5px stroke, miter joins) anchored to a 2px black bottom baseline with a black-outlined square terminal node.
+- [Stepper](docs/stepper.md): Horizontal neo-brutal step bar: 28px square 5px-radius numbered stamps linked by 2px solid black rules.
+- [Switch](docs/switch.md): 48×24px capsule measured from the kit (36×20px sm) with a 2px solid black track border and a 16×16px black-outlined circular thumb (12×12px sm).
+- [Tabs](docs/tabs.md): Neo-brutal tab switch measured from the kit: `well` = 48px black-framed bar (.cb-frame) with a sliding solid-citron 2px-bordered active slab; `default`/`line` =
+- [TextShimmer / Skeleton](docs/text-shimmer.md): Skeleton measured from the kit: 2px solid black bordered 5px-radius shimmer block (.cb-shimmer .cb-frame).
+- [Timeline](docs/timeline.md): Neo-brutal milestone ledger separated by 2px horizontal black rules, with inline 12×12px square black-bordered milestone blocks (solid citron + tight shadow whe
+- [Toast](docs/toast.md): Neo-brutal notification block (.cb-block) measured from the kit: 66px min-height, 16px/12px padding, 12px gap, 2px black border, 5px corners, 4px 4px hard shado
+- [ToolCall](docs/tool-call.md): Neo-brutal 2px-bordered collapsible tool-execution block (`cb-block`) with a 40px bold trigger bar, mono tool identifier, status badge, and paper-alt payload se
+- [Tooltip](docs/tooltip.md): Solid citron neo-brutal tag measured from the kit: 32px height, 12px/6px padding, 5px corners, 2px solid black border, 2px hard shadow, and 14px/20px DM Sans Bo
+- [TrendChip](docs/trend-chip.md): 2px black-bordered 5px-radius directional stamp (.cb-badge): solid semantic fill (green up, coral red with black ink down, paper-alt flat) and bold tabular DM M
+- [Widget](docs/widget.md): Dashboard neo-brutal panel (.cb-block): 2px solid black frame, 5px corners, 4px 4px shadow, 52px header toolbar (optional 2px bottom rule), 20px content padding

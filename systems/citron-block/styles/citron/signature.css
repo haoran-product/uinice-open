@@ -1,0 +1,329 @@
+/*
+ * Citron Block · signature classes (v2, calibrated to Citron Block's neo-brutalist geometry)
+ *
+ * Surfaces & blocks
+ * - .cb-block     neutral card block: 2px black border, 5px radius, 4px 4px hard black shadow, card fill
+ * - .cb-slab      citron hero slab: solid #facc00 fill, pure black text, 2px black border, 4px 4px hard shadow
+ * - .cb-frame     inset 2px black framed container with 5px radius and zero drop shadow (tracks, wells, code)
+ * - .cb-overlay   floating popover / menu / tooltip block: 2px black border, 5px radius, 4px 4px hard shadow
+ * - .cb-modal     high-layer dialog / command surface: 2px black border, 5px radius, 6px 6px hard shadow
+ * - .cb-marquee   full-width top/bottom 2px black ruled neo-brutal ticker strip
+ * - .cb-divider   2px solid black rule
+ *
+ * Interactive controls
+ * - .cb-action    primary citron button: 2px black border, 4px 4px shadow, sinks 4px down-right into shadow on hover
+ * - .cb-neutral   secondary card button: 2px black border, 4px 4px shadow, sinks 4px on hover with citron tint
+ * - .cb-danger    destructive coral button: #ff4d50 fill, black text, 2px black border, sinks 4px on hover
+ * - .cb-pop       reverse-shadow interactive block: flush at rest, lifts -4px -4px into a 4px 4px shadow on hover
+ * - .cb-sink      clickable block hover sink: translates 4px 4px and collapses shadow on hover
+ * - .cb-field     40px neo-brutal input surface: 2px black border, 5px radius, hard 2px outline on focus
+ * - .cb-active    selected/current block: solid citron fill, black ink, 2px black border
+ * - .cb-inverted  inverted high-contrast ink block: foreground fill, background text, 2px black border
+ * - .cb-badge     neo-brutal badge: 2px black border, 5px radius, 12px/16px bold
+ *
+ * Typography & motion
+ * - .cb-kicker    11px DM Mono uppercase +0.08em bold label led by a 6px black/citron square block
+ * - .cb-mono-tag  11px DM Mono uppercase +0.06em bold metadata without the leading square
+ * - .cb-display   heavy DM Sans uppercase (-0.03em, weight 800, line-height 1) hero headline
+ * - .cb-figure    bold DM Sans tabular-nums metric figure
+ * - .cb-cents     dimmed decimal suffix for large currency figures
+ * - .cb-press     tactile press transition
+ * - .cb-ping      expanding pulse ring for live status / map markers
+ * - .cb-shimmer   striped loading shimmer for skeletons and streaming text
+ */
+
+@layer components {
+  /* ── Surfaces & blocks ────────────────────────────────────────── */
+  .cb-block {
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: var(--cb-border) solid var(--cb-line);
+    border-radius: var(--cb-radius);
+    box-shadow: var(--cb-shadow);
+  }
+
+  .cb-slab {
+    background-color: var(--primary);
+    color: var(--cb-on-citron);
+    border: var(--cb-border) solid var(--cb-line);
+    border-radius: var(--cb-radius);
+    box-shadow: var(--cb-shadow);
+    --muted-foreground: var(--cb-on-citron-dim);
+    --cb-ink-dim: var(--cb-on-citron-dim);
+    --cb-ok: var(--cb-on-citron-ok);
+    --destructive: var(--cb-on-citron-err);
+  }
+
+  .cb-frame {
+    border: var(--cb-border) solid var(--cb-line);
+    border-radius: var(--cb-radius);
+  }
+
+  .cb-overlay {
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    border: var(--cb-border) solid var(--cb-line);
+    border-radius: var(--cb-radius);
+    box-shadow: var(--cb-shadow);
+  }
+
+  .cb-modal {
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: var(--cb-border) solid var(--cb-line);
+    border-radius: var(--cb-radius);
+    box-shadow: var(--cb-shadow-modal);
+  }
+
+  .cb-marquee {
+    border-top: var(--cb-border) solid var(--cb-line);
+    border-bottom: var(--cb-border) solid var(--cb-line);
+  }
+
+  .cb-divider {
+    height: var(--cb-border);
+    background-color: var(--cb-line);
+  }
+
+  /* ── Interactive controls ─────────────────────────────────────── */
+  .cb-action {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+    border: var(--cb-border) solid var(--cb-line);
+    border-radius: var(--cb-radius);
+    box-shadow: var(--cb-shadow);
+    transition:
+      translate var(--cb-quick) var(--cb-ease),
+      box-shadow var(--cb-quick) var(--cb-ease),
+      background-color var(--cb-quick) var(--cb-ease);
+  }
+  .cb-action:hover:not(:disabled):not([data-disabled]) {
+    translate: var(--cb-shadow-x) var(--cb-shadow-y);
+    box-shadow: 0 0 0 0 var(--cb-line);
+  }
+
+  .cb-neutral {
+    color: var(--card-foreground);
+    background-color: var(--card);
+    border: var(--cb-border) solid var(--cb-line);
+    border-radius: var(--cb-radius);
+    box-shadow: var(--cb-shadow);
+    transition:
+      translate var(--cb-quick) var(--cb-ease),
+      box-shadow var(--cb-quick) var(--cb-ease),
+      background-color var(--cb-quick) var(--cb-ease);
+  }
+  .cb-neutral:hover:not(:disabled):not([data-disabled]) {
+    translate: var(--cb-shadow-x) var(--cb-shadow-y);
+    box-shadow: 0 0 0 0 var(--cb-line);
+    background-color: var(--cb-citron-tint);
+  }
+  .cb-neutral.is-on,
+  .cb-neutral[aria-pressed="true"],
+  .cb-neutral[data-pressed]:not([data-popup-open]) {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+  }
+
+  .cb-danger {
+    color: #000000;
+    background-color: var(--cb-err-fill);
+    border: var(--cb-border) solid var(--cb-line);
+    border-radius: var(--cb-radius);
+    box-shadow: var(--cb-shadow);
+    transition:
+      translate var(--cb-quick) var(--cb-ease),
+      box-shadow var(--cb-quick) var(--cb-ease);
+  }
+  .cb-danger:hover:not(:disabled):not([data-disabled]) {
+    translate: var(--cb-shadow-x) var(--cb-shadow-y);
+    box-shadow: 0 0 0 0 var(--cb-line);
+  }
+
+  .cb-pop {
+    border: var(--cb-border) solid var(--cb-line);
+    border-radius: var(--cb-radius);
+    transition:
+      translate var(--cb-quick) var(--cb-ease),
+      box-shadow var(--cb-quick) var(--cb-ease),
+      background-color var(--cb-quick) var(--cb-ease);
+  }
+  .cb-pop:hover:not(:disabled):not([data-disabled]) {
+    translate: calc(var(--cb-shadow-x) * -1) calc(var(--cb-shadow-y) * -1);
+    box-shadow: var(--cb-shadow);
+  }
+
+  .cb-sink {
+    transition:
+      translate var(--cb-quick) var(--cb-ease),
+      box-shadow var(--cb-quick) var(--cb-ease),
+      background-color var(--cb-quick) var(--cb-ease);
+  }
+  .cb-sink:hover:not(:disabled):not([data-disabled]) {
+    translate: var(--cb-shadow-x) var(--cb-shadow-y);
+    box-shadow: 0 0 0 0 var(--cb-line);
+  }
+
+  .cb-field {
+    background-color: var(--card);
+    color: var(--foreground);
+    border: var(--cb-border) solid var(--cb-line);
+    border-radius: var(--cb-radius);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    outline: none;
+    transition:
+      box-shadow var(--cb-quick) var(--cb-ease),
+      background-color var(--cb-quick) var(--cb-ease);
+  }
+  .cb-field:focus-visible,
+  .cb-field:focus-within {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+    box-shadow: var(--cb-shadow-tight);
+  }
+  .cb-field[aria-invalid="true"],
+  .cb-field:has([aria-invalid="true"]) {
+    border-color: var(--destructive);
+    background-color: var(--cb-err-tint);
+  }
+
+  .cb-active {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border: var(--cb-border) solid var(--cb-line);
+  }
+
+  .cb-inverted {
+    background-color: var(--foreground);
+    color: var(--background);
+    border: var(--cb-border) solid var(--cb-line);
+  }
+
+  .cb-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: var(--cb-border) solid var(--cb-line);
+    border-radius: var(--cb-radius);
+    padding: 2px 10px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* ── Typography & motion ──────────────────────────────────────── */
+  .cb-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--cb-mono);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .cb-kicker::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    flex: none;
+    background-color: var(--primary);
+    border: 1.5px solid var(--cb-line);
+  }
+
+  .cb-mono-tag {
+    font-family: var(--cb-mono);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .cb-display {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .cb-figure {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .cb-cents {
+    color: var(--muted-foreground);
+    font-weight: inherit;
+  }
+
+  .cb-press {
+    transition:
+      translate var(--cb-quick) var(--cb-ease),
+      box-shadow var(--cb-quick) var(--cb-ease),
+      background-color var(--cb-quick) var(--cb-ease),
+      color var(--cb-quick) var(--cb-ease);
+  }
+  .cb-press:active:not(:disabled):not([data-disabled]) {
+    translate: var(--cb-shadow-x) var(--cb-shadow-y);
+    box-shadow: 0 0 0 0 var(--cb-line);
+  }
+
+  .cb-ping {
+    animation: cb-ping 2.2s var(--cb-ease) infinite;
+  }
+
+  .cb-shimmer {
+    background: linear-gradient(90deg, var(--cb-paper-alt), var(--cb-paper-deep), var(--cb-paper-alt));
+    background-size: 200% 100%;
+    animation: cb-shimmer 1.4s linear infinite;
+  }
+
+  .cb-shimmer-text {
+    color: transparent;
+    background: linear-gradient(90deg, var(--muted-foreground) 0%, var(--foreground) 50%, var(--muted-foreground) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: cb-shimmer 1.6s linear infinite;
+  }
+}
+
+@keyframes cb-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes cb-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  70%,
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cb-shimmer,
+  .cb-shimmer-text,
+  .cb-ping {
+    animation: none;
+  }
+  .cb-action:hover,
+  .cb-neutral:hover,
+  .cb-danger:hover,
+  .cb-pop:hover,
+  .cb-sink:hover,
+  .cb-press:active {
+    translate: none;
+  }
+}

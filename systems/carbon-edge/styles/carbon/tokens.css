@@ -1,0 +1,396 @@
+/*
+ * Carbon Edge · tokens (v2 · steel-rule industrial grid specification)
+ * Calibrated to Carbon Edge's 0px steel-rule industrial grid specification:
+ *   - 0px razor-sharp rectangles everywhere; only Toggles (24/16px), Radios, and Avatars are circular.
+ *   - Control heights follow the Carbon 8px grid: 24px (xs), 32px (sm), 40px (md / default), 48px (lg / shell header), 64px (xl / modal bar).
+ *   - Inputs are bottom-bordered layer fields (#f4f4f4 / #262626 + 1px bottom #8d8d8d), never 4-sided rounded boxes.
+ *   - Focus is a crisp 2px solid #0f62fe inset outline (never blurred ring-3).
+ *   - Zero shadows on tiles/cards/buttons. Floating overlays use the measured Carbon drop shadow: 0 2px 6px 0 rgb(0 0 0 / 0.30).
+ *   - Typography: IBM Plex Sans (Regular 400, SemiBold 600, Light 300 display) + IBM Plex Mono (400/500/600), with Carbon tracking (+0.16px / +0.32px).
+ *
+ * Self-contained: IBM Plex Sans (variable) + IBM Plex Mono (400/500/600) ship in ./fonts/ (SIL OFL).
+ * Loaded via html:root / html.dark so they override shadcn's default :root / .dark regardless of import order.
+ */
+
+@font-face {
+  font-family: "IBM Plex Sans Variable";
+  src: url("./fonts/IBMPlexSans-Variable-latin.woff2") format("woff2");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./fonts/IBMPlexMono-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./fonts/IBMPlexMono-500-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./fonts/IBMPlexMono-600-latin.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Light (Carbon White / Gray 10 layering) ---------- */
+html:root {
+  color-scheme: light;
+
+  --ce-sans: "IBM Plex Sans Variable", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+  --ce-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ── shadcn semantic tokens ── */
+  --background: #ffffff;
+  --foreground: #161616;
+  --card: #f4f4f4;
+  --card-foreground: #161616;
+  --popover: #ffffff;
+  --popover-foreground: #161616;
+
+  --primary: #0f62fe;
+  --primary-foreground: #ffffff;
+  --secondary: #393939;
+  --secondary-foreground: #ffffff;
+  --muted: #f4f4f4;
+  --muted-foreground: #525252;
+  --accent: #e8e8e8;
+  --accent-foreground: #161616;
+  --destructive: #da1e28;
+  --destructive-foreground: #ffffff;
+
+  --border: #e0e0e0;
+  --input: #8d8d8d;
+  --ring: #0f62fe;
+  --radius: 0px;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #161616;
+  --sidebar-primary: #0f62fe;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8e8e8;
+  --sidebar-accent-foreground: #161616;
+  --sidebar-border: #e0e0e0;
+  --sidebar-ring: #0f62fe;
+
+  /* Data viz: monochrome IBM Blue to Carbon Graphite ramp */
+  --chart-1: #0f62fe;
+  --chart-2: #161616;
+  --chart-3: #525252;
+  --chart-4: #8d8d8d;
+  --chart-5: #c6c6c6;
+
+  /* ── Carbon v11 measured geometry ── */
+  --ce-ctl-xs: 24px;
+  --ce-ctl-sm: 32px;
+  --ce-ctl-md: 40px;
+  --ce-ctl-lg: 48px;
+  --ce-ctl-xl: 64px;
+  --ce-shell-h: 48px;
+  --ce-rail-w: 256px;
+  --ce-row-sm: 32px;
+  --ce-row-md: 40px;
+  --ce-row-lg: 48px;
+  --ce-pad: 16px;
+  --ce-gap: 8px;
+  --ce-bar-w: 3px;
+  --ce-focus-w: 2px;
+
+  /* ── Carbon v11 layered neutrals ── */
+  --ce-layer-01: #f4f4f4;
+  --ce-layer-02: #ffffff;
+  --ce-layer-03: #f4f4f4;
+  --ce-layer-hover: #e8e8e8;
+  --ce-layer-active: #c6c6c6;
+  --ce-layer-selected: #e0e0e0;
+  --ce-table-head-bg: #e0e0e0;
+
+  /* ── UI Shell global dark header (Carbon Gray 100 in both themes) ── */
+  --ce-shell-bg: #161616;
+  --ce-shell-fg: #f4f4f4;
+  --ce-shell-muted: #c6c6c6;
+  --ce-shell-hover: #353535;
+  --ce-shell-border: #393939;
+
+  /* ── Rules & fields ── */
+  --ce-rule: #e0e0e0;
+  --ce-rule-subtle: #c6c6c6;
+  --ce-rule-strong: #8d8d8d;
+  --ce-rule-inverse: #161616;
+
+  --ce-field: #f4f4f4;
+  --ce-field-hover: #e8e8e8;
+  --ce-field-line: #8d8d8d;
+
+  /* ── Ink hierarchy ── */
+  --ce-ink-secondary: #525252;
+  --ce-ink-helper: #6f6f6f;
+  --ce-ink-placeholder: #a8a8a8;
+  --ce-ink-inverse: #ffffff;
+
+  /* ── Brand & action channels ── */
+  --ce-brand: #0f62fe;
+  --ce-brand-hover: #0050e6;
+  --ce-brand-active: #002d9c;
+  --ce-brand-text: #0043ce;
+  --ce-brand-tint: #edf5ff;
+  --ce-brand-tint-border: #a6c8ff;
+  --ce-brand-tag-bg: #d0e2ff;
+  --ce-brand-tag-fg: #0043ce;
+
+  --ce-btn-secondary: #393939;
+  --ce-btn-secondary-hover: #474747;
+  --ce-btn-secondary-active: #6f6f6f;
+  --ce-focus: #0f62fe;
+  --ce-focus-inset: #ffffff;
+
+  /* ── Toggle (Switch) ── */
+  --ce-toggle-off: #8d8d8d;
+  --ce-toggle-on: #198038;
+  --ce-toggle-knob: #ffffff;
+
+  /* ── Status & high-contrast surfaces ── */
+  --ce-success: #198038;
+  --ce-success-tint: #defbe6;
+  --ce-success-tag-bg: #a7f0ba;
+  --ce-success-tag-fg: #0e6027;
+  --ce-warning: #8e6a00;
+  --ce-warning-bar: #f1c21b;
+  --ce-warning-tint: #fcf4d6;
+  --ce-warning-tag-bg: #fddc69;
+  --ce-warning-tag-fg: #161616;
+  --ce-danger: #da1e28;
+  --ce-danger-hover: #ba1b23;
+  --ce-danger-active: #750e13;
+  --ce-danger-tint: #fff1f1;
+  --ce-danger-tag-bg: #ffd7d9;
+  --ce-danger-tag-fg: #a2191f;
+  --ce-info: #0043ce;
+  --ce-info-tint: #edf5ff;
+  --ce-tag-gray-bg: #e0e0e0;
+  --ce-tag-gray-fg: #161616;
+
+  --ce-hc-bg: #393939;
+  --ce-hc-fg: #ffffff;
+  --ce-hc-muted: #c6c6c6;
+
+  /* ── Elevation (measured from canvas.fig: 0 2px 6px rgba(0,0,0,0.30)) ── */
+  --ce-float-shadow: 0 2px 6px 0 rgb(0 0 0 / 0.3);
+  --ce-shell-shadow: 0 4px 4px 0 rgb(0 0 0 / 0.25);
+  --ce-scrim: rgb(22 22 22 / 0.5);
+  --ce-backdrop: rgb(22 22 22 / 0.5);
+
+  /* ── Code surface (Carbon Gray 100 in both modes) ── */
+  --ce-code-bg: #161616;
+  --ce-code-head: #262626;
+  --ce-code-border: #393939;
+  --ce-code-fg: #f4f4f4;
+  --ce-code-muted: #a8a8a8;
+  --ce-code-dim: #8d8d8d;
+  --ce-code-kw: #78a9ff;
+  --ce-code-key: #78a9ff;
+  --ce-code-str: #42be65;
+  --ce-code-cmt: #8d8d8d;
+  --ce-code-add: rgb(66 190 101 / 0.16);
+  --ce-code-del: rgb(250 77 86 / 0.18);
+
+  /* ── Motion: Carbon Productive Easing ── */
+  --ce-ease: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --ce-fast: 70ms;
+  --ce-quick: 110ms;
+  --ce-norm: 150ms;
+
+  --font-sans: var(--ce-sans);
+  --font-mono: var(--ce-mono);
+}
+
+/* ---------- Dark (Carbon Gray 100 + Gray 90 + Gray 80 layering) ---------- */
+html.dark {
+  color-scheme: dark;
+
+  --background: #161616;
+  --foreground: #f4f4f4;
+  --card: #262626;
+  --card-foreground: #f4f4f4;
+  --popover: #262626;
+  --popover-foreground: #f4f4f4;
+
+  --primary: #0f62fe;
+  --primary-foreground: #ffffff;
+  --secondary: #6f6f6f;
+  --secondary-foreground: #ffffff;
+  --muted: #262626;
+  --muted-foreground: #c6c6c6;
+  --accent: #353535;
+  --accent-foreground: #f4f4f4;
+  --destructive: #fa4d56;
+  --destructive-foreground: #ffffff;
+
+  --border: #393939;
+  --input: #6f6f6f;
+  --ring: #ffffff;
+
+  --sidebar: #161616;
+  --sidebar-foreground: #f4f4f4;
+  --sidebar-primary: #0f62fe;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #353535;
+  --sidebar-accent-foreground: #f4f4f4;
+  --sidebar-border: #393939;
+  --sidebar-ring: #ffffff;
+
+  /* Data viz: dark monochrome IBM Blue to Carbon Graphite ramp */
+  --chart-1: #4589ff;
+  --chart-2: #f4f4f4;
+  --chart-3: #c6c6c6;
+  --chart-4: #8d8d8d;
+  --chart-5: #525252;
+
+  --ce-layer-01: #262626;
+  --ce-layer-02: #393939;
+  --ce-layer-03: #525252;
+  --ce-layer-hover: #353535;
+  --ce-layer-active: #525252;
+  --ce-layer-selected: #393939;
+  --ce-table-head-bg: #393939;
+
+  --ce-shell-bg: #161616;
+  --ce-shell-fg: #f4f4f4;
+  --ce-shell-muted: #c6c6c6;
+  --ce-shell-hover: #353535;
+  --ce-shell-border: #393939;
+
+  --ce-rule: #393939;
+  --ce-rule-subtle: #525252;
+  --ce-rule-strong: #6f6f6f;
+  --ce-rule-inverse: #f4f4f4;
+
+  --ce-field: #262626;
+  --ce-field-hover: #353535;
+  --ce-field-line: #6f6f6f;
+
+  --ce-ink-secondary: #c6c6c6;
+  --ce-ink-helper: #a8a8a8;
+  --ce-ink-placeholder: #6f6f6f;
+  --ce-ink-inverse: #161616;
+
+  --ce-brand: #4589ff;
+  --ce-brand-hover: #0050e6;
+  --ce-brand-active: #002d9c;
+  --ce-brand-text: #78a9ff;
+  --ce-brand-tint: #172133;
+  --ce-brand-tint-border: #2d4470;
+  --ce-brand-tag-bg: #0043ce;
+  --ce-brand-tag-fg: #d0e2ff;
+
+  --ce-btn-secondary: #6f6f6f;
+  --ce-btn-secondary-hover: #606060;
+  --ce-btn-secondary-active: #393939;
+  --ce-focus: #ffffff;
+  --ce-focus-inset: #161616;
+
+  --ce-toggle-off: #6f6f6f;
+  --ce-toggle-on: #24a148;
+  --ce-toggle-knob: #ffffff;
+
+  --ce-success: #42be65;
+  --ce-success-tint: #0f2e1a;
+  --ce-success-tag-bg: #0e6027;
+  --ce-success-tag-fg: #a7f0ba;
+  --ce-warning: #f1c21b;
+  --ce-warning-bar: #f1c21b;
+  --ce-warning-tint: #332b0a;
+  --ce-warning-tag-bg: #8e6a00;
+  --ce-warning-tag-fg: #fcf4d6;
+  --ce-danger: #fa4d56;
+  --ce-danger-hover: #da1e28;
+  --ce-danger-active: #a2191f;
+  --ce-danger-tint: #3b1518;
+  --ce-danger-tag-bg: #a2191f;
+  --ce-danger-tag-fg: #ffd7d9;
+  --ce-info: #4589ff;
+  --ce-info-tint: #172133;
+  --ce-tag-gray-bg: #525252;
+  --ce-tag-gray-fg: #f4f4f4;
+
+  --ce-hc-bg: #f4f4f4;
+  --ce-hc-fg: #161616;
+  --ce-hc-muted: #525252;
+
+  --ce-float-shadow: 0 2px 6px 0 rgb(0 0 0 / 0.68);
+  --ce-shell-shadow: 0 4px 4px 0 rgb(0 0 0 / 0.5);
+  --ce-scrim: rgb(0 0 0 / 0.72);
+  --ce-backdrop: rgb(0 0 0 / 0.72);
+
+  --ce-code-bg: #161616;
+  --ce-code-head: #262626;
+  --ce-code-border: #393939;
+  --ce-code-fg: #f4f4f4;
+  --ce-code-muted: #a8a8a8;
+  --ce-code-dim: #8d8d8d;
+  --ce-code-kw: #78a9ff;
+  --ce-code-key: #78a9ff;
+  --ce-code-str: #42be65;
+  --ce-code-cmt: #8d8d8d;
+  --ce-code-add: rgb(66 190 101 / 0.16);
+  --ce-code-del: rgb(250 77 86 / 0.18);
+}
+
+@theme inline {
+  --color-layer-01: var(--ce-layer-01);
+  --color-layer-02: var(--ce-layer-02);
+  --color-layer-03: var(--ce-layer-03);
+  --color-layer-hover: var(--ce-layer-hover);
+  --color-layer-selected: var(--ce-layer-selected);
+  --color-rule: var(--ce-rule);
+  --color-rule-strong: var(--ce-rule-strong);
+  --color-field: var(--ce-field);
+  --color-field-line: var(--ce-field-line);
+  --color-helper: var(--ce-ink-helper);
+  --color-brand: var(--ce-brand);
+  --color-brand-text: var(--ce-brand-text);
+  --color-brand-tint: var(--ce-brand-tint);
+  --color-success: var(--ce-success);
+  --color-success-tint: var(--ce-success-tint);
+  --color-warning: var(--ce-warning);
+  --color-warning-tint: var(--ce-warning-tint);
+  --color-danger-tint: var(--ce-danger-tint);
+  --color-hc: var(--ce-hc-bg);
+  --color-hc-foreground: var(--ce-hc-fg);
+
+  --font-ce-sans: var(--ce-sans);
+  --font-ce-mono: var(--ce-mono);
+
+  --shadow-ce-float: var(--ce-float-shadow);
+  --shadow-ce-shell: var(--ce-shell-shadow);
+
+  --ease-ce: var(--ce-ease);
+}
+
+@layer base {
+  html {
+    font-family: var(--ce-sans);
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  ::selection {
+    background-color: var(--ce-brand-tint);
+    color: var(--ce-brand-text);
+  }
+}
